@@ -8,7 +8,8 @@ EXTENSION = ROOT / 'extensions/binome_v2'
 def interpreter():
     configured = os.environ.get('PHISHARK_COMPANION_PYTHON')
     candidates = [Path(configured)] if configured else [EXTENSION/'.venv/Scripts/python.exe',
-        ROOT.parent/'PhiShark-Binome-V2/.venv/Scripts/python.exe']
+        ROOT.parent/'PhiShark-Binome-V2/.venv/Scripts/python.exe', ROOT/'.venv/Scripts/python.exe',
+        ROOT/'.venv/bin/python']
     return next((p for p in candidates if p.is_file()), None)
 
 def available():
@@ -47,6 +48,12 @@ class CompanionInferenceEngine:
         if include_combinations:
             result['warnings'].append('Les 22 combinaisons appartiennent aux réseaux V1/V2 ; le pack sert son stacking gelé distinct.')
         return result
+
+    def predict_live(self, path, url):
+        """Capture live (src/live_capture.py) : scores, indices, marque CLIP et carte d'occlusion."""
+        file=Path(path)
+        if file.stat().st_size>32*1024**2: raise ValueError('Archive limitée à 32 Mio.')
+        return self._call(dict(kind='live', path=str(file), url=validate_url(url)))
 
     def predict_archive(self, path, include_combinations=False):
         file=Path(path)

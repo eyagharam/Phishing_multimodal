@@ -26,6 +26,31 @@ def main():
         url=validate_url(request['url']); engine=V2Engine(use_clip=False); raw=engine.predict_url(url)
         models={key:decision(value['score'],value['threshold']) for key,value in raw.items()}
         highlights=['URL']; modalities=['URL']; contributions={}
+    elif request['kind']=='live':
+        # Capture produite par src/live_capture.py : même extraction que l'entraînement, plus indices et carte d'occlusion.
+        import base64,io,zipfile
+        from PIL import Image
+        from src.v2.explain_visual import occlusion_map
+        file=Path(request['path']);url=validate_url(request['url'])
+        engine=V2Engine();raw=engine.analyze(file,url)
+        inverse={value:key for key,value in LABELS.items()}
+        models={inverse.get(key,key):decision(value,engine.bundle['thresholds'][inverse.get(key,key)]) for key,value in raw['modality_scores'].items()
+            if value is not None and math.isfinite(float(value))}
+        models['FUSION_STACK_NOTEXT']=decision(raw['probability'],raw['threshold'])
+        heatmap=None
+        if engine.bundle.get('image') is not None:
+            with zipfile.ZipFile(file) as archive:
+                if 'artifacts/screenshot.png' in archive.namelist():
+                    with Image.open(io.BytesIO(archive.read('artifacts/screenshot.png'))) as image:
+                        result=occlusion_map(image,engine.bundle['image'])
+                    heatmap=dict(base_score=result['base_score'],deltas=result['deltas'],png=base64.b64encode(result['png']).decode())
+        return dict(input_kind='live',url=url,models=models,model_version='BINOME_FULL',experiment_id='P1_groupe_seed0',
+            highlights=['FUSION_STACK_NOTEXT'],modalities_present=[name for name in models if name!='FUSION_STACK_NOTEXT'],
+            contributions=raw.get('contributions',{}),evidence=raw.get('evidence',[]),visual=raw.get('visual'),
+            guard=check_url(url),heatmap=heatmap,network_access=True,ground_truth=None,combinations={},
+            model_display_names={'URL':'HGB URL','HTML':'HGB structure HTML','TECH':'HGB technique','IMAGE':'CLIP gelé + logistique',
+                'FUSION_STACK_NOTEXT':'Stacking CLIP/HTML/technique/URL sans TEXT'},
+            warnings=['Capture live : format PhiShark reproduit, mesures techniques approximatives (voir conditions de capture).'])
     elif request['kind']=='archive':
         from app_offline_audited import inspect_archive
         file=Path(request['path']);meta=inspect_archive(file.read_bytes())

@@ -23,6 +23,7 @@ python -m streamlit run app.py
 
 Ouvrir **http://127.0.0.1:8502**. Le lanceur `LANCER_INTERFACE.ps1` utilise le Python de l'environnement actif. Sur Linux/macOS, activer `.venv/bin/activate`.
 
+- **Analyse complète d'un site** (nouvel onglet) : capture live dans un navigateur isolé (pas de téléchargement ni d'envoi de formulaire, adresses privées refusées), puis pack FULL (HGB, CLIP gelé, stacking) dans son processus vérifié. Décision finale selon une politique annoncée : règle de domaine (Tranco / domaine officiel / marque usurpée), sinon classe du stacking. Affiche indices, marque reconnue par CLIP, contributions et carte d'occlusion de la capture. Installation : `python -m pip install -r requirements_live.txt`, `python -m playwright install chromium`, `python scripts/prepare_companion_cache.py`.
 - **URL seule** : CNN historique en V1, candidat TF-IDF/logistique sélectionné en V2 ; aucune visite du site.
 - **Capture ZIP** : branches disponibles, fusions M1/M2 et, en option, 22 combinaisons.
 - **Résultats** : tableaux vérifiés des expériences historiques.
@@ -86,6 +87,10 @@ La validation temporelle RQ2 reste non démontrée. L’audit complémentaire re
 - [Guide de test de l'interface](reports/TESTER_INTERFACE.md)
 - [Bilan du nettoyage](docs/CLEANUP_REPORT.md)
 
+
+## Pack v2.1 : réduction du biais de source
+
+Le pack FULL a montré un biais de source fort (P3). [extensions/binome_v2/scripts/v2/run_v21.py](extensions/binome_v2/scripts/v2/run_v21.py) réentraîne à partir des caches FULL trois variants — BASE, REWEIGHT (poids égaux par classe et source), DEBIAS_REWEIGHT (retrait des caractéristiques qui identifient la source au sein d'une classe, sonde NMI sur le train de chaque protocole) — et exporte un TEXT à vocabulaire public (termes présents dans ≥ 50 familles) et des quantiles conformes par classe. Règle de service fixée avant mesure sur la validation P1. Instructions : [extensions/binome_v2/POUR_LE_BINOME_V21.md](extensions/binome_v2/POUR_LE_BINOME_V21.md).
 
 ## Pack complémentaire CLIP et stacking audité
 

@@ -117,7 +117,96 @@ def run_analysis(call,result_key):
         st.error(str(error))
 
 
-url_tab,capture_tab,results_tab,science_tab,about_tab=st.tabs(['URL seule','Capture multimodale','Exemples et résultats','Résultats scientifiques','Projet et architecture'])
+def live_capture(url):
+    """Capture dans un processus séparé (navigateur isolé) ; renvoie (octets du ZIP, résumé)."""
+    import os,subprocess,tempfile
+    with tempfile.TemporaryDirectory(prefix='phishark-live-') as directory:
+        target=Path(directory)/'capture.zip'
+        try:
+            done=subprocess.run([sys.executable,'-m','src.live_capture',url,str(target)],cwd=ROOT,capture_output=True,text=True,
+                                encoding='utf-8',errors='replace',timeout=150,env=dict(os.environ,PYTHONIOENCODING='utf-8',PYTHONUTF8='1'),
+                                creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        except subprocess.TimeoutExpired:raise ValueError('La capture a dépassé 2 min 30.') from None
+        lines=[l for l in done.stdout.splitlines() if l.strip().startswith('{')]
+        summary=json.loads(lines[-1]) if lines else dict(ok=False,error='Navigateur indisponible : installer requirements_live.txt puis « python -m playwright install chromium ».')
+        if not summary.get('ok'):raise ValueError(summary.get('error','Capture impossible.'))
+        return target.read_bytes(),summary
+
+
+def full_analysis(url,consent):
+    """Capture live -> pack FULL isolé -> décision finale selon la politique annoncée."""
+    import tempfile
+    from src.app_inference import validate_url
+    url=validate_url(url)
+    if not consent:raise ValueError('Coche la case d’autorisation : l’analyse complète visite réellement le site.')
+    payload,summary=live_capture(url)
+    with tempfile.TemporaryDirectory(prefix='phishark-live-') as directory:
+        path=Path(directory)/'capture.zip';path.write_bytes(payload)
+        result=engine('BINOME').predict_live(path,url)
+        with zipfile.ZipFile(path) as archive:screenshot=archive.read('artifacts/screenshot.png')
+    guard=result['guard'];stack=result['models']['FUSION_STACK_NOTEXT']
+    if guard['verdict']=='trusted':final=dict(decision='Bénin',source='Règle : domaine reconnu (Tranco / domaine officiel)')
+    elif guard['verdict']=='impersonation':final=dict(decision='Phishing',source='Règle : marque usurpée dans le nom de domaine')
+    else:final=dict(decision=stack['decision'],source='Stacking FULL (URL + HTML + technique + CLIP)',score=stack['score'],threshold=stack['threshold'])
+    return dict(url=url,capture=summary,result=result,final=final,screenshot=screenshot,zip=payload)
+
+
+def render_live(live):
+    final=live['final'];result=live['result']
+    text=f"**Décision finale : {final['decision']}** — {final['source']}"
+    if 'score' in final:text+=f" · score {final['score']:.3f} (seuil gelé {final['threshold']:.3f})"
+    {'Bénin':st.success,'Phishing':st.error}.get(final['decision'],st.info)(text)
+    st.caption('Politique annoncée : la règle de domaine s’applique d’abord ; sinon la classe prédite par le stacking. '
+               'Prototype de recherche : ce n’est pas une certification de sécurité. Les scores des modèles restent affichés sans modification.')
+    for reason in result['guard'].get('reasons',[]):st.caption(reason)
+    left,right=st.columns(2)
+    with left:st.image(live['screenshot'],caption='Capture de '+live['capture']['final_url'][:80],width='stretch')
+    with right:
+        heat=result.get('heatmap')
+        if heat:
+            import base64
+            st.image(base64.b64decode(heat['png']),width='stretch',
+                     caption=f"Carte d’occlusion de la tête IMAGE (score {heat['base_score']:.2f}) : rouge = zone qui pousse vers « phishing », bleu = vers « bénin ».")
+    a,b=st.columns(2)
+    with a:
+        st.markdown('**Indices relevés**');icons={'phishing':'🔴','bénin':'🟢','neutre':'⚪'}
+        for item in result.get('evidence') or [dict(indice='Aucun indice particulier.',sens='neutre')]:st.write(icons.get(item['sens'],'⚪')+' '+item['indice'])
+        visual=result.get('visual')
+        if visual:st.write(f"Marque reconnue sur la capture (CLIP zéro-shot) : **{visual['brand'] or 'aucune'}** ({visual['brand_prob']:.0%})")
+    with b:
+        names=result.get('model_display_names',{})
+        st.dataframe(pd.DataFrame([dict(Modèle=names.get(k,k),Score=v['score'],Seuil=v['threshold'],Classe_prédite=v['decision'])
+                                   for k,v in result['models'].items()]),hide_index=True,width='stretch')
+    if result.get('contributions'):
+        st.markdown('**Contribution de chaque élément au logit du stacking**')
+        st.bar_chart(pd.Series(result['contributions'],name='Contribution'),horizontal=True)
+    with st.expander('Conditions de la capture'):
+        st.write(f"HTTP {live['capture'].get('http_status')} · {live['capture'].get('seconds')} s")
+        for note in live['capture'].get('notes',[]):st.caption(note)
+    st.download_button('Télécharger la capture (ZIP au format PhiShark)',live['zip'],file_name='capture_phishark.zip',mime='application/zip',key='live_zip')
+
+
+live_tab,url_tab,capture_tab,results_tab,science_tab,about_tab=st.tabs(['Analyse complète d’un site','URL seule','Capture multimodale','Exemples et résultats','Résultats scientifiques','Projet et architecture'])
+with live_tab:
+    st.subheader('Analyser un site de bout en bout')
+    st.write('Un navigateur isolé capture la page (sans téléchargement ni envoi de formulaire). L’URL, le HTML, la capture et les mesures '
+             'techniques passent ensuite par le pack FULL (HGB, CLIP gelé, stacking), dans son processus Python vérifié.')
+    st.warning('Analyse active : le site est réellement contacté et des services publics (DNS, RDAP) sont interrogés. Adresses privées ou '
+               'locales refusées. Certains sites bloquent les navigateurs automatisés ; c’est signalé, pas contourné.')
+    if not BINOME_AVAILABLE:
+        st.info('Pack FULL indisponible : exécuter `python scripts/prepare_companion_cache.py` et installer `requirements_live.txt`.')
+    with st.form('live_form'):
+        live_url=st.text_input('Adresse du site',placeholder='https://exemple.org/connexion',key='live_url')
+        consent=st.checkbox('J’autorise la visite réelle de ce site',key='live_consent')
+        live_submitted=st.form_submit_button('Analyser le site',type='primary',key='live_submit',disabled=not BINOME_AVAILABLE)
+    if live_submitted:
+        try:
+            with st.spinner('Capture de la page puis analyse multimodale (≈ 30 s à 2 min)…'):
+                st.session_state['live_result']=full_analysis(live_url,consent)
+        except (ValueError,RuntimeError,OSError,zipfile.BadZipFile) as error:
+            st.session_state.pop('live_result',None);st.error(str(error))
+    if 'live_result' in st.session_state:render_live(st.session_state['live_result'])
+
 with url_tab:
     st.subheader('Tester une adresse')
     st.write('Le modèle URL de la version choisie analyse l’adresse seule. Il ne télécharge ni HTML ni screenshot. Le modèle V2 est choisi sur validation parmi CNN, TF-IDF et HGB lexical.')
@@ -140,7 +229,7 @@ with url_tab:
         st.warning('La fiabilité du CNN URL sur de nouveaux sites n’est pas validée. Les métriques historiques sont indisponibles.')
     with st.form('url_form'):
         url=st.text_input('Adresse à analyser',placeholder='https://exemple.org/connexion',key='url_value')
-        submitted=st.form_submit_button('Analyser l’URL',type='primary')
+        submitted=st.form_submit_button('Analyser l’URL',type='primary',key='url_submit')
     if submitted:
         run_analysis(lambda predictor:predictor.predict_url(url),'url_result')
     if 'url_result' in st.session_state:render_result(st.session_state['url_result'],'url')
@@ -153,7 +242,7 @@ with capture_tab:
         uploaded=st.file_uploader('Archive ZIP · 32 Mio maximum',type=['zip'],key='capture_zip')
         missing_url=st.text_input('URL de la page, uniquement si elle est absente de l’archive',key='capture_url')
         all_combos=st.checkbox('Calculer aussi les 22 combinaisons',value=False,key='capture_combos',disabled=MODEL_VERSION=='BINOME')
-        submitted=st.form_submit_button('Analyser la capture',type='primary')
+        submitted=st.form_submit_button('Analyser la capture',type='primary',key='capture_submit')
     if submitted:
         if uploaded is None:st.error('Choisis une archive ZIP avant de lancer l’analyse.')
         else:run_analysis(lambda predictor:predictor.predict_bytes(uploaded.getvalue(),missing_url,all_combos),'capture_result')
@@ -219,7 +308,8 @@ with about_tab:
     st.subheader('Architecture commune, modèles séparés et traçables')
     st.write('Quatre modalités physiques : URL, HTML, image et technique. V1/V2 : CNN et MLP, moyenne et fusion des embeddings, plus 22 combinaisons. Pack complémentaire : features HGB, TF-IDF, CLIP gelé et stacking hors pli.')
     st.write('La version choisie et le checkpoint sont toujours affichés. Le pack utilise son propre environnement par processus isolé. Aucune fusion de poids ou de prétraitements entre versions.')
-    st.write('Méthodologie CRISP-DM. Corpus à accès contrôlé : 67 502 scans bruts, dont une archive en quarantaine. Biais source/classe confirmé. Capture web en direct désactivée.')
+    st.write('Méthodologie CRISP-DM. Corpus à accès contrôlé : 67 502 scans bruts, dont une archive en quarantaine. Biais source/classe confirmé. '
+             'Capture web en direct disponible dans l’onglet dédié, avec consentement explicite ; ses mesures techniques approximent le scanner d’origine.')
     st.caption('La V2 reste le point de départ pédagogique. Les résultats historiques et les tests déjà consultés ne sélectionnent pas un champion de production. Une nouvelle collecte indépendante reste nécessaire.')
 
 with st.expander('Ce que ce prototype permet de vérifier'):

@@ -100,7 +100,7 @@ def test_actual_ui_v2_comparison_preserves_known_errors_and_clears_stale_version
     assert not app.exception and app.selectbox(key='model_version').value.startswith('V2')
     app.checkbox(key='compare_versions').set_value(True).run()
     app.text_input(key='url_value').set_value('https://www.facebook.com/')
-    app.button[0].click().run()
+    app.button(key='url_submit').click().run()
     assert not app.exception
     result=app.session_state['url_result']
     expected=pd.read_csv(ROOT/'reports/v2/known_debug_cases.csv').iloc[0]
@@ -110,5 +110,5 @@ def test_actual_ui_v2_comparison_preserves_known_errors_and_clears_stale_version
     assert set(result['comparison'])=={'V1','V2'}
     assert any('objectifs conjoints' in item.value for item in app.warning)
     app.selectbox(key='model_version').set_value('V1 · historique').run()
-    assert not app.exception and 'url_result' not in app.session_state.filtered_state
+    assert not app.exception and 'url_result' not in app.session_state
     st.cache_resource.clear()

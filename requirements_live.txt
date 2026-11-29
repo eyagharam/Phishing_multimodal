@@ -1,0 +1,8 @@
+# Analyse complète d'un site (capture live + pack FULL dans le même environnement)
+-r requirements.txt
+-r extensions/binome_v2/requirements_v2.txt
+playwright>=1.45
+dnspython>=2.6
+tldextract>=5
+# Puis : python -m playwright install chromium
+#        python scripts/prepare_companion_cache.py

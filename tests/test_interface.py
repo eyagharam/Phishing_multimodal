@@ -99,13 +99,13 @@ def test_ui_starts_without_loading_weights_and_url_submission_works(monkeypatch)
         app.selectbox(key='model_version').set_value('V1 · historique').run()
     assert not app.exception and calls==[]
     app.text_input(key='url_value').set_value('https://example.org/login')
-    app.button[0].click().run()
+    app.button(key='url_submit').click().run()
     assert not app.exception and calls==['load','https://example.org/login']
     assert any(metric.value=='Phishing prédit' for metric in app.metric)
     assert any('41.14 %' in message.value and 'faux positifs' in message.value for message in app.warning)
     assert any('Verdict de sécurité non établi' in message.value for message in app.warning)
     assert len(app.get('progress'))==0
-    app.button[1].click().run()
+    app.button(key='capture_submit').click().run()
     assert not app.exception and any('Choisis une archive' in error.value for error in app.error)
 
 
