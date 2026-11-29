@@ -1,0 +1,76 @@
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\markboth{Introduction générale}{}
+
+\section*{Contexte}
+
+Une page de phishing cherche à obtenir des identifiants, des coordonnées bancaires ou des données personnelles en se faisant
+passer pour un service légitime : une banque, une messagerie, un transporteur, une administration. Pour y parvenir, elle copie
+l'apparence de la marque visée, emprunte son vocabulaire et se cache derrière une adresse qui lui ressemble. Ces pages vivent
+souvent peu de temps et sont hébergées sur des infrastructures variées, ce qui rend les listes noires insuffisantes à elles
+seules.
+
+Une page web porte pourtant plusieurs traces de sa nature réelle. Son \textbf{URL} révèle le domaine qui l'héberge. Son
+\textbf{code HTML} montre ce qu'elle demande à l'utilisateur et où elle envoie les données saisies. Sa \textbf{capture d'écran}
+montre l'identité visuelle qu'elle affiche. Ses \textbf{signaux techniques} (DNS, certificat TLS, enregistrement du domaine,
+redirections) décrivent l'infrastructure qui la sert. Une page de phishing peut soigner l'une de ces traces ; il lui est plus
+difficile de les rendre toutes cohérentes.
+
+Le jeu de données \PhiShark{} \cite{colhak2026phishark}, publié en août 2026, rassemble justement ces quatre familles de
+preuves pour \num{67502} scans de sites (\num{33387} phishing et \num{34115} bénins), collectés entre avril et août 2026. Il
+permet d'étudier la détection multimodale sur des données récentes et brutes, et non sur des caractéristiques précalculées.
+
+\section*{Problématique et objectifs}
+
+Le sujet \cite{sujet2026} demande de détecter automatiquement le phishing en fusionnant ces modalités, et d'évaluer si cette
+fusion améliore la robustesse par rapport aux modèles qui n'en utilisent qu'une, notamment face à de nouvelles campagnes. Il
+fixe trois questions de recherche :
+
+\begin{description}[leftmargin=3.2em,style=nextline]
+  \item[\RQ{1}] La fusion multimodale (texte, HTML, image et signaux techniques) surpasse-t-elle chaque modalité prise
+  isolément ?
+  \item[\RQ{2}] Le modèle multimodal généralise-t-il mieux dans le temps, sur des campagnes postérieures à la période
+  d'entraînement, qu'un modèle unimodal ?
+  \item[\RQ{3}] Quel est le coût de calcul (prétraitement, entraînement, débit) de l'approche distribuée selon le volume de
+  données traité ?
+\end{description}
+
+En cours de projet, une quatrième question s'est imposée : en testant notre premier prototype, le vrai site
+\code{facebook.com} était classé comme phishing. Comprendre pourquoi nous a conduits à analyser un \textbf{biais de collecte}
+du corpus, qui conditionne la lecture de toutes les autres réponses.
+
+\section*{Contributions}
+
+Ce travail apporte cinq contributions :
+
+\begin{enumerate}
+  \item \textbf{Un pipeline multimodal complet} sur \PhiShark{}, construit en trois itérations : des réseaux de neurones
+  entraînés depuis zéro (\vun), puis des caractéristiques explicites et un encodeur visuel préentraîné CLIP gelé (\vdeux),
+  enfin une version débiaisée (\vdeuxun).
+  \item \textbf{Un protocole d'évaluation exigeant}, qui va au-delà d'une simple séparation aléatoire : séparation par
+  familles de sites, test temporel sur les scans d'août 2026, et test sur une source de collecte jamais vue à
+  l'entraînement.
+  \item \textbf{La mise en évidence d'un biais de collecte} : dans ce corpus, la source des données détermine le label. Nous
+  mesurons son effet, identifions les caractéristiques qui le portent, et montrons qu'en le corrigeant, le modèle se replie sur
+  un autre raccourci.
+  \item \textbf{Une mesure du coût de calcul} de l'extraction des preuves en traitement séquentiel, parallèle et distribué
+  avec Apache Spark.
+  \item \textbf{Une application d'analyse explicable}, capable de capturer un site réel de façon isolée et d'expliquer sa
+  décision par modalité.
+\end{enumerate}
+
+\section*{Organisation du travail}
+
+Le corpus brut est en accès contrôlé : il n'a été installé que sur la machine de l'un des deux auteurs. Nous avons donc
+organisé le projet autour de \emph{packs d'expériences} : le code est développé et testé sur des données synthétiques au
+format \PhiShark{}, puis exécuté en une seule commande sur le corpus réel. Seuls des résultats agrégés (métriques, figures,
+modèles) quittent la machine qui détient les données. Cette contrainte a aussi rendu l'ensemble du projet reproductible.
+
+\section*{Plan du rapport}
+
+Le \hyperref[ch:etat]{chapitre~1} présente l'état de l'art et situe notre travail. Le \hyperref[ch:donnees]{chapitre~2}
+décrit le jeu de données et les protocoles d'évaluation. Le \hyperref[ch:methodo]{chapitre~3} expose la démarche et
+l'architecture générale. Le \hyperref[ch:preparation]{chapitre~4} détaille la préparation des données et le pipeline Big Data.
+Le \hyperref[ch:modeles]{chapitre~5} présente les modèles des trois versions. Le \hyperref[ch:resultats]{chapitre~6} répond
+aux questions de recherche. Le \hyperref[ch:application]{chapitre~7} présente l'application. Le
+\hyperref[ch:discussion]{chapitre~8} discute les limites et les perspectives, avant la conclusion générale.

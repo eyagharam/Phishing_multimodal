@@ -24,6 +24,9 @@ def test_one_executed_notebook_and_no_machine_specific_bootstrap_path():
     assert 'C:\\Users\\pc' not in bootstrap
     proof=json.loads((ROOT/'artifacts/verification/presentation_test.json').read_text(encoding='utf8'))
     assert proof['canonical_presentation_executed']
-    assert hashlib.sha256(notebooks[0].read_bytes()).hexdigest()==proof['notebook_sha256']
+    # Git normalise le notebook en LF (.gitattributes) alors que la preuve peut avoir été calculée sur une
+    # copie de travail Windows en CRLF : même contenu, octets différents. On accepte les deux formes.
+    lf=notebooks[0].read_bytes().replace(b'\r\n',b'\n')
+    assert proof['notebook_sha256'] in {hashlib.sha256(lf).hexdigest(),hashlib.sha256(lf.replace(b'\n',b'\r\n')).hexdigest()}
     assert all(c.get('execution_count') is not None for c in document['cells'] if c['cell_type']=='code')
     assert not any(o.get('output_type')=='error' for c in document['cells'] if c['cell_type']=='code' for o in c.get('outputs',[]))

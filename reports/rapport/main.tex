@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\input{preamble}
+
+\begin{document}
+
+% ================================================================ Page de garde
+\begin{titlepage}
+\newgeometry{top=2.2cm,bottom=2.2cm,left=2.6cm,right=2.6cm}
+\sffamily
+{\color{Encre}\large\bfseries TEK-UP University\par}
+{\color{Encre!75}5\textsuperscript{e} année ingénieur --- Data Science \& Intelligence Artificielle\par}
+\vspace{0.4cm}{\color{Turquoise}\rule{\linewidth}{1.2pt}}\par
+\vspace{3.2cm}
+{\color{Turquoise}\large\MakeUppercase{Rapport de projet}\par}
+\vspace{0.5cm}
+{\color{Encre}\fontsize{34}{40}\selectfont\bfseries PhiShark2026\par}
+\vspace{0.4cm}
+{\color{Encre}\LARGE Détection multimodale du phishing :\\[0.15em] URL, HTML, capture d'écran et signaux techniques\par}
+\vspace{1.2cm}
+\begin{minipage}{0.85\linewidth}\color{Encre!80}\large
+Fusion de quatre modalités, évaluation temporelle, analyse du biais de collecte et application d'analyse explicable.
+\end{minipage}
+\vfill
+\begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+{\color{Encre!70}Réalisé par} & {\color{Encre}\bfseries Gharam Eya} \\
+ & {\color{Encre}\bfseries Zouaghi Jihed} \\[0.6em]
+{\color{Encre!70}Encadré par} & {\color{Encre}Mme Jalel Sawssen} \\[0.6em]
+{\color{Encre!70}Année universitaire} & {\color{Encre}2026--2027}
+\end{tabular}\par
+\vspace{1.2cm}
+{\color{Turquoise}\rule{\linewidth}{1.2pt}}
+\restoregeometry
+\end{titlepage}
+
+% ================================================================ Pages liminaires
+\pagenumbering{roman}
+\chapter*{Remerciements}
+\input{chapitres/00_remerciements}
+
+\chapter*{Note sur les outils utilisés}
+\input{chapitres/00_outils}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ================================================================ Corps
+\cleardoublepage
+\pagenumbering{arabic}
+\input{chapitres/01_introduction}
+
+\bibliographystyle{abbrvnat}
+\bibliography{bibliographie}
+
+\end{document}

@@ -11,17 +11,9 @@ import pandas as pd
 import streamlit as st
 from src.app_inference import InferenceEngine,example_scans,project_results
 
-st.set_page_config(page_title='PhiShark2026 — test local',page_icon='🛡️',layout='wide')
-st.markdown('''<style>
-.block-container {max-width:1160px;padding-top:2rem;}
-h1,h2,h3 {color:#10243c;}
-[data-testid="stMetric"] {background:#fff;border:1px solid #dfe7ef;border-radius:14px;padding:18px;}
-.eyebrow {color:#149a91;font-size:.78rem;font-weight:700;letter-spacing:.14em;}
-</style>''',unsafe_allow_html=True)
-st.markdown('<div class="eyebrow">PROJET ACADÉMIQUE · DÉMONSTRATION LOCALE</div>',unsafe_allow_html=True)
-st.title('PhiShark2026')
-st.write('Teste les modèles entraînés sur une adresse ou sur les preuves capturées d’une page.')
-st.caption('Prototype de recherche : prédictions expérimentales, sans verdict de sécurité établi. Aucune visite du site saisi.')
+st.set_page_config(page_title='PhiShark2026 — analyse multimodale',page_icon='🛡️',layout='wide')
+from src import ui_theme
+st.markdown(ui_theme.CSS,unsafe_allow_html=True)
 
 MODEL_NAMES={'U1':'CNN URL','U2':'CNN HTML','U3':'CNN screenshot','U4':'MLP technique',
              'M1':'Moyenne des probabilités','M2':'Fusion des embeddings'}
@@ -30,6 +22,7 @@ V2_AVAILABLE=(ROOT/'models/v2/manifest.json').is_file()
 V3_AVAILABLE=(ROOT/'models/v3/manifest.json').is_file()
 from src.companion_inference import available as companion_available
 BINOME_AVAILABLE=companion_available()
+st.markdown(ui_theme.topbar(BINOME_AVAILABLE),unsafe_allow_html=True)
 version_label=st.sidebar.selectbox('Version des modèles',['V1 · historique']+(['V2 · comparaison expérimentale'] if V2_AVAILABLE else [])+(['V3 · étude URL complémentaire'] if V3_AVAILABLE else [])+(['Binôme · FULL CLIP et stacking'] if BINOME_AVAILABLE else []),index=1 if V2_AVAILABLE else 0,key='model_version')
 MODEL_VERSION='BINOME' if version_label.startswith('Binôme') else ('V3' if version_label.startswith('V3') else ('V2' if version_label.startswith('V2') else 'V1'))
 if st.session_state.get('_active_model_version')!=MODEL_VERSION:
@@ -144,55 +137,60 @@ def full_analysis(url,consent):
         path=Path(directory)/'capture.zip';path.write_bytes(payload)
         result=engine('BINOME').predict_live(path,url)
         with zipfile.ZipFile(path) as archive:screenshot=archive.read('artifacts/screenshot.png')
-    guard=result['guard'];stack=result['models']['FUSION_STACK_NOTEXT']
+    guard=result['guard'];stack=result['models'][result.get('fusion','FUSION_STACK_NOTEXT')]
+    version=(result.get('served') or {}).get('version','v2')
     if guard['verdict']=='trusted':final=dict(decision='Bénin',source='Règle : domaine reconnu (Tranco / domaine officiel)')
     elif guard['verdict']=='impersonation':final=dict(decision='Phishing',source='Règle : marque usurpée dans le nom de domaine')
-    else:final=dict(decision=stack['decision'],source='Stacking FULL (URL + HTML + technique + CLIP)',score=stack['score'],threshold=stack['threshold'])
+    else:final=dict(decision=stack['decision'],source=f'Fusion multimodale {version}',score=stack['score'],threshold=stack['threshold'])
     return dict(url=url,capture=summary,result=result,final=final,screenshot=screenshot,zip=payload)
 
 
 def render_live(live):
-    final=live['final'];result=live['result']
-    text=f"**Décision finale : {final['decision']}** — {final['source']}"
-    if 'score' in final:text+=f" · score {final['score']:.3f} (seuil gelé {final['threshold']:.3f})"
-    {'Bénin':st.success,'Phishing':st.error}.get(final['decision'],st.info)(text)
-    st.caption('Politique annoncée : la règle de domaine s’applique d’abord ; sinon la classe prédite par le stacking. '
-               'Prototype de recherche : ce n’est pas une certification de sécurité. Les scores des modèles restent affichés sans modification.')
-    for reason in result['guard'].get('reasons',[]):st.caption(reason)
-    left,right=st.columns(2)
-    with left:st.image(live['screenshot'],caption='Capture de '+live['capture']['final_url'][:80],width='stretch')
+    final=live['final'];result=live['result'];guard=result['guard']
+    st.markdown(ui_theme.anatomy(live['capture'].get('final_url',live['url']),guard.get('host',''),guard.get('registered_domain','')),unsafe_allow_html=True)
+    short='règle de domaine' if final['source'].startswith('Règle') else 'fusion multimodale'
+    st.markdown(ui_theme.verdict(final['decision'],final['source'],final.get('score'),final.get('threshold')),unsafe_allow_html=True)
+    left,right=st.columns([3,2],gap='medium')
+    with left:
+        st.markdown(ui_theme.stamped_capture(live['screenshot'],final['decision'],short),unsafe_allow_html=True)
+        from urllib.parse import urlsplit
+        shown=urlsplit(live['capture']['final_url']);shown=(shown.hostname or '')+(shown.path if len(shown.path)<40 else shown.path[:40]+'…')
+        st.markdown(f"<p class='ps-caption'>Capture de <span class='ps-mono'>{shown}</span> · HTTP {live['capture'].get('http_status')} · {live['capture'].get('seconds')} s</p>",unsafe_allow_html=True)
     with right:
-        heat=result.get('heatmap')
+        st.markdown(ui_theme.pieces(result['models'],result.get('model_display_names',{})),unsafe_allow_html=True)
+        st.markdown(ui_theme.clues(result.get('evidence'),result.get('visual')),unsafe_allow_html=True)
+    served=result.get('served') or {};comparison=result.get('comparison')
+    fusion=result['models'][result.get('fusion','FUSION_STACK_NOTEXT')]
+    if comparison and comparison['decision']!=fusion['decision']:
+        st.warning(f"Les deux versions ne sont pas d’accord : v2.1 prédit « {fusion['decision']} », v2 prédit « {comparison['decision']} ». "
+                   'Résultat incertain : vérification manuelle conseillée.')
+    note=f"Modèle servi : {served.get('version','v2')}"+(' débiaisé (sources rééquilibrées, indices de collecte retirés)' if served.get('version')=='v2.1' else '')
+    if comparison:note+=f" · v2 pour comparaison : {comparison['decision']} (score {comparison['probability']:.3f}, seuil {comparison['threshold']:.3f})"
+    st.caption(note+'. Règle de domaine d’abord, sinon fusion. Prototype de recherche, pas une certification de sécurité.')
+    heat=result.get('heatmap')
+    with st.expander('Zones de la capture qui ont pesé',expanded=False):
         if heat:
             import base64
             st.image(base64.b64decode(heat['png']),width='stretch',
-                     caption=f"Carte d’occlusion de la tête IMAGE (score {heat['base_score']:.2f}) : rouge = zone qui pousse vers « phishing », bleu = vers « bénin ».")
-    a,b=st.columns(2)
-    with a:
-        st.markdown('**Indices relevés**');icons={'phishing':'🔴','bénin':'🟢','neutre':'⚪'}
-        for item in result.get('evidence') or [dict(indice='Aucun indice particulier.',sens='neutre')]:st.write(icons.get(item['sens'],'⚪')+' '+item['indice'])
-        visual=result.get('visual')
-        if visual:st.write(f"Marque reconnue sur la capture (CLIP zéro-shot) : **{visual['brand'] or 'aucune'}** ({visual['brand_prob']:.0%})")
-    with b:
-        names=result.get('model_display_names',{})
-        st.dataframe(pd.DataFrame([dict(Modèle=names.get(k,k),Score=v['score'],Seuil=v['threshold'],Classe_prédite=v['decision'])
-                                   for k,v in result['models'].items()]),hide_index=True,width='stretch')
+                     caption=f"Score visuel {heat['base_score']:.2f} · rouge : pousse vers phishing · bleu : vers bénin.")
+        else:st.write('Pas de capture exploitable pour cette page.')
     if result.get('contributions'):
-        st.markdown('**Contribution de chaque élément au logit du stacking**')
-        st.bar_chart(pd.Series(result['contributions'],name='Contribution'),horizontal=True)
+        with st.expander('Poids de chaque élément dans la fusion'):
+            st.bar_chart(pd.Series(result['contributions'],name='Contribution'),horizontal=True)
+            st.caption('Positif : vers phishing · négatif : vers bénin.')
+    if guard.get('reasons'):
+        with st.expander('Règle de domaine'):
+            for reason in guard['reasons']:st.caption(reason)
     with st.expander('Conditions de la capture'):
-        st.write(f"HTTP {live['capture'].get('http_status')} · {live['capture'].get('seconds')} s")
         for note in live['capture'].get('notes',[]):st.caption(note)
     st.download_button('Télécharger la capture (ZIP au format PhiShark)',live['zip'],file_name='capture_phishark.zip',mime='application/zip',key='live_zip')
 
 
 live_tab,url_tab,capture_tab,results_tab,science_tab,about_tab=st.tabs(['Analyse complète d’un site','URL seule','Capture multimodale','Exemples et résultats','Résultats scientifiques','Projet et architecture'])
 with live_tab:
-    st.subheader('Analyser un site de bout en bout')
-    st.write('Un navigateur isolé capture la page (sans téléchargement ni envoi de formulaire). L’URL, le HTML, la capture et les mesures '
-             'techniques passent ensuite par le pack FULL (HGB, CLIP gelé, stacking), dans son processus Python vérifié.')
-    st.warning('Analyse active : le site est réellement contacté et des services publics (DNS, RDAP) sont interrogés. Adresses privées ou '
-               'locales refusées. Certains sites bloquent les navigateurs automatisés ; c’est signalé, pas contourné.')
+    st.subheader('Analyser un site')
+    st.caption('Le site est ouvert dans un navigateur isolé, sans téléchargement ni envoi de formulaire, puis ses quatre modalités sont analysées. '
+               'N’analysez que des sites que vous savez sans danger.')
     if not BINOME_AVAILABLE:
         st.info('Pack FULL indisponible : exécuter `python scripts/prepare_companion_cache.py` et installer `requirements_live.txt`.')
     with st.form('live_form'):

@@ -32,24 +32,37 @@ def main():
         from PIL import Image
         from src.v2.explain_visual import occlusion_map
         file=Path(request['path']);url=validate_url(request['url'])
-        engine=V2Engine();raw=engine.analyze(file,url)
-        inverse={value:key for key,value in LABELS.items()}
-        models={inverse.get(key,key):decision(value,engine.bundle['thresholds'][inverse.get(key,key)]) for key,value in raw['modality_scores'].items()
-            if value is not None and math.isfinite(float(value))}
-        models['FUSION_STACK_NOTEXT']=decision(raw['probability'],raw['threshold'])
+        from src.v2 import inference_v21
+        if request.get('version','v21')=='v21' and inference_v21.available():
+            # Modèle servi selon la règle annoncée (serving_choice.json) ; v2 recalculé pour comparaison.
+            engine=inference_v21.V21Engine();raw=engine.analyze(file,url);image_head=raw.pop('image_head',None)
+            models={key:decision(value,raw['modality_thresholds'][key]) for key,value in raw['modality_scores'].items()
+                if value is not None and math.isfinite(float(value)) and key in raw['modality_thresholds']}
+            models['FUSION_STACK']=decision(raw['probability'],raw['threshold']);fusion='FUSION_STACK'
+            served=dict(version='v2.1',variant=engine.manifest['variant'],bundle_sha256=engine.manifest['bundle_sha256'][:16])
+            comparison=dict(version='v2',**raw['comparison_v2'])
+        else:
+            engine=V2Engine();raw=engine.analyze(file,url);image_head=engine.bundle.get('image')
+            inverse={value:key for key,value in LABELS.items()}
+            models={inverse.get(key,key):decision(value,engine.bundle['thresholds'][inverse.get(key,key)]) for key,value in raw['modality_scores'].items()
+                if value is not None and math.isfinite(float(value))}
+            models['FUSION_STACK_NOTEXT']=decision(raw['probability'],raw['threshold']);fusion='FUSION_STACK_NOTEXT'
+            served=dict(version='v2',variant='BASE');comparison=None
         heatmap=None
-        if engine.bundle.get('image') is not None:
+        if image_head is not None:
             with zipfile.ZipFile(file) as archive:
                 if 'artifacts/screenshot.png' in archive.namelist():
                     with Image.open(io.BytesIO(archive.read('artifacts/screenshot.png'))) as image:
-                        result=occlusion_map(image,engine.bundle['image'])
+                        result=occlusion_map(image,image_head)
                     heatmap=dict(base_score=result['base_score'],deltas=result['deltas'],png=base64.b64encode(result['png']).decode())
-        return dict(input_kind='live',url=url,models=models,model_version='BINOME_FULL',experiment_id='P1_groupe_seed0',
-            highlights=['FUSION_STACK_NOTEXT'],modalities_present=[name for name in models if name!='FUSION_STACK_NOTEXT'],
+        return dict(input_kind='live',url=url,models=models,fusion=fusion,served=served,comparison=comparison,
+            model_version='BINOME_FULL',experiment_id='P1_groupe_seed0',
+            highlights=[fusion],modalities_present=[name for name in models if not name.startswith('FUSION')],
             contributions=raw.get('contributions',{}),evidence=raw.get('evidence',[]),visual=raw.get('visual'),
             guard=check_url(url),heatmap=heatmap,network_access=True,ground_truth=None,combinations={},
             model_display_names={'URL':'HGB URL','HTML':'HGB structure HTML','TECH':'HGB technique','IMAGE':'CLIP gelé + logistique',
-                'FUSION_STACK_NOTEXT':'Stacking CLIP/HTML/technique/URL sans TEXT'},
+                'TEXT':'TF-IDF texte visible','FUSION_STACK':'Fusion v2.1 (URL, HTML, texte, technique, CLIP)',
+                'FUSION_STACK_NOTEXT':'Fusion v2 (sans texte)'},
             warnings=['Capture live : format PhiShark reproduit, mesures techniques approximatives (voir conditions de capture).'])
     elif request['kind']=='archive':
         from app_offline_audited import inspect_archive

@@ -1,0 +1,84 @@
+% ---------------------------------------------------------------- Mise en page
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.7cm,right=2.4cm,headheight=14pt]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{libertinus}
+\setsansfont{SourceSansPro}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-RegularIt,BoldItalicFont=*-BoldIt,Scale=MatchLowercase]
+\setmonofont{SourceCodePro}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,Scale=0.88]
+\usepackage[french]{babel}
+\usepackage{csquotes}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,multirow,array,longtable}
+\usepackage{enumitem}
+\usepackage{caption,subcaption}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric,calc}
+\usepackage{siunitx}
+\sisetup{locale=FR,group-minimum-digits=4}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+
+% ---------------------------------------------------------------- Couleurs
+\definecolor{Encre}{HTML}{13294B}
+\definecolor{Turquoise}{HTML}{0B7A8F}
+\definecolor{Leurre}{HTML}{C8102E}
+\definecolor{Verifie}{HTML}{0F7B5F}
+\definecolor{Ambre}{HTML}{B7791F}
+\definecolor{Papier}{HTML}{F2F5F8}
+
+\hypersetup{colorlinks=true,linkcolor=Encre,citecolor=Turquoise,urlcolor=Turquoise,
+  pdftitle={PhiShark2026 — Détection multimodale du phishing},pdfauthor={Gharam Eya, Zouaghi Jihed}}
+
+% ---------------------------------------------------------------- Texte
+\setstretch{1.12}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=0.15em,topsep=0.3em}
+\captionsetup{font=small,labelfont={bf,color=Encre},labelsep=period,width=0.92\linewidth}
+\renewcommand{\arraystretch}{1.18}
+
+% ---------------------------------------------------------------- Titres
+\titleformat{\chapter}[display]
+  {\sffamily\color{Encre}}
+  {\large\color{Turquoise}\MakeUppercase{Chapitre}~\thechapter}
+  {0.4em}{\Huge\bfseries}[\vspace{0.3em}{\color{Turquoise}\titlerule[1.2pt]}]
+\titleformat{name=\chapter,numberless}[display]{\sffamily\color{Encre}}{}{0pt}{\Huge\bfseries}[\vspace{0.3em}{\color{Turquoise}\titlerule[1.2pt]}]
+\titlespacing*{\chapter}{0pt}{0pt}{1.6em}
+\titleformat{\section}{\sffamily\Large\bfseries\color{Encre}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{Encre}}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{Turquoise}}{}{0em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.5em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.35em}
+
+% ---------------------------------------------------------------- En-têtes
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\sffamily\small\color{Encre!70}\leftmark}
+\fancyhead[R]{\sffamily\small\color{Encre!70}PhiShark2026}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\sffamily\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------------------------------------------------------------- Encadrés
+\newtcolorbox{objectif}{enhanced,breakable,colback=Papier,colframe=Papier,boxrule=0pt,
+  borderline west={3pt}{0pt}{Turquoise},left=10pt,right=8pt,top=6pt,bottom=6pt,
+  fontupper=\small,before skip=0.4em,after skip=1em}
+\newtcolorbox{retenir}{enhanced,breakable,colback=Encre!4,colframe=Encre,boxrule=0.6pt,arc=2pt,
+  title={\sffamily\bfseries À retenir},coltitle=white,colbacktitle=Encre,left=8pt,right=8pt,
+  fonttitle=\small,fontupper=\small,before skip=1.2em}
+\newtcolorbox{reponse}[1]{enhanced,breakable,colback=Turquoise!6,colframe=Turquoise,boxrule=0.6pt,arc=2pt,
+  title={\sffamily\bfseries #1},coltitle=white,colbacktitle=Turquoise,left=8pt,right=8pt,fonttitle=\small,fontupper=\small}
+
+% ---------------------------------------------------------------- Raccourcis
+\newcommand{\PhiShark}{PhiShark2026}
+\newcommand{\RQ}[1]{\textsf{\bfseries\color{Turquoise}RQ#1}}
+\newcommand{\vun}{\textsf{v1}}
+\newcommand{\vdeux}{\textsf{v2}}
+\newcommand{\vdeuxun}{\textsf{v2.1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
