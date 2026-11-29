@@ -1,0 +1,18 @@
+{
+  "status": "PASS_DIAGNOSTIC",
+  "historical_parity_scans": 24,
+  "max_abs_score_difference": 7.450580596923828e-09,
+  "facebook_score": 0.9388182759284973,
+  "frozen_primary": 0.15266503393650055,
+  "common_test_fpr": 0.411367726454709,
+  "common_test_fp": 2743,
+  "common_test_benign": 6668,
+  "facebook_unknown_characters": 0,
+  "weights_changed": false,
+  "threshold_deployed_changed": false,
+  "labels_changed": false,
+  "new_model_trained": false,
+  "probes_are_independent_benchmark": false,
+  "frozen_calibration_max_f1_reproduced": true,
+  "operating_policy_study": "Calibration-only thresholds; held-out outputs diagnostic, no selection from them"
+}

@@ -1,0 +1,159 @@
+\chapter{Compréhension du problème et des données}\label{ch:3}
+\chaptermark{Problème et données}
+
+\section{Définir correctement l'observation et le label}
+
+L'unité est un scan identifié par \texttt{scan\_\allowbreak{}id}, relié au CSV et à une archive ZIP. Le label binaire est celui de la réputation annotée. Le contenu capturé peut être une page active, une erreur ou une ressource expirée. Il serait incorrect de déduire automatiquement un nouveau label du seul screenshot ou statut HTTP. Le mémoire ne modifie aucun label pour rapprocher les prédictions d'une attente.
+
+Cette définition explique pourquoi certaines erreurs nécessitent une revue plutôt qu'une correction immédiate. Un phishing historiquement signalé peut ne plus afficher son formulaire lors de la capture. Un site bénin peut héberger une page qui ressemble à une connexion frauduleuse. L'annotation et le contenu ne sont pas des mesures identiques d'un même instant. La pertinence opérationnelle d'un classifieur dépend de la cible choisie et de la disponibilité des preuves au moment de la décision.
+
+\section{Composition et périmètres du corpus}
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\scriptsize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.240000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.095000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.095000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.095000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.095000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.095000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.095000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.095000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.095000\linewidth-2\tabcolsep\relax}}
+\caption{Composition et périmètres du corpus}\label{tab:result-4}\\
+\toprule
+\textbf{Label} & \textbf{Effectif} & \textbf{Début UTC} & \textbf{Fin UTC} & \textbf{http\_\allowbreak{}404} & \textbf{Image lisible} & \textbf{Texte HTML} & \textbf{Image uniforme} & \textbf{URL médiane} \\
+\midrule
+\endfirsthead
+\multicolumn{9}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{Label} & \textbf{Effectif} & \textbf{Début UTC} & \textbf{Fin UTC} & \textbf{http\_\allowbreak{}404} & \textbf{Image lisible} & \textbf{Texte HTML} & \textbf{Image uniforme} & \textbf{URL médiane} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+0 & 34115 & 2026-05-31 & 2026-08-15 & 4629 & 34115 & 33532 & 1568 & 29.000 \\
+1 & 33387 & 2026-04-23 & 2026-08-15 & 990 & 33387 & 32721 & 1876 & 41.000 \\
+\end{longtable}
+\endgroup
+
+Les bornes du tableau sont affichées au jour UTC ; les CSV conservent les horodatages complets.
+
+L'effectif brut n'est pas l'effectif d'entraînement ni celui de la comparaison centrale. Une observation en désaccord avec le manifeste d'intégrité est mise en quarantaine logique : elle demeure dans le corpus brut et son label reste inchangé, mais elle ne participe pas à l'expérience principale. Les 67 501 admissibles sont ensuite répartis en cinq rôles. Le test complet contient 13 439 scans ; la comparaison des 28 utilise 13 212 cas complets, soit 98,31 \% de ce test.
+
+Cette cascade empêche une confusion fréquente : annoncer 67 502 observations comme si elles avaient toutes été utilisées pour tester chaque modèle. La population et le dénominateur accompagnent chaque figure. Les statistiques d'EDA décrivent le brut ; les tableaux de performance décrivent explicitement le test commun ou le test complet. Les observations exclues ne sont pas assimilées à des erreurs ou succès de classification.
+
+\section{Sources, dates et biais de composition}
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\footnotesize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.350000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.325000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.325000\linewidth-2\tabcolsep\relax}}
+\caption{Sources, dates et biais de composition}\label{tab:result-5}\\
+\toprule
+\textbf{Source} & \textbf{Label} & \textbf{Effectif} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{Source} & \textbf{Label} & \textbf{Effectif} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+benign\_\allowbreak{}combined & 0 & 20151 \\
+benign\_\allowbreak{}domains\_\allowbreak{}6616 & 0 & 6122 \\
+benign\_\allowbreak{}platform\_\allowbreak{}strict & 0 & 7842 \\
+openphish & 1 & 30878 \\
+usom & 1 & 2509 \\
+\end{longtable}
+\endgroup
+
+Les noms de source observés sont entièrement associés à une classe dans cette copie : le V de Cramér recalculé vaut 1. Cette association descriptive ne signifie pas que le modèle lit directement la colonne source, qui est exclue de ses entrées. Elle signifie que des caractéristiques indirectes de la capture ou de l'hébergement peuvent également séparer les sources et donc les labels. Le retrait des colonnes évidentes ne suffit pas à éliminer cette possibilité.
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\footnotesize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.350000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.325000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.325000\linewidth-2\tabcolsep\relax}}
+\caption{Sources, dates et biais de composition}\label{tab:result-6}\\
+\toprule
+\textbf{Mois UTC} & \textbf{Label} & \textbf{Effectif} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{Mois UTC} & \textbf{Label} & \textbf{Effectif} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+2026-04 & 1 & 3388 \\
+2026-05 & 0 & 1428 \\
+2026-05 & 1 & 10098 \\
+2026-06 & 0 & 26565 \\
+2026-06 & 1 & 10136 \\
+2026-07 & 1 & 6275 \\
+2026-08 & 0 & 6122 \\
+2026-08 & 1 & 3490 \\
+\end{longtable}
+\endgroup
+
+Les distributions temporelles sont également différentes. Les phishing commencent avant les bénins et certains mois ne contiennent qu'une classe. Une coupe chronologique peut donc changer simultanément période, prévalence et source. Ce constat fournit une explication de l'infaisabilité observée du protocole, mais ne démontre pas à lui seul la cause de chaque erreur future. Une collecte plus équilibrée doit être conçue avant le prochain entraînement.
+
+\par\addvspace{1em}\noindent
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=0.50\textheight,keepaspectratio]{figures/08_EDA_sources_periodes.png}
+\captionof{figure}{Composition par source et mois UTC ; corpus brut, 67 502 scans. Une association ne mesure pas un effet causal sur les prédictions.}\label{fig:result-1}
+\end{minipage}\par\addvspace{1em}
+
+\section{Disponibilité et qualité des captures}
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\scriptsize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.320000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.113333\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.113333\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.113333\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.113333\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.113333\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.113333\linewidth-2\tabcolsep\relax}}
+\caption{Disponibilité et qualité des captures}\label{tab:result-7}\\
+\toprule
+\textbf{classe} & \textbf{Effectif} & \textbf{URL} & \textbf{HTML} & \textbf{IMAGE} & \textbf{TECH} & \textbf{images\_\allowbreak{}uniformes} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{classe} & \textbf{Effectif} & \textbf{URL} & \textbf{HTML} & \textbf{IMAGE} & \textbf{TECH} & \textbf{images\_\allowbreak{}uniformes} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Bénin & 34115 & 34115 & 33532 & 34115 & 34115 & 1568 \\
+Phishing & 33387 & 33387 & 32721 & 33387 & 33387 & 1876 \\
+\end{longtable}
+\endgroup
+
+Une image décodable est disponible pour tous les scans de ce cache, ce qui n'implique pas une image informative. Les captures quasi uniformes sont comptées séparément. Le texte HTML exploitable manque pour une partie des observations, même si un fichier HTML ou une image existe. La disponibilité technique signifie qu'au moins une des mesures autorisées est finie ; elle ne garantit pas l'exhaustivité des JSON.
+
+Le corpus brut contient 66 253 scans complets selon les règles de disponibilité. Ce nombre diffère de la cohorte test commune, qui applique aussi le rôle test et l'admissibilité. Le masque reflète cette définition opérationnelle. Une absence de contenu ne doit pas être remplacée par un exemple fictif ; lorsqu'aucune modalité demandée n'est disponible, les combinaisons s'abstiennent.
+
+\par\addvspace{1em}\noindent
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=0.50\textheight,keepaspectratio]{figures/09_disponibilite_modalites.png}
+\captionof{figure}{Disponibilité exploitable par classe dans le corpus brut ; les quatre modalités suivent la définition exacte du pipeline.}\label{fig:result-2}
+\end{minipage}\par\addvspace{1em}
+
+\section{HTTP, durée enregistrée et sens des valeurs}
+
+Le brut contient 4 629 statuts 404 chez les bénins et 990 chez les phishing. Un statut 404 est un résultat de capture, pas une classe. Sa fréquence dépend notamment de la composition des URL et de l'instant d'observation. Les valeurs de statut hors intervalle valide, dont zéro, sont traitées comme inconnues dans le pipeline ; elles ne constituent pas un nouveau code HTTP.
+
+Les 67 502 durées calculées comme \texttt{scan\_\allowbreak{}finished\_\allowbreak{}at - scan\_\allowbreak{}created\_\allowbreak{}at} sont négatives dans le cache actuel. Cette anomalie systématique interdit d'interpréter ce champ comme un temps physique de capture. Les dates ne sont pas inversées pour obtenir des valeurs positives ; leur sémantique doit être clarifiée auprès du producteur. Les chronométrages d'extraction et d'entraînement rapportés plus loin proviennent d'autres mesures et ne reposent pas sur ces durées.
+
+Ce résultat est une limite de métadonnées à documenter, pas une raison de supprimer silencieusement les observations. Les champs concernés restent hors des entrées des modèles. La généralisation chronologique utilise l'horodatage déclaré et doit être lue avec cette réserve sur la sémantique des dates.
+
+\section{Exemples locaux anonymisés et risques de validité}
+
+Les cas M1\_\allowbreak{}FP\_\allowbreak{}01 et M2\_\allowbreak{}FN\_\allowbreak{}16 sont issus des prédictions réellement enregistrées. Le premier est une observation bénigne avec HTTP 200 et trois features techniques manquantes ; le second est un phishing historique avec HTTP 404, image uniforme et huit features manquantes. Dans les deux cas, le résultat du modèle contredit le label. Aucun de ces éléments ne suffit à conclure que le label est faux ou à attribuer causalement l'erreur à une seule modalité.
+
+Les exemples sont pseudonymisés ; le registre de correspondance reste dans les artefacts privés. Aucun domaine, lien actif, cookie ou texte de formulaire n'est publié. Les descriptions sont structurées à partir des métadonnées, pas présentées comme une inspection humaine des captures. Le chapitre 6 distingue ces cas illustratifs des taux calculés sur l'ensemble du test.
+
+Les risques sont de quatre types : validité de construit entre réputation et capture ; validité interne face aux proxys et répétitions ; validité externe face aux périodes et sources nouvelles ; validité statistique face aux dépendances et comparaisons multiples. Le protocole réduit certains risques contrôlables, sans supprimer les autres par déclaration.

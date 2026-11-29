@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "phase": "full",
+  "n": 67501,
+  "clip_rows": 67501,
+  "identity_groups": 32750,
+  "all_stages_completed": true,
+  "scientific_status": "PARTIAL",
+  "note": "Execution gate only: not a security certificate; group families, source shift and conformal assumptions remain explicit"
+}

@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "original_reproduced": true,
+  "models_fitted": false,
+  "thresholds_selected": false,
+  "labels_modified": false,
+  "scope": "Exploratory feasibility only; no new independent evaluation",
+  "protocols": [
+    {
+      "protocol": "original_quantiles",
+      "status": "NOT_FEASIBLE",
+      "both_classes_in_all_roles": false,
+      "at_least_50_per_class_role": false,
+      "raw_observations": 67501,
+      "purged": 22064,
+      "retained": 45437,
+      "boundaries": [
+        "2026-06-06 22:02:32.438083+00:00",
+        "2026-06-14 06:14:47.772887+00:00",
+        "2026-06-28 10:03:54.770323+00:00",
+        "2026-07-07 22:02:17.939115+00:00"
+      ],
+      "end_exclusive": null,
+      "manifest_sha256": "f546685559ee9f3431886e8c86b025e270cc27083c7b178c343496bd48a7d20c"
+    },
+    {
+      "protocol": "calendar_1",
+      "status": "NOT_FEASIBLE",
+      "both_classes_in_all_roles": false,
+      "at_least_50_per_class_role": false,
+      "raw_observations": 37490,
+      "purged": 12529,
+      "retained": 24961,
+      "boundaries": [
+        "2026-06-01 00:00:00+00:00",
+        "2026-06-04 00:00:00+00:00",
+        "2026-06-07 00:00:00+00:00",
+        "2026-06-10 00:00:00+00:00"
+      ],
+      "end_exclusive": "2026-06-13 00:00:00+00:00",
+      "manifest_sha256": "515e7f44599510a5dff8b8535c0f52a8041de8074bfa7f55c6e11fd95e6bc416"
+    },
+    {
+      "protocol": "calendar_2",
+      "status": "POTENTIALLY_FEASIBLE",
+      "both_classes_in_all_roles": true,
+      "at_least_50_per_class_role": true,
+      "raw_observations": 41230,
+      "purged": 13505,
+      "retained": 27725,
+      "boundaries": [
+        "2026-06-02 00:00:00+00:00",
+        "2026-06-05 00:00:00+00:00",
+        "2026-06-08 00:00:00+00:00",
+        "2026-06-11 00:00:00+00:00"
+      ],
+      "end_exclusive": "2026-06-14 00:00:00+00:00",
+      "manifest_sha256": "0f264b4d78e86739f3bac55b3f23be5b082214153c6e1a8210a0d579cc119ce6"
+    },
+    {
+      "protocol": "calendar_3",
+      "status": "NOT_FEASIBLE",
+      "both_classes_in_all_roles": false,
+      "at_least_50_per_class_role": false,
+      "raw_observations": 46058,
+      "purged": 15696,
+      "retained": 30362,
+      "boundaries": [
+        "2026-06-03 00:00:00+00:00",
+        "2026-06-06 00:00:00+00:00",
+        "2026-06-09 00:00:00+00:00",
+        "2026-06-12 00:00:00+00:00"
+      ],
+      "end_exclusive": "2026-06-15 00:00:00+00:00",
+      "manifest_sha256": "d75e07f3b0ad0a7b0e06a223cb2ae18fd61205bd20c518f18777e961f49cb156"
+    },
+    {
+      "protocol": "calendar_4",
+      "status": "NOT_FEASIBLE",
+      "both_classes_in_all_roles": false,
+      "at_least_50_per_class_role": false,
+      "raw_observations": 46438,
+      "purged": 12827,
+      "retained": 33611,
+      "boundaries": [
+        "2026-06-04 00:00:00+00:00",
+        "2026-06-07 00:00:00+00:00",
+        "2026-06-10 00:00:00+00:00",
+        "2026-06-13 00:00:00+00:00"
+      ],
+      "end_exclusive": "2026-06-16 00:00:00+00:00",
+      "manifest_sha256": "b42b026fd4474df8e2a0635f1340e3598fd68437888823c120211fb0c4681786"
+    },
+    {
+      "protocol": "calendar_5",
+      "status": "POTENTIALLY_FEASIBLE",
+      "both_classes_in_all_roles": true,
+      "at_least_50_per_class_role": true,
+      "raw_observations": 46735,
+      "purged": 13373,
+      "retained": 33362,
+      "boundaries": [
+        "2026-06-05 00:00:00+00:00",
+        "2026-06-08 00:00:00+00:00",
+        "2026-06-11 00:00:00+00:00",
+        "2026-06-14 00:00:00+00:00"
+      ],
+      "end_exclusive": "2026-06-17 00:00:00+00:00",
+      "manifest_sha256": "48c2b404a3d55f2358a3d244e0513a3f41212893fe3540c57f39e453e040555b"
+    }
+  ]
+}

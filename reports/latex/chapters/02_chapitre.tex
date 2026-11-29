@@ -1,0 +1,155 @@
+\chapter{Étude de l’existant et état de l’art}\label{ch:2}
+\chaptermark{État de l’existant}
+
+\section{Représentations URL : motifs et contexte}
+
+Une représentation de caractères conserve la ponctuation, la longueur locale et les segments de l'adresse. Un CNN1D peut apprendre des motifs répétés sans que leur position absolue soit fixe. Une représentation de mots ou de sous-unités associe d'autres régularités, mais dépend d'une segmentation et d'un vocabulaire. Dans les deux cas, les symboles inconnus et la troncature modifient l'information observable.
+
+Notre choix d'un CNN compact permet une branche spécialisée et un embedding fixe. Il reste sensible aux hôtes et chemins propres aux sources du corpus. Retirer le schéma HTTP/HTTPS élimine un raccourci lexical particulier, sans neutraliser l'hébergement, la profondeur des URL ou les locataires. L'état de l'art motive des contrôles de représentation ; il n'autorise pas à déclarer ces biais résolus par une seule normalisation.
+
+\section{Texte HTML et structure DOM}
+
+Le HTML offre à la fois des chaînes visibles et une organisation d'éléments. Les méthodes textuelles peuvent reconnaître des vocabulaires ou des séquences, tandis qu'un graphe DOM expose des relations structurelles. Ces choix impliquent des pertes différentes : supprimer les balises simplifie le texte mais abandonne leurs relations ; conserver un graphe exige un parseur et une architecture adaptés.
+
+Yoon et al. \cite{yoon2024phishing} associent URL caractères, URL mots et DOM dans une fusion apprise. La revue critique détaille leur validation et leurs ablations, avec repères de section et de tableau. L'enseignement retenu ici est de comparer des représentations complémentaires. Notre U2 traite du texte extrait par HTMLParser : il ne conserve pas les arêtes DOM, n'emploie pas de GCN et n'exécute pas JavaScript. Ses résultats ne sont pas une réimplémentation du modèle de Yoon.
+
+\section{Capture visuelle, marque et intention}
+
+Un screenshot peut contenir des indices de mise en page, d'interface et d'identité. Cependant, un classement global d'image n'identifie pas nécessairement la marque ni l'action trompeuse. Réduire une image peut effacer un logo, un champ ou une mention de domaine. Inversement, une apparence de page de connexion existe aussi sur les sites légitimes.
+
+Phishpedia \cite{lin2021phishpedia} et PhishIntention \cite{liu2022phishintention} décrivent des tâches de marque et d'intention plus spécifiques que notre CNN global. La revue les situe à partir des notices officielles, sans prétendre reproduire leurs systèmes. Leurs enseignements servent à éviter une conclusion abusive : une faible AP d'U3 renseigne sur notre représentation et notre population, pas sur l'inutilité universelle de l'image.
+
+\section{Signaux techniques et disponibilité}
+
+Les propriétés DNS, TLS, d'enregistrement et de contenu de page peuvent contribuer à une classification. Mais elles sont aussi affectées par la méthode de capture, les permissions, l'expiration d'un service ou les plateformes partagées. L'absence d'une propriété n'est pas nécessairement une propriété négative du site. La distinction entre faux, zéro et inconnu doit être explicitée au niveau des données.
+
+Notre allowlist ne contient pas de source de collecte ni de statut HTTP comme feature directe. Elle contient toutefois des mesures de présence et de compte, accompagnées de masques. Ces informations peuvent devenir des proxys. Les retirer toutes sans expérience supprimerait également une partie du signal. Le mémoire décrit donc précisément leur sémantique et borne les conclusions : leur contribution est mesurée ; leur part causale de biais ne l'est pas.
+
+\section{CrossPhire : apport et différence de protocole}
+
+La thèse d'Almakhamreh \cite{almakhamreh2024thesis} et l'article de 2026 \cite{almakhamreh2026crossphire} étudient trois modalités sur plusieurs corpus avec des encodeurs textuels et visuels plus riches. Ils examinent le transfert entre datasets, ce qui constitue un changement réel de population. Ils sont distingués dans la bibliographie et la revue ; leurs configurations et résultats ne sont pas fusionnés en une performance unique.
+
+Le transfert est un enseignement méthodologique pour RQ2, et non une justification de notre AP. Deux datasets peuvent partager des types de sources, des captures ou des périodes ; même un test externe doit donc être décrit. Notre résultat groupé n'est pas placé sur le même axe qu'une accuracy bibliographique. Le choix d'un encodeur plus puissant reste une perspective à évaluer avec le même soin porté aux populations.
+
+\section{Analyse critique des publications de référence}
+
+\subsection{Yoon, Buu et Kim — Electronics, 2024}
+
+\textbf{Objectif et données.} Détecter le phishing en associant des indices URL et DOM. Les bénins proviennent de Common Crawl et les phishing de PhishTank ; la section 4.1 décrit une sélection à 60 000 bénins et 14 912 HTML phishing exploitables. \textbf{Architecture/fusion.} CNN de caractères URL, Transformer de mots URL et GCN du DOM ; représentations concaténées puis combinaison apprise. \textbf{Évaluation.} Validation croisée à dix plis (§4.3), ablations (§4.5, tableau 7), accuracy, précision, rappel et F1. Le tableau 7 indique une accuracy de 0,8952 pour l'URL caractères, 0,8739 pour le DOM seul et 0,9884 pour l'ensemble. L'expérience externe (§4.7) n'inclut que des phishing : elle ne mesure donc pas un FPR externe.
+
+\textbf{Lecture critique et transfert.} L'intérêt pour notre projet est la question de complémentarité, et non l'adoption automatique de son score. Deux branches différentes sur la même URL ne sont pas deux sources de collecte indépendantes. Un graphe DOM représente les liens entre éléments ; notre texte visible ne conserve pas cette topologie. Affirmer que notre CNN HTML « reproduit Yoon » serait donc incorrect. La validation croisée n'est pas interchangeable avec notre séparation par groupes, et aucune des deux ne remplace une évaluation chronologique. Les valeurs publiées doivent rester dans le tableau bibliographique, jamais dans le benchmark PhiShark.
+
+Source : \href{https://doi.org/10.3390/electronics13163344}{article et DOI officiels}, §§3–4, tableaux 3, 5, 7 et 8. Une différence entre tableaux ou conventions de moyennage ne doit pas être corrigée silencieusement par le rédacteur : nous utilisons le tableau identifié pour chaque valeur.
+
+\subsection{Almakhamreh — thèse de master Hacettepe, 2024}
+
+\textbf{Objectif/données.} CrossPhire étudie URL, texte et screenshots sur Phish360 et quatre corpus : PILWD-134K, VanNL126K, PhishIntention et PWD2016. \textbf{Architecture/fusion.} GramBeddings URL, représentations textuelles de Transformers et ResNet50/DenseNet121 pour l'image, réunis dans un modèle multimodal. \textbf{Protocole/résultats.} Comparaisons intra-corpus et inter-corpus ; le tableau 6.6 rapporte 99,21 \% d'accuracy sur Phish360 pour CP-EX-2/ResNet50. Le chapitre 6 examine également la dégradation en transfert. Les configurations de texte et d'image diffèrent entre expériences : leurs résultats ne doivent pas être amalgamés.
+
+\textbf{Lecture critique et transfert.} Cette thèse fournit un contrepoint utile à l'idée qu'une très bonne validation interne suffit. Le choix du parseur, la langue du texte et la représentation visuelle font partie du système mesuré. Notre petite image 96×96 et notre CNN appris depuis zéro ne possèdent pas les mêmes acquis qu'un encodeur visuel préentraîné. L'écart n'autorise ni à déclarer notre image universellement inutile, ni à annoncer qu'un ResNet résoudra nécessairement notre problème. La bonne expérience future modifierait l'encodeur à données, groupes et budget de sélection contrôlés. Elle ne sera pas inventée pour compléter ce rapport.
+
+Source : \href{https://openaccess.hacettepe.edu.tr/items/52a1fd1b-60a5-482e-8235-a51a32f10e01}{notice universitaire et PDF}, chapitres 4–6, tableaux 6.5–6.9. Il s'agit d'un mémoire de master, distinct de l'article de 2026. Nous ne fusionnons pas leurs résultats dans une moyenne bibliographique.
+
+\subsection{Almakhamreh et Bozkir — CrossPhire, Applied Sciences, 2026}
+
+\textbf{Objectif/architecture.} Approfondissement de la détection URL–texte–image avec comparaison concaténation et mixture of experts. \textbf{Données/protocole.} Cinq datasets, expériences internes et transfert 80/20 entre corpus (§6.3, tableau 11). \textbf{Métriques/résultats.} Accuracy, précision, rappel et F1 ; le transfert Phish360 vers PhishIntention atteint 94,66 \% d'accuracy dans le protocole décrit. Les résultats dépendent du couple entraînement–test : ce chiffre n'est pas une performance générale ni une AP.
+
+\textbf{Lecture critique et transfert.} L'article motive une évaluation dont la population change réellement. Une fusion intermédiaire sur embeddings gelés, comme notre M2, n'est pas une mixture of experts : elle n'utilise pas un routeur de spécialistes. La comparaison pertinente porte sur la capacité de chaque conception à gérer complémentarité et indisponibilité, pas sur un rapprochement de chiffres produits avec des corpus différents. Le travail fournit aussi un exemple de protocole à préparer pour une collecte indépendante ; il ne valide pas rétrospectivement notre test exploré.
+
+Source : \href{https://doi.org/10.3390/app16020751}{DOI et texte officiels}, §§5, 6.2–6.3 et 7, tableaux 10–12. Les paramètres et résultats de cette publication ne sont pas attribués à la thèse 2024.
+
+\subsection{Phishpedia et PhishIntention}
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\footnotesize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.350000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.325000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.325000\linewidth-2\tabcolsep\relax}}
+\caption{Synthèse des données et résultats}\label{tab:result-2}\\
+\toprule
+\textbf{Travail} & \textbf{Objectif, méthode et évaluation officiellement décrits} & \textbf{Enseignement et limite de transfert} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{Travail} & \textbf{Objectif, méthode et évaluation officiellement décrits} & \textbf{Enseignement et limite de transfert} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lin et al., Phishpedia, USENIX Security 2021 & Reconnaissance et rapprochement de logos avec des références de marques ; évaluation comparative et étude sur le terrain. La notice rapporte 1 704 nouveaux sites en 30 jours. & Détecter une marque usurpée apporte une explication spécifique. Notre classifieur d'image globale n'accomplit pas cette identification ; aucune équivalence d'architecture ou de protocole n'est revendiquée. \\
+Liu et al., PhishIntention, USENIX Security 2022 & Analyse visuelle de marque, collecte d'identifiants et interaction avec la page ; évaluation comparative et terrain. La notice décrit 139 contre 1 033 faux positifs pour un nombre de détections similaire à la baseline comparée. & La ressemblance visuelle seule ne prouve pas l'intention de phishing. Notre système ne navigue pas activement et ne vérifie pas l'intention par interaction. Les comptages du papier ne sont pas des FP de PhiShark. \\
+\end{longtable}
+\endgroup
+
+Sources : \href{https://www.usenix.org/conference/usenixsecurity21/presentation/lin}{Phishpedia, notice et BibTeX}, \href{https://www.usenix.org/conference/usenixsecurity22/presentation/liu-ruofan}{PhishIntention, notice et BibTeX}. Les valeurs ci-dessus sont des résultats publiés, sans confrontation numérique directe avec notre AP.
+
+\section{Synthèse critique et hypothèses}
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\footnotesize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.250000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.187500\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.187500\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.187500\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.187500\linewidth-2\tabcolsep\relax}}
+\caption{Synthèse critique et hypothèses}\label{tab:result-3}\\
+\toprule
+\textbf{Étude} & \textbf{Preuves} & \textbf{Conception} & \textbf{Protocole} & \textbf{Limite de transfert} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{Étude} & \textbf{Preuves} & \textbf{Conception} & \textbf{Protocole} & \textbf{Limite de transfert} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Yoon 2024 \cite{yoon2024phishing} & URL caractères/\allowbreak{}mots +\allowbreak{} DOM & CNN +\allowbreak{} Transformer +\allowbreak{} GCN, fusion apprise & Validation croisée ; externe phishing seuls & Complémentarité ; pas notre représentation HTML \\
+Thèse 2024 \cite{almakhamreh2024thesis} & URL +\allowbreak{} texte +\allowbreak{} image & Encodeurs spécialisés, fusion multimodale & Intra/\allowbreak{}inter-corpus, configurations distinctes & Ne pas assimiler une accuracy à notre AP \\
+CrossPhire 2026 \cite{almakhamreh2026crossphire} & URL +\allowbreak{} texte +\allowbreak{} image & Concaténation et mixture of experts & Cinq corpus, transfert & Notre M2 n’est pas une MoE \\
+Phishpedia \cite{lin2021phishpedia} & Visuel +\allowbreak{} références de marque & Reconnaissance de logos & Comparaison et terrain & Notre CNN ne reconnaît pas explicitement une marque \\
+PhishIntention \cite{liu2022phishintention} & Apparence +\allowbreak{} interaction & Analyse d’intention & Comparaison et terrain & Notre système ne navigue pas activement \\
+\end{longtable}
+\endgroup
+
+Le cadre bibliographique distingue trois niveaux : ce que chaque publication mesure sur son corpus ; l'hypothèse que ce résultat suggère ; et ce que notre expérience permet réellement de constater. Par exemple, la complémentarité justifie H1, mais l'image ne doit pas être déclarée informative avant d'examiner U3 et les contrastes à méthode fixée. L'écart entre M1 et M2 justifie une question de décision différente de la question de classement.
+
+Le registre H1–H15 figure en annexe et dans \texttt{scientific/\allowbreak{}02\_\allowbreak{}HYPOTHESES\_\allowbreak{}ET\_\allowbreak{}PREUVES.md}. H1, H2, H4, H6, H7, H9, H10, H12 et H14 structurent la discussion. Les hypothèses d'équivalence et de causalité disposent d'exigences supplémentaires que les différences ponctuelles de métrique ne satisfont pas. La conclusion reprendra explicitement leurs statuts.
+
+\section{Complément critique aligné sur les références du sujet}
+
+\section{Vulfin et al. (2026)}
+
+L’article éditeur décrit quatre branches spécialisées et un vote pondéré, avec attribution par SHAP, Grad-CAM ou attention. Il motive notre comparaison entre preuves indépendantes et fusion tardive. Son système lourd et son corpus diffèrent du nôtre : ses scores ne sont pas des résultats reproductibles de PhiShark. Nos contributions linéaires expliquent un logit local ; elles ne remplacent pas une explication visuelle ni une validation causale.
+
+Source primaire : \href{https://www.mdpi.com/2504-4990/8/1/11}{Source primaire}
+
+\section{CrossPhire (Almakhamreh et Bozkir, 2026)}
+
+Le travail compare des fusions et évalue plusieurs jeux de données, avec un intérêt particulier pour le texte visible et la généralisation entre corpus. Il motive l’ablation et la séparation entre bon classement interne et robustesse externe. Nos encodeurs gelés et notre petit CNN image ne reproduisent pas son apprentissage conjoint ; ses résultats ne doivent pas être transférés à notre prototype.
+
+Source primaire : \href{https://www.mdpi.com/2076-3417/16/2/751}{Source primaire}
+
+\section{PhishAgent (Cao et al., 2024)}
+
+Le résumé des auteurs présente un agent multimodal avec bases de connaissances et reconnaissance de marques. Il rappelle qu’un motif lexical de marque ne suffit pas à identifier l’intention d’une page. Notre interface hors ligne ne réimplémente ni agent, ni recherche en ligne, ni ces capacités de reconnaissance ; cette approche est une perspective distincte.
+
+Source primaire : \href{https://arxiv.org/abs/2408.10738}{Source primaire}
+
+\section{Aljofey et al. (2022)}
+
+L’article associe URL, liens et texte HTML à un classifieur classique. Il justifie une baseline TF-IDF et des mesures par catégorie de features avant d’adopter un réseau plus complexe. Les auteurs soulignent des limites de langue et de contenu obscurci. Notre étude ajoute image, technique et contrôle des familles, avec un protocole et des données différents ; aucun classement direct de scores n’est valide.
+
+Source primaire : \href{https://www.nature.com/articles/s41598-022-10841-5}{Source primaire}
+
+\section{FusionNet (Sun et al., 2023)}
+
+Référence tri-modale indiquée dans le sujet et retrouvée dans le sommaire officiel des actes HPCC/DSS/SmartCity/DependSys 2023. Le texte intégral n’a pas été audité ici : aucune architecture détaillée ou métrique nouvelle n’est inventée. L’intérêt pour le projet est la question d’une fusion URL/HTML/visuel, distincte d’un benchmark URL seul.
+
+Catalogue primaire des actes : \href{https://www.proceedings.com/content/073/073917webtoc.pdf}{Source primaire}
+
+\section{Dritsas et Trigka (2025)}
+
+Référence Big Data fournie dans le sujet, DOI 10.1109/ACCESS.2025.3552042. Le texte éditeur n’est pas accessible dans cette session ; aucune performance de cet article n’est reprise comme preuve locale. Notre conclusion repose sur les 48 mesures exécutées, et non sur une promesse générale de passage à l’échelle de Spark.
+
+Les références complémentaires du sujet sont identifiées dans la bibliographie : \cite{vulfin2026xai,cao2024phishagent,aljofey2022urlhtml,sun2023fusionnet,dritsas2025spark}. Les réserves d’accès au texte intégral sont explicites.

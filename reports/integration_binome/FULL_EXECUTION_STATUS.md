@@ -1,0 +1,66 @@
+# Exécution FULL du binôme
+
+Statut : **PASS**. Le FULL est autorisé uniquement après le smoke réel PASS. Aucun entraînement terminé n’est revendiqué sans les fichiers correspondants.
+
+```json
+{
+  "status": "PASS",
+  "phase": "full",
+  "n": 67501,
+  "elapsed_seconds": 18879.962748527527
+}
+```
+
+Configuration prévue : trois graines 0/1/2, 200 bootstrap, quatre fractions, trois répétitions RQ3, deux workers, batch CLIP 4, Spark 1g. Cache `data/processed/full_binome`, sorties `resultats_a_renvoyer/v2`. Chaque processus a un PID et un journal persistant dans `integration_execution`.
+
+## Mesures réellement disponibles
+
+| protocol | seed | model | n | AP | precision | recall | FPR | FNR | TP | FP | FN | TN |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P1_groupe | 0 | URL | 18944 | 0.9676081826820249 | 0.928752107925801 | 0.8428341877725917 | 0.14382978723404255 | 0.15716581222740833 | 11015 | 845 | 2054 | 5030 |
+| P1_groupe | 0 | URL+POP | 18944 | 0.9695781772100215 | 0.9345881952133549 | 0.8396204759354197 | 0.13072340425531914 | 0.16037952406458034 | 10973 | 768 | 2096 | 5107 |
+| P1_groupe | 0 | HTML | 18944 | 0.9658919073645751 | 0.9446910839807621 | 0.7815441120208126 | 0.10178723404255319 | 0.21845588797918736 | 10214 | 598 | 2855 | 5277 |
+| P1_groupe | 0 | TEXT | 18944 | 0.978164550983176 | 0.9745944018541629 | 0.8365597979952559 | 0.04851063829787234 | 0.16344020200474407 | 10933 | 285 | 2136 | 5590 |
+| P1_groupe | 0 | TECH | 18944 | 0.9906220195171729 | 0.9601918465227818 | 0.919121585431173 | 0.08476595744680851 | 0.08087841456882705 | 12012 | 498 | 1057 | 5377 |
+| P1_groupe | 0 | IMAGE | 18944 | 0.9065630895254042 | 0.8580417169453542 | 0.7617262223582524 | 0.2803404255319149 | 0.23827377764174762 | 9955 | 1647 | 3114 | 4228 |
+| P1_groupe | 0 | FUSION_STACK | 18944 | 0.9966727980922055 | 0.9775060741437417 | 0.9543193817430561 | 0.04885106382978723 | 0.04568061825694392 | 12472 | 287 | 597 | 5588 |
+| P1_groupe | 0 | FUSION_STACK_NOTEXT | 18944 | 0.9957521286799502 | 0.969465058750773 | 0.9595990511898386 | 0.06723404255319149 | 0.04040094881016143 | 12541 | 395 | 528 | 5480 |
+| P1_groupe | 0 | FUSION_STACK_POP | 18944 | 0.996680765843215 | 0.977109375 | 0.9569974749406993 | 0.049872340425531916 | 0.04300252505930069 | 12507 | 293 | 562 | 5582 |
+| P1_groupe | 0 | FUSION_MEAN | 18944 | 0.9955860625177089 | 0.9771728898650769 | 0.9531716275154947 | 0.049531914893617024 | 0.04682837248450533 | 12457 | 291 | 612 | 5584 |
+| P1_groupe | 0 | FUSION_EARLY | 18944 | 0.9964901324965884 | 0.9680557683468669 | 0.9669446782462315 | 0.07097872340425532 | 0.03305532175376846 | 12637 | 417 | 432 | 5458 |
+| P2_temporel | 0 | URL | 5538 | 0.5859574760114361 | 0.32987312572087657 | 0.7118855009334163 | 0.591198168404986 | 0.2881144990665837 | 1144 | 2324 | 463 | 1607 |
+| P2_temporel | 0 | HTML | 5538 | 0.8487935061396216 | 0.5343364197530864 | 0.8618543870566272 | 0.30704655303993894 | 0.1381456129433728 | 1385 | 1207 | 222 | 2724 |
+| P2_temporel | 0 | TEXT | 5538 | 0.882621621638791 | 0.6633439057544177 | 0.911014312383323 | 0.1890104299160519 | 0.08898568761667702 | 1464 | 743 | 143 | 3188 |
+| P2_temporel | 0 | TECH | 5538 | 0.6355611734791189 | 0.36180555555555555 | 0.9726197884256378 | 0.7013482574408547 | 0.027380211574362212 | 1563 | 2757 | 44 | 1174 |
+| P2_temporel | 0 | IMAGE | 5538 | 0.6056703216127334 | 0.3814326351176623 | 0.9178593652769135 | 0.6084965657593487 | 0.08214063472308653 | 1475 | 2392 | 132 | 1539 |
+| P2_temporel | 0 | FUSION_STACK | 5538 | 0.8382399264054542 | 0.4800851322590453 | 0.9825762289981331 | 0.43500381582294584 | 0.017423771001866872 | 1579 | 1710 | 28 | 2221 |
+| P2_temporel | 0 | FUSION_STACK_NOTEXT | 5538 | 0.8153703522049613 | 0.40010180707559173 | 0.9782202862476664 | 0.5995929788857797 | 0.021779713752333563 | 1572 | 2357 | 35 | 1574 |
+| P2_temporel | 0 | FUSION_MEAN | 5538 | 0.8639087065378926 | 0.5063497232171931 | 0.9676415681393902 | 0.38565250572373444 | 0.032358431860609826 | 1555 | 1516 | 52 | 2415 |
+| P2_temporel | 0 | FUSION_EARLY | 5538 | 0.9479181515693238 | 0.6372509150061001 | 0.9751088985687617 | 0.22691427117781734 | 0.024891101431238294 | 1567 | 892 | 40 | 3039 |
+
+Les lignes P1 et P2 peuvent concerner des populations différentes. La cohorte commune aligne les modalités à l’intérieur de chaque protocole ; elle ne rend pas les versions ou protocoles directement comparables. Les graines 0/1/2 changent à la fois les partitions et le modèle ; la graine 0 utilise trois plis OOF, les autres deux. Leur dispersion ne mesure donc pas uniquement l’aléa d’initialisation.
+
+completed_validation.json : **PASS_TECHNICAL_CHECKS**.
+
+inference_parity.json : **PASS_TECHNICAL_PARITY**.
+
+served_bundle_verification.json : **PASS_SERVED_BUNDLE_MATCHES_P1**.
+
+rq3_memory_scope.json : **PASS_SAMPLED_MEMORY**.
+
+share_review.json : **PASS_SHARE_REVIEW**.
+
+## Dernier relevé de suivi
+
+```json
+{
+  "utc": "2026-11-29T00:36:00.100486+00:00",
+  "stage": "starting",
+  "status": "PASS",
+  "available_ram": 2398765056,
+  "rss_sum_bytes": 5070848,
+  "processes": 1
+}
+```
+
+Suivi local détaillé : `../PhiShark-Binome-V2/integration_execution/LIVE_PROGRESS.md`.

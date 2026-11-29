@@ -1,0 +1,9 @@
+{
+  "status": "COMMITTED",
+  "branch": "results-binome-v2-20261128",
+  "commit": "a2380a9f43e540299b571e050c20e815000de01b",
+  "files": 53,
+  "results_directory": "resultats_a_renvoyer/v2_audite",
+  "push_performed": false,
+  "push_status": "BLOCKED_PERMISSION"
+}

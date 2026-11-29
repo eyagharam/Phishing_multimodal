@@ -1,0 +1,9 @@
+url,model_input,score,threshold,predicted_class,unknown_characters
+https://www.facebook.com/,www.facebook.com/,0.9388182759284973,0.15266503393650055,1,0
+https://facebook.com/,facebook.com/,0.9072608351707458,0.15266503393650055,1,0
+https://www.facebook.com,www.facebook.com/,0.9388182759284973,0.15266503393650055,1,0
+http://www.facebook.com/,www.facebook.com/,0.9388182759284973,0.15266503393650055,1,0
+https://www.google.com/,www.google.com/,0.5613825917243958,0.15266503393650055,1,0
+https://www.wikipedia.org/,www.wikipedia.org/,0.33146166801452637,0.15266503393650055,1,0
+https://www.microsoft.com/,www.microsoft.com/,0.4473572075366974,0.15266503393650055,1,0
+https://github.com/,github.com/,0.027361363172531128,0.15266503393650055,0,0

@@ -1,0 +1,10 @@
+{
+  "status": "PASS_TECHNICAL_PARITY",
+  "multimodal_models": 6,
+  "combinations": 22,
+  "max_capture_score_difference": 7.187643631390017e-07,
+  "url_score_difference": 0.0,
+  "security_validation": false,
+  "source_sha256": "475a1e2a0963aa9f23842436d8c7ac0a28e295b78f6a79b5410158fecdbca9be",
+  "release_manifest_sha256": "247f4401c8eaae21b1078d83180a8591e4a10fc68e775cba4fc4c0144c3f4e8a"
+}

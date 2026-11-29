@@ -1,0 +1,13 @@
+{
+  "status": "PASS_VERIFIED_PAIRS",
+  "verified_pairs": 1653,
+  "preliminary_crossings": 376,
+  "final_crossings": 0,
+  "source_sha256": "267116bec1a9bcb49b264e71739e85ccd0d32322aa22d603739bea07edc10e57",
+  "open_html_candidates": 4712,
+  "cross_label_html_candidates": 154,
+  "labels_modified": false,
+  "note": "Archived HTML-only candidates remain unverified; no automatic label changes or automatic exclusion.",
+  "v1_original_crossings": 280,
+  "v1_crossings_involving_test": 161
+}

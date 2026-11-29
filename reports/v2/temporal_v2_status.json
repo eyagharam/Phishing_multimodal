@@ -1,0 +1,38 @@
+{
+  "calendars": [
+    {
+      "calendar": 2,
+      "status": "POTENTIALLY_FEASIBLE",
+      "boundaries": [
+        "2026-06-02 00:00:00+00:00",
+        "2026-06-05 00:00:00+00:00",
+        "2026-06-08 00:00:00+00:00",
+        "2026-06-11 00:00:00+00:00"
+      ],
+      "purged": 15095,
+      "retained": 26135,
+      "groups_overlap_after_purge": 0,
+      "source_of_groups": "V2 exact identities and encoded collision closure",
+      "scores_consulted": false
+    },
+    {
+      "calendar": 5,
+      "status": "POTENTIALLY_FEASIBLE",
+      "boundaries": [
+        "2026-06-05 00:00:00+00:00",
+        "2026-06-08 00:00:00+00:00",
+        "2026-06-11 00:00:00+00:00",
+        "2026-06-14 00:00:00+00:00"
+      ],
+      "purged": 15072,
+      "retained": 31663,
+      "groups_overlap_after_purge": 0,
+      "source_of_groups": "V2 exact identities and encoded collision closure",
+      "scores_consulted": false
+    }
+  ],
+  "models_trained": false,
+  "RQ2": "PARTIAL",
+  "original_protocol": "NOT_FEASIBLE: historical calibration has no benign class",
+  "note": "Stronger V2 groups can invalidate candidates that were feasible under a weaker raw-identity grouping."
+}

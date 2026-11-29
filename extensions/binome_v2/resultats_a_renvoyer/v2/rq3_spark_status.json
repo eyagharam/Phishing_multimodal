@@ -1,0 +1,7 @@
+{
+  "spark": "OK",
+  "jvm_startup_seconds": 10.483175200002734,
+  "version": "4.0.5",
+  "master": "local[2]",
+  "memory": "1g"
+}

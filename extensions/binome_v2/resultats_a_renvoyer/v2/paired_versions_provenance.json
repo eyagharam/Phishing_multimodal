@@ -1,0 +1,19 @@
+{
+  "status": "PASS_PAIRED_DIAGNOSTIC",
+  "n": 1988,
+  "phishing": 1096,
+  "groups": 773,
+  "thresholds_changed": false,
+  "training_performed": false,
+  "labels_agree": true,
+  "selection_from_paired_test": false,
+  "strict_groups_outside_local_development": true,
+  "excluded_paired_rows_for_stronger_family_overlap": 9146,
+  "local_test_role": "test_historical_diagnostic",
+  "limitations": [
+    "Intersection is a new conditional diagnostic population, not an external benchmark",
+    "Training size, representations, split policy and fold counts differ; this does not isolate architecture causally",
+    "V1 has documented historical family leakage and is retained separately, without a superiority claim",
+    "Intervals are conditional on fitted checkpoints, not repeated neural training"
+  ]
+}

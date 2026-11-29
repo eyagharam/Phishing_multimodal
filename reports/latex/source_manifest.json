@@ -1,0 +1,465 @@
+{
+  "schema": 1,
+  "run": "77162f55317be0844ec3",
+  "markdown_normalized_sha256": "91d4f2c4b21f1b32d1dce7063b9306f55ec388ed667e7333018f09d26881ae52",
+  "chapters": 8,
+  "tables": 57,
+  "figures": 17,
+  "table_sources": [
+    {
+      "number": 1,
+      "title": "Sigles et conventions",
+      "rows": 12,
+      "columns": 2
+    },
+    {
+      "number": 2,
+      "title": "Synthèse des données et résultats",
+      "rows": 2,
+      "columns": 3
+    },
+    {
+      "number": 3,
+      "title": "Synthèse critique et hypothèses",
+      "rows": 5,
+      "columns": 5
+    },
+    {
+      "number": 4,
+      "title": "Composition et périmètres du corpus",
+      "rows": 2,
+      "columns": 9
+    },
+    {
+      "number": 5,
+      "title": "Sources, dates et biais de composition",
+      "rows": 5,
+      "columns": 3
+    },
+    {
+      "number": 6,
+      "title": "Sources, dates et biais de composition",
+      "rows": 8,
+      "columns": 3
+    },
+    {
+      "number": 7,
+      "title": "Disponibilité et qualité des captures",
+      "rows": 2,
+      "columns": 7
+    },
+    {
+      "number": 8,
+      "title": "Identités, contenus et construction des groupes",
+      "rows": 8,
+      "columns": 3
+    },
+    {
+      "number": 9,
+      "title": "Cinq rôles et ajustements train-only",
+      "rows": 5,
+      "columns": 4
+    },
+    {
+      "number": 10,
+      "title": "CNN1D URL et HTML",
+      "rows": 6,
+      "columns": 4
+    },
+    {
+      "number": 11,
+      "title": "CNN screenshot",
+      "rows": 8,
+      "columns": 3
+    },
+    {
+      "number": 12,
+      "title": "MLP technique et choix d'optimisation",
+      "rows": 5,
+      "columns": 6
+    },
+    {
+      "number": 13,
+      "title": "Les 22 combinaisons et leurs dépendances",
+      "rows": 11,
+      "columns": 3
+    },
+    {
+      "number": 14,
+      "title": "Vue d'ensemble des six modèles centraux",
+      "rows": 6,
+      "columns": 5
+    },
+    {
+      "number": 15,
+      "title": "Vue d'ensemble des six modèles centraux",
+      "rows": 6,
+      "columns": 8
+    },
+    {
+      "number": 16,
+      "title": "Combinaisons bimodales : comparer à méthode fixée",
+      "rows": 12,
+      "columns": 6
+    },
+    {
+      "number": 17,
+      "title": "Triplets et quadruplet : proximité n'est pas équivalence",
+      "rows": 10,
+      "columns": 7
+    },
+    {
+      "number": 18,
+      "title": "Contribution marginale et bootstrap apparié",
+      "rows": 7,
+      "columns": 6
+    },
+    {
+      "number": 19,
+      "title": "M1 contre M2 : lire les matrices avant de choisir",
+      "rows": 2,
+      "columns": 5
+    },
+    {
+      "number": 20,
+      "title": "Politiques primary et recall85",
+      "rows": 4,
+      "columns": 9
+    },
+    {
+      "number": 21,
+      "title": "Analyse des faux positifs et faux négatifs",
+      "rows": 8,
+      "columns": 10
+    },
+    {
+      "number": 22,
+      "title": "Cohorte commune, cas disponibles et couverture",
+      "rows": 6,
+      "columns": 9
+    },
+    {
+      "number": 23,
+      "title": "Benchmark pandas/PyArrow réellement effectué",
+      "rows": 8,
+      "columns": 8
+    },
+    {
+      "number": 24,
+      "title": "Protocole chronologique et infaisabilité précise",
+      "rows": 5,
+      "columns": 3
+    },
+    {
+      "number": 25,
+      "title": "Exemple d'entrée/sortie et limites du score",
+      "rows": 6,
+      "columns": 5
+    },
+    {
+      "number": 26,
+      "title": "Dictionnaire des 21 caractéristiques techniques",
+      "rows": 21,
+      "columns": 5
+    },
+    {
+      "number": 27,
+      "title": "Matrices des 28 configurations",
+      "rows": 28,
+      "columns": 8
+    },
+    {
+      "number": 28,
+      "title": "Matrices des 28 configurations",
+      "rows": 28,
+      "columns": 6
+    },
+    {
+      "number": 29,
+      "title": "Cas d'erreur réels pseudonymisés",
+      "rows": 20,
+      "columns": 8
+    },
+    {
+      "number": 30,
+      "title": "Hypothèses et force des conclusions",
+      "rows": 15,
+      "columns": 5
+    },
+    {
+      "number": 31,
+      "title": "Réponse synthétique au sujet de l'enseignante",
+      "rows": 3,
+      "columns": 3
+    },
+    {
+      "number": 32,
+      "title": "Synthèse des données et résultats",
+      "rows": 4,
+      "columns": 8
+    },
+    {
+      "number": 33,
+      "title": "Synthèse des données et résultats",
+      "rows": 12,
+      "columns": 9
+    },
+    {
+      "number": 34,
+      "title": "Synthèse des données et résultats",
+      "rows": 2,
+      "columns": 9
+    },
+    {
+      "number": 35,
+      "title": "Synthèse des données et résultats",
+      "rows": 4,
+      "columns": 4
+    },
+    {
+      "number": 36,
+      "title": "Synthèse des données et résultats",
+      "rows": 29,
+      "columns": 8
+    },
+    {
+      "number": 37,
+      "title": "Synthèse des données et résultats",
+      "rows": 6,
+      "columns": 4
+    },
+    {
+      "number": 38,
+      "title": "Synthèse des données et résultats",
+      "rows": 4,
+      "columns": 7
+    },
+    {
+      "number": 39,
+      "title": "Synthèse des données et résultats",
+      "rows": 8,
+      "columns": 3
+    },
+    {
+      "number": 40,
+      "title": "Synthèse des données et résultats",
+      "rows": 24,
+      "columns": 4
+    },
+    {
+      "number": 41,
+      "title": "Synthèse des données et résultats",
+      "rows": 2,
+      "columns": 9
+    },
+    {
+      "number": 42,
+      "title": "Synthèse des données et résultats",
+      "rows": 4,
+      "columns": 4
+    },
+    {
+      "number": 43,
+      "title": "Composition des partitions",
+      "rows": 16,
+      "columns": 6
+    },
+    {
+      "number": 44,
+      "title": "Classement et compromis entre erreurs sur une même cohorte",
+      "rows": 11,
+      "columns": 7
+    },
+    {
+      "number": 45,
+      "title": "Seuils et matrices de confusion",
+      "rows": 11,
+      "columns": 6
+    },
+    {
+      "number": 46,
+      "title": "Classement et compromis entre erreurs sur une même cohorte",
+      "rows": 9,
+      "columns": 7
+    },
+    {
+      "number": 47,
+      "title": "Seuils et matrices de confusion",
+      "rows": 9,
+      "columns": 6
+    },
+    {
+      "number": 48,
+      "title": "Sensibilité aux graines et aux compositions",
+      "rows": 11,
+      "columns": 5
+    },
+    {
+      "number": 49,
+      "title": "Classement et compromis entre erreurs sur une même cohorte",
+      "rows": 11,
+      "columns": 7
+    },
+    {
+      "number": 50,
+      "title": "Seuils et matrices de confusion",
+      "rows": 11,
+      "columns": 6
+    },
+    {
+      "number": 51,
+      "title": "Différences d’AP et intervalles appariés",
+      "rows": 2,
+      "columns": 7
+    },
+    {
+      "number": 52,
+      "title": "Différences d’AP et intervalles appariés",
+      "rows": 17,
+      "columns": 8
+    },
+    {
+      "number": 53,
+      "title": "Couverture des ensembles et abstention",
+      "rows": 4,
+      "columns": 7
+    },
+    {
+      "number": 54,
+      "title": "Couverture des ensembles et abstention",
+      "rows": 4,
+      "columns": 5
+    },
+    {
+      "number": 55,
+      "title": "Coût des trois moteurs d’extraction",
+      "rows": 12,
+      "columns": 7
+    },
+    {
+      "number": 56,
+      "title": "Coût des trois moteurs d’extraction",
+      "rows": 12,
+      "columns": 4
+    },
+    {
+      "number": 57,
+      "title": "Classement et compromis entre erreurs sur une même cohorte",
+      "rows": 4,
+      "columns": 5
+    }
+  ],
+  "figure_sources": [
+    {
+      "number": 1,
+      "source": "reports/FIGURES_ET_RESULTATS/08_EDA_sources_periodes.png",
+      "file": "figures/08_EDA_sources_periodes.png",
+      "sha256": "61b9c61d9d1bd1f2c069d20fb6210669d28beb0f26901778ef74f6f750dc52d8"
+    },
+    {
+      "number": 2,
+      "source": "reports/FIGURES_ET_RESULTATS/09_disponibilite_modalites.png",
+      "file": "figures/09_disponibilite_modalites.png",
+      "sha256": "01326056f5f9afdcf9ed24e51bfced8a97c7389cf42de5f11b87b12e0916a1de"
+    },
+    {
+      "number": 3,
+      "source": "reports/FIGURES_ET_RESULTATS/01_modeles_AP.png",
+      "file": "figures/01_modeles_AP.png",
+      "sha256": "251a0a8fb2bf1b6c780a803de02a1d1e957b63ac59e9e7f0e9b2a3c9548f55b4"
+    },
+    {
+      "number": 4,
+      "source": "reports/FIGURES_ET_RESULTATS/02_combinaisons_heatmap.png",
+      "file": "figures/02_combinaisons_heatmap.png",
+      "sha256": "6fbecd2b0769da23bf1ffc3539a1167c4219f8e81186a38b37ff14585fd8b59a"
+    },
+    {
+      "number": 5,
+      "source": "reports/FIGURES_ET_RESULTATS/10_compromis_comptages.png",
+      "file": "figures/10_compromis_comptages.png",
+      "sha256": "d9c6fa9d70080a437e892264cb9bbc2a38f27976228da71b0f6d1be834daa501"
+    },
+    {
+      "number": 6,
+      "source": "reports/FIGURES_ET_RESULTATS/03_compromis_FPR_rappel.png",
+      "file": "figures/03_compromis_FPR_rappel.png",
+      "sha256": "1b255bf549b1094aba85628e21aaea514f19ea4bfeb9fcc861bc0c4d7454bc76"
+    },
+    {
+      "number": 7,
+      "source": "reports/FIGURES_ET_RESULTATS/04_precision_recall.png",
+      "file": "figures/04_precision_recall.png",
+      "sha256": "435e90fdd19f1dfdd0c7cc042d37eb0cb0658fb86bc6377bd6d935bd63f6ebf0"
+    },
+    {
+      "number": 8,
+      "source": "reports/FIGURES_ET_RESULTATS/06_bigdata_temps.png",
+      "file": "figures/06_bigdata_temps.png",
+      "sha256": "c57207be1d5049bf78bc52ba55a0d3463b87c87c715fb1dcad377977bc6a0114"
+    },
+    {
+      "number": 9,
+      "source": "reports/FIGURES_ET_RESULTATS/07_bigdata_debit.png",
+      "file": "figures/07_bigdata_debit.png",
+      "sha256": "e5f492314a513a94192d5e44c7ba66c871df7aba0bddc8e05b08b06b478292ba"
+    },
+    {
+      "number": 10,
+      "source": "reports/v2/figures/v2_external_pr_roc.png",
+      "file": "figures/v2_external_pr_roc.png",
+      "sha256": "28994b8b9dd76f94df520563281229eb1936731d4f0b9d0fcd10a550fb04248a"
+    },
+    {
+      "number": 11,
+      "source": "reports/v2/figures/v2_external_scores.png",
+      "file": "figures/v2_external_scores.png",
+      "sha256": "6c3fa2dd7fd7871b78774a46cb4c3e58845744659bb5a0406ffcbb0fc6ac2344"
+    },
+    {
+      "number": 12,
+      "source": "reports/v2/figures/v2_historical_confusion.png",
+      "file": "figures/v2_historical_confusion.png",
+      "sha256": "68100684368da3314fbd0de3be18224f8a549c503388ec7cbe649f02868dfe99"
+    },
+    {
+      "number": 13,
+      "source": "reports/v2/figures/v2_learning_curves.png",
+      "file": "figures/v2_learning_curves.png",
+      "sha256": "4926a8be4a39c629754651c6db37344c4b6deccf6d7b4a6d9cea06b9afff413d"
+    },
+    {
+      "number": 14,
+      "source": "reports/v2/figures/v2_threshold_tradeoff.png",
+      "file": "figures/v2_threshold_tradeoff.png",
+      "sha256": "2cb6ce3cd045e9cbf148dcc015f9facb5ee9722facebaa706d842dfd0d5c0265"
+    },
+    {
+      "number": 15,
+      "source": "reports/v3/figures/v3_new_test_curves.png",
+      "file": "figures/v3_new_test_curves.png",
+      "sha256": "fc3c732168869672a3fbbdf5a5376bba0dee5237d2e686c6e4367033f8f2903b"
+    },
+    {
+      "number": 16,
+      "source": "reports/integration_binome/fig_served_bundle_common.png",
+      "file": "figures/fig_served_bundle_common.png",
+      "sha256": "9d8521a25dd902e3081446d39618bdbb58122ecf108fd46787c9579db20b172b"
+    },
+    {
+      "number": 17,
+      "source": "reports/final/RQ3_scalability.png",
+      "file": "figures/RQ3_scalability.png",
+      "sha256": "55e70da6c213d4d296a25937e1a107066b6945bc4577dd383f5cc4dfe01be96b"
+    }
+  ],
+  "training_performed": false,
+  "notebook_files_protected": [
+    "notebooks/PhiShark2026_FINAL.ipynb"
+  ],
+  "readiness_supplement_sha256": "b5019df21570484bce5b55402b1d7062550a0a7ec5ea6ee75d0426a913490b5e",
+  "v2_synthesis_sha256": "38984d9941183cb605006ab7d8e755fd31b18cca6faf4e2838ed3df7833d7fc1",
+  "bibliography_entries": 18,
+  "v3_synthesis_sha256": "a173fb03482a54092136a85ca5e85c78c140f80ca086f7d2d7580d54073e2ce3",
+  "partner_synthesis_sha256": "945b98b5c758c61fc6804ee91381ecbea64379309dc8ca66f2863f0bd9e852c5"
+}

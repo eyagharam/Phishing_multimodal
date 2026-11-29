@@ -1,0 +1,65 @@
+{
+  "status": "PASS_URL_ONLY",
+  "files": [
+    {
+      "split": "train",
+      "file": "0000.parquet",
+      "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/refs%2Fconvert%2Fparquet/default/train/0000.parquet",
+      "file_bytes": 49639686,
+      "transferred_bytes": 134484,
+      "rows": 1000,
+      "row_metadata_sha256": "967d3aba8b63f0d740b0004f591ae8f442811e4b703a2e107746071243bf89e5"
+    },
+    {
+      "split": "train",
+      "file": "0001.parquet",
+      "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/refs%2Fconvert%2Fparquet/default/train/0001.parquet",
+      "file_bytes": 322018201,
+      "transferred_bytes": 456476,
+      "rows": 5780,
+      "row_metadata_sha256": "49ca84f5f1e408216a146f3ab3abee5f6f1909f385820aa5674494201b9fe52f"
+    },
+    {
+      "split": "train",
+      "file": "0002.parquet",
+      "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/refs%2Fconvert%2Fparquet/default/train/0002.parquet",
+      "file_bytes": 354725131,
+      "transferred_bytes": 505065,
+      "rows": 6506,
+      "row_metadata_sha256": "b2dae9df3faf2c0d850834d20c5ede8ba3bb2a70f3e4993ada6a0e521a64dac0"
+    },
+    {
+      "split": "test",
+      "file": "0000.parquet",
+      "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/refs%2Fconvert%2Fparquet/default/test/0000.parquet",
+      "file_bytes": 55340975,
+      "transferred_bytes": 136069,
+      "rows": 1000,
+      "row_metadata_sha256": "630cb02f9dad5663748a7f057f4edcd9c541239ffc3d817c45fc2850a6280dc5"
+    },
+    {
+      "split": "test",
+      "file": "0001.parquet",
+      "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/refs%2Fconvert%2Fparquet/default/test/0001.parquet",
+      "file_bytes": 349640343,
+      "transferred_bytes": 420601,
+      "rows": 5236,
+      "row_metadata_sha256": "f35797981e0103fee92e27e8472fdeb9892ca8a0187093196bb36a0f375fda81"
+    },
+    {
+      "split": "test",
+      "file": "0002.parquet",
+      "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/refs%2Fconvert%2Fparquet/default/test/0002.parquet",
+      "file_bytes": 309443239,
+      "transferred_bytes": 447579,
+      "rows": 5759,
+      "row_metadata_sha256": "051586d44d87a81c99090124846203715fbe2e96bfd3bb3dd2081a1b0a41439c"
+    }
+  ],
+  "license": "CC BY 4.0 anti-phishing research",
+  "source": "https://huggingface.co/datasets/phreshphish/phreshphish",
+  "malicious_sites_visited": false,
+  "html_downloaded": false,
+  "screenshots_available": false,
+  "selection": "First three published Parquet shards per native split, fixed before model scoring; convenience sample"
+}

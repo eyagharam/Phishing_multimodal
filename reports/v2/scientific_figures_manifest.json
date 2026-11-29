@@ -1,0 +1,26 @@
+{
+  "experiment": "v2_familyclosure_20261128T101910523945Z",
+  "files": [
+    {
+      "file": "reports/v2/figures/v2_external_pr_roc.png",
+      "sha256": "28994b8b9dd76f94df520563281229eb1936731d4f0b9d0fcd10a550fb04248a"
+    },
+    {
+      "file": "reports/v2/figures/v2_external_scores.png",
+      "sha256": "6c3fa2dd7fd7871b78774a46cb4c3e58845744659bb5a0406ffcbb0fc6ac2344"
+    },
+    {
+      "file": "reports/v2/figures/v2_historical_confusion.png",
+      "sha256": "68100684368da3314fbd0de3be18224f8a549c503388ec7cbe649f02868dfe99"
+    },
+    {
+      "file": "reports/v2/figures/v2_learning_curves.png",
+      "sha256": "4926a8be4a39c629754651c6db37344c4b6deccf6d7b4a6d9cea06b9afff413d"
+    },
+    {
+      "file": "reports/v2/figures/v2_threshold_tradeoff.png",
+      "sha256": "2cb6ce3cd045e9cbf148dcc015f9facb5ee9722facebaa706d842dfd0d5c0265"
+    }
+  ],
+  "metrics_modified": false
+}

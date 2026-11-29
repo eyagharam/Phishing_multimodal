@@ -1,0 +1,180 @@
+\chapter{Choix techniques et modélisation}\label{ch:5}
+\chaptermark{Modélisation}
+
+\section{Formalisation et conventions de calcul}
+\begin{align}
+\mathcal{L}&=-\frac1N\sum_{i=1}^N\left[\alpha y_i\log \sigma(\ell_i)+(1-y_i)\log(1-\sigma(\ell_i))\right],\\
+\alpha&=N_{0,\mathrm{train}}/N_{1,\mathrm{train}}.
+\end{align}
+Cette écriture correspond à la pondération positive de la BCE sur logits, avec le rapport des classes du train propre à la branche.
+\begin{equation}
+p_{M1}(i)=\frac{\sum_{j=1}^{4}m_{ij}p_{ij}}{\sum_{j=1}^{4}m_{ij}},\qquad \sum_jm_{ij}>0.
+\end{equation}
+\begin{equation}
+z_i=[h_{i,U1};h_{i,U2};h_{i,U3};h_{i,U4};m_i]\in\mathbb{R}^{132},\qquad p_{M2}(i)=\sigma(g_{\theta}(\operatorname{standardise}(z_i))).
+\end{equation}
+La moyenne M1 n'apprend pas de méta-modèle. M2 apprend sa tête sur \texttt{train\_fusion}, avec encodeurs gelés et normalisation ajustée sur ce rôle.
+
+\section{Contrat commun des branches}
+
+Les quatre branches associent une entrée spécialisée à un embedding de 32 valeurs et un logit. Pendant l'apprentissage, la perte utilise le logit directement ; pour les métriques, une sigmoid produit un score entre 0 et 1. Ce score n'est pas une probabilité de risque externe calibrée. Les masques de disponibilité sont déterminés avant la fusion et les identifiants restent alignés aux lignes de prédiction.
+
+Un embedding est une représentation apprise qui n'attribue pas nécessairement un sens humain à chaque coordonnée. Son intérêt est d'exposer à la tête de fusion davantage d'information qu'une seule probabilité. Ce choix accroît aussi le nombre de paramètres et le risque d'apprentissage de corrélations propres au corpus. La comparaison M1/M2 mesure un système complet avec son protocole de seuil ; elle ne isole pas tous ces mécanismes séparément.
+
+\section{CNN1D URL et HTML}
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\footnotesize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.250000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.250000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.250000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.250000\linewidth-2\tabcolsep\relax}}
+\caption{CNN1D URL et HTML}\label{tab:result-10}\\
+\toprule
+\textbf{Étape} & \textbf{U1} & \textbf{U2} & \textbf{Précision} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{Étape} & \textbf{U1} & \textbf{U2} & \textbf{Précision} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Indices & B×256 & B×1024 & Caractères URL /\allowbreak{} tokens HTML \\
+Embedding 24 & B×256×24 & B×1024×24 & PAD=0 ; vocabulaire train seul \\
+Conv1d 24→48, k5/\allowbreak{}s2/\allowbreak{}p2 & B×48×128 & B×48×512 & ReLU \\
+Conv1d 48→32, k3/\allowbreak{}s2/\allowbreak{}p1 & B×32×64 & B×32×256 & ReLU \\
+AdaptiveMaxPool1d(1) & B×32 & B×32 & Embedding exporté \\
+Dropout 0,25 +\allowbreak{} Linear32→1 & B & B & Logit puis sigmoid en inférence \\
+\end{longtable}
+\endgroup
+
+Les deux réseaux partagent une architecture, mais ni le vocabulaire ni la granularité de l'entrée. L'embedding de 24 valeurs transforme un identifiant discret en vecteur. Les convolutions 24→48 puis 48→32 utilisent des noyaux de 5 et 3, des strides de 2 et des activations ReLU. Le max-pooling adaptatif réduit la dimension de longueur et conserve un vecteur de 32 valeurs. La tête applique un dropout de 0,25 puis une projection vers un logit.
+
+Pour U1, une longueur fixe de 256 impose un budget de lecture de l'adresse ; une partie finale peut être perdue pour les URL longues. Pour U2, 1 024 tokens représentent un compromis de calcul, sans garantie de contenir tous les indices d'une grande page. Les vocabulaires sont ajustés exclusivement sur l'entraînement des encodeurs. Le pooling facilite une sortie fixe mais perd une partie de l'ordre fin : l'architecture n'est pas un analyseur de structure HTML.
+
+\section{CNN screenshot}
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\footnotesize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.350000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.325000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.325000\linewidth-2\tabcolsep\relax}}
+\caption{CNN screenshot}\label{tab:result-11}\\
+\toprule
+\textbf{Étape U3} & \textbf{Tenseur} & \textbf{Précision} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{Étape U3} & \textbf{Tenseur} & \textbf{Précision} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+RGB normalisé & B×3×96×96 & Division par 255 \\
+Conv k5/\allowbreak{}s2/\allowbreak{}p2 +\allowbreak{} BN/\allowbreak{}ReLU & B×24×48×48 & 3→24 canaux \\
+Conv k3/\allowbreak{}s2/\allowbreak{}p1 +\allowbreak{} BN/\allowbreak{}ReLU & B×48×24×24 & 24→48 \\
+Conv k3/\allowbreak{}s2/\allowbreak{}p1 +\allowbreak{} BN/\allowbreak{}ReLU & B×64×12×12 & 48→64 \\
+AdaptiveAvgPool2d(2,2) & B×64×2×2 & 256 valeurs aplaties \\
+Linear256→64/\allowbreak{}ReLU/\allowbreak{}Dropout0,2 & B×64 & Projection \\
+Linear64→32/\allowbreak{}ReLU & B×32 & Embedding \\
+Linear32→1 & B & Logit \\
+\end{longtable}
+\endgroup
+
+U3 emploie trois convolutions avec BatchNorm et ReLU : 3→24→48→64 canaux. Les trois strides de 2 ramènent une image 96×96 à des cartes 12×12 avant pooling adaptatif 2×2. Les 256 valeurs sont projetées en 64 puis 32 ; le dropout de cette projection vaut 0,2. Une tête linéaire produit le logit. Aucune préconnaissance de marque n'est fournie à ce réseau entraîné depuis zéro.
+
+Cette architecture permet une baseline visuelle compacte mais ne peut être présentée comme un ResNet de l'état de l'art. L'analyse ultérieure examine son signal observé, la qualité des captures et ses contributions marginales. Pour attribuer causalement sa faiblesse à la résolution, il faudrait conserver les partitions et comparer des résolutions selon un budget contrôlé, sans consulter le test pour choisir la meilleure.
+
+\section{MLP technique et choix d'optimisation}
+
+U4 reçoit 42 valeurs : mesures standardisées et masques. Le MLP applique 42→64, ReLU, dropout 0,25, puis 64→32, ReLU, et 32→1. La structure dense convient à ce vecteur numérique, sans imposer une notion artificielle de voisinage spatial entre champs DNS et TLS. La présence de masques ne garantit pas la robustesse : une tête peut s'appuyer fortement sur la disponibilité si celle-ci corrèle au label.
+
+Les modèles utilisent AdamW, un learning rate de 0,001, un weight decay de 0,0001 et une BCEWithLogits pondérée selon le rapport de classes du train propre à la branche. Le batch vaut 32 ; le budget maximal est de dix époques avec patience deux. Le meilleur checkpoint maximise l'AP de validation et est restauré avant export. Ces valeurs décrivent l'expérience exécutée, pas des hyperparamètres démontrés optimaux par recherche exhaustive.
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\scriptsize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.320000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.136000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.136000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.136000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.136000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.136000\linewidth-2\tabcolsep\relax}}
+\caption{MLP technique et choix d'optimisation}\label{tab:result-12}\\
+\toprule
+\textbf{Modèle} & \textbf{Époque} & \textbf{AP validation} & \textbf{Temps (s)} & \textbf{Paramètres} & \textbf{Calcul} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{Modèle} & \textbf{Époque} & \textbf{AP validation} & \textbf{Temps (s)} & \textbf{Paramètres} & \textbf{Calcul} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+U1 & 8 & 0.993029 & 188.058 & 11873 & cpu \\
+U2 & 9 & 0.980964 & 469.649 & 394481 & cpu \\
+U3 & 2 & 0.753943 & 505.998 & 58785 & cpu \\
+U4 & 3 & 0.924991 & 171.303 & 4865 & cpu \\
+M2 & 6 & 0.998437 & 40.680 & 10625 & cpu \\
+\end{longtable}
+\endgroup
+
+Les temps enregistrés ne sont pas comparables à une collecte de nouvelles pages ni à une latence utilisateur. Ils concernent l'apprentissage local sur les caches déjà extraits. Le temps de M2 ne comprend pas toute la préparation des embeddings. Une somme de durées partielles ne constituerait pas un coût complet de production.
+
+\section{M1 : moyenne des scores disponibles}
+
+Pour un scan i et des masques m(i,j), M1 calcule la somme des scores p(i,j) des branches disponibles, divisée par la somme de leurs masques. La règle conserve des poids égaux renormalisés. Elle n'apprend pas un modèle supplémentaire et ne doit pas être appelée stacking. Lorsque seule une modalité est disponible, sa moyenne est simplement son score ; lorsque rien n'est disponible, aucun score valide ne peut être produit.
+
+La simplicité de M1 constitue une baseline importante. Elle permet de comparer l'ajout d'une modalité sans modifier un méta-modèle complexe. Mais des scores de branches de qualité ou d'échelle différentes ne sont pas nécessairement comparables comme probabilités calibrées. Une branche faible peut perturber la moyenne. Les sous-ensembles permettent d'examiner cet effet empiriquement.
+
+\section{M2 : fusion intermédiaire sur encodeurs gelés}
+
+Les quatre embeddings de 32 valeurs sont concaténés avec quatre masques : 4×32+4=132 entrées. Les embeddings manquants sont représentés par des zéros et le masque précise la disponibilité. Une normalisation ajustée sur train\_\allowbreak{}fusion précède le MLP 132→64→32→1, avec les mêmes types d'activation et dropout que la tête dense. Les poids des encodeurs ne sont pas mis à jour pendant cet apprentissage.
+
+Cette fusion peut apprendre des interactions qu'une moyenne ne représente pas. Elle reste dépendante de la qualité des embeddings et de la composition de train\_\allowbreak{}fusion. Elle n'est ni une mixture of experts ni un entraînement conjoint de bout en bout. Les quatre masques donnent une information de disponibilité à la tête, sans garantir le comportement sur des motifs d'absence peu rencontrés.
+
+\section{Les 22 combinaisons et leurs dépendances}
+
+Les onze sous-ensembles comprennent six paires, quatre triplets et le quadruplet. Chaque ensemble est évalué par LATE et LINEAR\_\allowbreak{}EMBED. Dans LINEAR\_\allowbreak{}EMBED, un StandardScaler et une régression logistique sont ajustés sur train\_\allowbreak{}fusion ; les paramètres déclarés sont C=1, max\_\allowbreak{}iter=500 et class\_\allowbreak{}weight=balanced. Cette tête est distincte de M2, qui est un MLP. Les deux ne doivent pas être confondus sous l'étiquette unique « fusion intermédiaire » sans précision.
+
+Les encodeurs sont partagés entre les variantes. La ligne LATE à quatre modalités reprend fonctionnellement M1, avec de très petits écarts possibles d'arrondi numérique dans les scores. Les 28 lignes ne sont donc pas 28 preuves indépendantes. Ce partage limite le coût et rend les contrastes possibles, tout en imposant une analyse appariée et une prudence face aux comparaisons multiples.
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\footnotesize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.350000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.325000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.325000\linewidth-2\tabcolsep\relax}}
+\caption{Les 22 combinaisons et leurs dépendances}\label{tab:result-13}\\
+\toprule
+\textbf{sous\_\allowbreak{}ensemble} & \textbf{méthodes} & \textbf{modalités} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{sous\_\allowbreak{}ensemble} & \textbf{méthodes} & \textbf{modalités} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+URL+\allowbreak{}HTML & LATE ; LINEAR\_\allowbreak{}EMBED & 2 \\
+URL+\allowbreak{}IMAGE & LATE ; LINEAR\_\allowbreak{}EMBED & 2 \\
+URL+\allowbreak{}TECH & LATE ; LINEAR\_\allowbreak{}EMBED & 2 \\
+HTML+\allowbreak{}IMAGE & LATE ; LINEAR\_\allowbreak{}EMBED & 2 \\
+HTML+\allowbreak{}TECH & LATE ; LINEAR\_\allowbreak{}EMBED & 2 \\
+IMAGE+\allowbreak{}TECH & LATE ; LINEAR\_\allowbreak{}EMBED & 2 \\
+URL+\allowbreak{}HTML+\allowbreak{}IMAGE & LATE ; LINEAR\_\allowbreak{}EMBED & 3 \\
+URL+\allowbreak{}HTML+\allowbreak{}TECH & LATE ; LINEAR\_\allowbreak{}EMBED & 3 \\
+URL+\allowbreak{}IMAGE+\allowbreak{}TECH & LATE ; LINEAR\_\allowbreak{}EMBED & 3 \\
+HTML+\allowbreak{}IMAGE+\allowbreak{}TECH & LATE ; LINEAR\_\allowbreak{}EMBED & 3 \\
+URL+\allowbreak{}HTML+\allowbreak{}IMAGE+\allowbreak{}TECH & LATE ; LINEAR\_\allowbreak{}EMBED & 4 \\
+\end{longtable}
+\endgroup
+
+\section{Seuils, calibration et préservation du test}
+
+La politique primary choisit le seuil maximisant le F1 sur calibration ; en cas d'égalité à la tolérance numérique du code, le seuil le plus élevé est retenu. La politique recall85 choisit le seuil le plus élevé maintenant au moins 85 \% de rappel sur calibration. Le code exige les deux classes et des scores finis. Le rôle calibration ne contient pas un apprentissage de Platt ou une régression isotone : les probabilités ne sont pas recalibrées par ces méthodes.
+
+Les seuils sont figés avant l'inférence test. Les modifier après observation des erreurs rendrait le test participant à la sélection. Le présent mémoire compare seulement les politiques déjà enregistrées. Un rappel de calibration de 85 \% n'est pas une promesse de rappel test, comme le montrent les résultats du chapitre suivant. Tout protocole futur doit définir son objectif opérationnel sur une validation historique distincte, puis conserver une évaluation scellée.

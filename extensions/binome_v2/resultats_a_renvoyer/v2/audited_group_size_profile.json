@@ -1,0 +1,10 @@
+{
+  "groups": 32750,
+  "min": 1,
+  "median": 1.0,
+  "p90": 2.0,
+  "p99": 10.0,
+  "max": 11620,
+  "largest_group_fraction": 0.1721455978429949,
+  "private_group_identifiers_exported": false
+}

@@ -1,0 +1,32 @@
+\chapter{Introduction générale}\label{ch:1}
+\chaptermark{Introduction}
+
+Le sujet de l’enseignante \cite{enseignante_phishing_subject}, le cadre CRISP-DM \cite{chapman2000crispdm} et le corpus PhiShark \cite{colhak2026phishark} délimitent cette étude expérimentale.
+
+\section{Problème de détection et décision de sécurité}
+
+Une page de phishing vise à obtenir une action trompeuse, par exemple la saisie d'identifiants, en se faisant passer pour un service attendu. Un filtre automatique doit décider à partir d'indices imparfaits. Une URL peut contenir une longue chaîne légitime de paramètres ; une page malveillante peut posséder un certificat TLS valide. Déduire le label d'un seul indice revient à confondre une corrélation du corpus et une règle de sécurité.
+
+Le coût des erreurs donne son sens à l'évaluation. Un faux positif peut interrompre l'accès à un service autorisé et mobiliser un analyste. Un faux négatif laisse passer une observation annotée phishing. Une même accuracy peut résulter de compromis opposés entre ces coûts. Le mémoire examine donc le classement des scores et la décision à seuil fixé, en conservant séparément leurs interprétations.
+
+Le cas réel M1\_\allowbreak{}FP\_\allowbreak{}01 illustre le problème : l'URL annotée bénigne compte 184 caractères, le statut est 200 et le screenshot est lisible selon le parseur ; M1 produit pourtant un score supérieur à son seuil. Ces métadonnées montrent une erreur de décision, sans démontrer que la longueur de l'URL en est la cause. Ce distinguo entre observation et explication causale gouverne toute l'analyse.
+
+\section{Pourquoi associer quatre modalités ?}
+
+Les modalités interrogent des aspects différents d'une capture. L'URL décrit une adresse et une organisation lexicale. Le texte HTML décrit un message extrait. Le screenshot représente une apparence à résolution donnée. Les JSON techniques décrivent des propriétés ou disponibilités de preuves. L'hypothèse multimodale est qu'une observation ambiguë dans un espace puisse être mieux classée lorsqu'un autre fournit une information complémentaire.
+
+Cette hypothèse n'implique ni indépendance des modalités ni amélioration automatique. Une page d'erreur peut produire simultanément un HTML pauvre et une image uniforme. La disponibilité de plusieurs JSON peut dépendre du collecteur ou de l'hébergement. L'ajout d'un score faible dans une moyenne peut dégrader un bon score. La multimodalité crée donc une question expérimentale, pas un argument de performance suffisant.
+
+Notre protocole confronte cette question à une cohorte commune, puis étudie les cas incomplets séparément. Cela permet d'attribuer un écart de métrique à une configuration sur les mêmes observations, tout en reconnaissant la sélection introduite par les cas complets. Les modèles ne seront pas comparés sur des populations silencieusement différentes.
+
+\section{Questions imposées par le sujet}
+
+Le document de l'enseignante, lu dans sa copie locale de deux pages, définit trois questions. RQ1 demande si la fusion surpasse chaque modalité isolée. RQ2 demande si cet avantage se maintient sur des campagnes postérieures à l'entraînement. RQ3 demande le coût de calcul selon le volume pour une approche distribuée. Les trois questions ne sont pas interchangeables : un gain interne répond partiellement à RQ1, sans répondre à RQ2 ou démontrer un bénéfice distribué.
+
+La contribution marginale de chaque modalité sert à discuter RQ1. Elle ne remplace pas les obligations de généralisation et de coût. Le statut de chaque question est exposé même lorsqu'un protocole ne peut aboutir. Le résultat « non faisable » est une information sur les conditions de preuve ; il ne constitue ni un score de zéro ni une expérience réussie.
+
+\section{Contributions et limites annoncées}
+
+Le projet apporte une chaîne inspectable d'extraction, de regroupement, d'entraînement et d'évaluation ; une comparaison de quatre branches, deux fusions et 22 variantes ; une analyse appariée des contributions ; et une démonstration hors ligne utilisant des poids réels. La rédaction ajoute une lecture critique des résultats et leur rattachement aux hypothèses. Elle ne revendique pas une nouvelle architecture générale de fusion.
+
+Les limites principales sont annoncées avant les résultats : composition de collecte fortement liée aux labels, test déjà examiné, absence de répétitions d'entraînement multi-graines, contrôles exacts ne couvrant pas tous les quasi-doublons et temporalité non démontrée. Ces limites servent à définir ce qu'un lecteur peut conclure. Elles ne sont pas compensées par le nombre de décimales d'une AP.

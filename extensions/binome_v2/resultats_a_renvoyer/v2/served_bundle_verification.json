@@ -1,0 +1,13 @@
+{
+  "status": "PASS_SERVED_BUNDLE_MATCHES_P1",
+  "phase": "full",
+  "test_rows": 19333,
+  "exported_heads": 6,
+  "cohort_comparisons": 12,
+  "max_metric_difference": 0.0,
+  "bundle_sha256": "111d0fafb80f5b89dcfb310196d0aef2298a25628482ee575479d2237282d252",
+  "inference_adapter_sha256": "3859a109238cc8aa440cb0123039e41b393472225994a5f2ff0b1cef59b06dd1",
+  "metrics_sha256": "360cb8ada8d5e1036d8c125b20ef9a999d89471d9d35c32fbf6c680ee072b509",
+  "individual_identifiers_exported": false,
+  "common_plot_sha256": "9d8521a25dd902e3081446d39618bdbb58122ecf108fd46787c9579db20b172b"
+}

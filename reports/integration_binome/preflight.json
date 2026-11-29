@@ -1,0 +1,12 @@
+{
+  "backup": "artifacts/integration_binome/20261128T185434Z",
+  "branch": "correction-v2",
+  "commit": "d20f61465abc14db071a0eaa8991c73ac675b4d9",
+  "v1_hashes": 297,
+  "v1_hash_failures": [],
+  "v1_notebook_archived": [
+    "notebooks/PhiShark2026_FINAL.ipynb"
+  ],
+  "current_hashes": 277,
+  "dataset_duplicated": false
+}

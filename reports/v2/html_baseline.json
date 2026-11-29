@@ -1,0 +1,11 @@
+{
+  "status": "TRAINED",
+  "validation_AP": 0.9669744310303395,
+  "training_seconds": 76.45188269999926,
+  "train_n": 26601,
+  "validation_n": 5928,
+  "max_characters": 12000,
+  "source_sha256": "bfef7fdf69162a24cdbf03cf8156d4a57f90f30d6b7600b04c11233839d95225",
+  "checkpoint_sha256": "ab87cef7cdc93f8ad2792daf2b55d72ebcd2c629672381025c113741a9357e17",
+  "test_used": false
+}

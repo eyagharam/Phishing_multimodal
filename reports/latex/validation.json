@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "edition": "LaTeX",
+  "date": "2026-11-29",
+  "pdf_pages": 95,
+  "chapters": 8,
+  "tables": 57,
+  "figures": 17,
+  "bibliography_entries": 18,
+  "configurations_verified_in_tex": 28,
+  "common_scans": 13212,
+  "protected_hashes_verified": 89,
+  "overfull_boxes": 0,
+  "unresolved_references": 0,
+  "notebooks_modified": true,
+  "networks_trained": false,
+  "threshold_changes": false,
+  "label_changes": false,
+  "underfull_spacing_warnings": 17,
+  "pdf_sha256": "3771eb5a981016eeba66d29bc65392d511977d78b279d1e1aab5e7ea0e2c1ee7",
+  "v2_annex_included": true,
+  "partner_metrics_rows_verified": 20
+}

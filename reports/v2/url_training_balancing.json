@@ -1,0 +1,13 @@
+{
+  "rule": "Equal total training weight for each label x root/deep stratum; no validation/test weighting",
+  "counts": {
+    "(1, np.True_)": 16629,
+    "(0, np.True_)": 34103,
+    "(1, np.False_)": 9802,
+    "(0, np.False_)": 4761
+  },
+  "weight_min": 0.4786602258682251,
+  "weight_max": 3.4286389350891113,
+  "observations_removed": 0,
+  "labels_changed": false
+}

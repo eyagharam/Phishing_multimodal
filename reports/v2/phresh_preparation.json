@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "raw_rows": 25281,
+  "retained": 16164,
+  "exclusions": {
+    "": 17176,
+    "overlap_or_known_debug": 8105
+  },
+  "native_test_overlap_removed": 1012,
+  "source": "https://huggingface.co/datasets/phreshphish/phreshphish",
+  "license": "CC BY 4.0 anti-phishing research",
+  "manifest_sha256": "67e1ef3f019b17532bed10e31ab900688a705edd758899f6d6c178996ccf679c",
+  "scores_consulted": false,
+  "malicious_sites_visited": false,
+  "labels_changed": false,
+  "registered_domain_overlaps": 0,
+  "encoded_overlaps": 0,
+  "selection": "First three native shards per split; group hash development roles; all retained rows used, no score-based filtering"
+}

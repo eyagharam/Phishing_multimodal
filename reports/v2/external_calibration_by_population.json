@@ -1,0 +1,258 @@
+{
+  "U1_char_tfidf_C0p5": {
+    "UCI967": {
+      "thresholds": {
+        "max_f1": 0.507830247790043,
+        "fpr05": 0.5466631559626612,
+        "recall90": 0.2887996926465044,
+        "cost_equal": 0.5450773281109179
+      },
+      "joint_target_status": "NON_ATTAINED",
+      "selection_population": "calibration_only",
+      "desired_fpr": 0.05,
+      "desired_recall": 0.9
+    },
+    "PhreshPhish": {
+      "thresholds": {
+        "max_f1": 0.3960760770587006,
+        "fpr05": 0.606811887401018,
+        "recall90": 0.40944722718090487,
+        "cost_equal": 0.44222227861354363
+      },
+      "joint_target_status": "NON_ATTAINED",
+      "selection_population": "calibration_only",
+      "desired_fpr": 0.05,
+      "desired_recall": 0.9
+    },
+    "common_fpr05_points": [
+      {
+        "n": 22931,
+        "threshold": 0.606811887401018,
+        "accuracy": 0.8457546552701583,
+        "balanced_accuracy": 0.8259830950913124,
+        "precision": 0.9490284426921993,
+        "recall": 0.6797781139687342,
+        "F1": 0.7921490274431451,
+        "AP": 0.9109489987692139,
+        "ROC_AUC": 0.9053361726178354,
+        "Brier": 0.11758204725549964,
+        "FPR": 0.027811923786109402,
+        "FNR": 0.3202218860312658,
+        "TN": 12654,
+        "FP": 362,
+        "FN": 3175,
+        "TP": 6740
+      },
+      {
+        "n": 1358,
+        "threshold": 0.606811887401018,
+        "accuracy": 0.8770250368188512,
+        "balanced_accuracy": 0.8698269285000688,
+        "precision": 0.9312977099236641,
+        "recall": 0.7883683360258481,
+        "F1": 0.8538932633420823,
+        "AP": 0.9530995969181918,
+        "ROC_AUC": 0.9534475484270102,
+        "Brier": 0.08872980118992439,
+        "FPR": 0.04871447902571042,
+        "FNR": 0.21163166397415187,
+        "TN": 703,
+        "FP": 36,
+        "FN": 131,
+        "TP": 488
+      }
+    ]
+  },
+  "U1_char_tfidf_C2p0": {
+    "UCI967": {
+      "thresholds": {
+        "max_f1": 0.5160691263935534,
+        "fpr05": 0.5935973878691954,
+        "recall90": 0.25521787454567557,
+        "cost_equal": 0.5777257518194016
+      },
+      "joint_target_status": "NON_ATTAINED",
+      "selection_population": "calibration_only",
+      "desired_fpr": 0.05,
+      "desired_recall": 0.9
+    },
+    "PhreshPhish": {
+      "thresholds": {
+        "max_f1": 0.40290032923231583,
+        "fpr05": 0.6612699810607043,
+        "recall90": 0.37957695242580974,
+        "cost_equal": 0.40290032923231583
+      },
+      "joint_target_status": "NON_ATTAINED",
+      "selection_population": "calibration_only",
+      "desired_fpr": 0.05,
+      "desired_recall": 0.9
+    },
+    "common_fpr05_points": [
+      {
+        "n": 22931,
+        "threshold": 0.6612699810607043,
+        "accuracy": 0.8420478827787711,
+        "balanced_accuracy": 0.8221171638397802,
+        "precision": 0.9439819387611119,
+        "recall": 0.6747352496217852,
+        "F1": 0.7869662392659688,
+        "AP": 0.9097093030085454,
+        "ROC_AUC": 0.9043693575787557,
+        "Brier": 0.11483781106619101,
+        "FPR": 0.030500921942224955,
+        "FNR": 0.32526475037821484,
+        "TN": 12619,
+        "FP": 397,
+        "FN": 3225,
+        "TP": 6690
+      },
+      {
+        "n": 1358,
+        "threshold": 0.6612699810607043,
+        "accuracy": 0.8689248895434463,
+        "balanced_accuracy": 0.8609416296309251,
+        "precision": 0.9298245614035088,
+        "recall": 0.7705977382875606,
+        "F1": 0.842756183745583,
+        "AP": 0.9512710887805473,
+        "ROC_AUC": 0.952365441663515,
+        "Brier": 0.08550078276639785,
+        "FPR": 0.04871447902571042,
+        "FNR": 0.2294022617124394,
+        "TN": 703,
+        "FP": 36,
+        "FN": 142,
+        "TP": 477
+      }
+    ]
+  },
+  "U1_lexical_hgb": {
+    "UCI967": {
+      "thresholds": {
+        "max_f1": 0.3741603833754675,
+        "fpr05": 0.5662834461324143,
+        "recall90": 0.3039024711289863,
+        "cost_equal": 0.5072967634219289
+      },
+      "joint_target_status": "NON_ATTAINED",
+      "selection_population": "calibration_only",
+      "desired_fpr": 0.05,
+      "desired_recall": 0.9
+    },
+    "PhreshPhish": {
+      "thresholds": {
+        "max_f1": 0.2979169988347694,
+        "fpr05": 0.6990035746647123,
+        "recall90": 0.30013983073385403,
+        "cost_equal": 0.5789487324955581
+      },
+      "joint_target_status": "NON_ATTAINED",
+      "selection_population": "calibration_only",
+      "desired_fpr": 0.05,
+      "desired_recall": 0.9
+    },
+    "common_fpr05_points": [
+      {
+        "n": 22931,
+        "threshold": 0.6990035746647123,
+        "accuracy": 0.7521695521346649,
+        "balanced_accuracy": 0.7168981905508438,
+        "precision": 0.9397339983374896,
+        "recall": 0.45607665153807364,
+        "F1": 0.6141101378420588,
+        "AP": 0.8277614486894348,
+        "ROC_AUC": 0.80789036636239,
+        "Brier": 0.16442044800139607,
+        "FPR": 0.022280270436385988,
+        "FNR": 0.5439233484619264,
+        "TN": 12726,
+        "FP": 290,
+        "FN": 5393,
+        "TP": 4522
+      },
+      {
+        "n": 1358,
+        "threshold": 0.6990035746647123,
+        "accuracy": 0.7444771723122239,
+        "balanced_accuracy": 0.7244311288231706,
+        "precision": 0.8953488372093024,
+        "recall": 0.4975767366720517,
+        "F1": 0.6396677050882659,
+        "AP": 0.8555367624378462,
+        "ROC_AUC": 0.8628620958768453,
+        "Brier": 0.1494102064962748,
+        "FPR": 0.04871447902571042,
+        "FNR": 0.5024232633279483,
+        "TN": 703,
+        "FP": 36,
+        "FN": 311,
+        "TP": 308
+      }
+    ]
+  },
+  "U1_CNN_V2": {
+    "UCI967": {
+      "thresholds": {
+        "max_f1": 0.6005555391311646,
+        "fpr05": 0.6542406082153321,
+        "recall90": 0.3369622528553009,
+        "cost_equal": 0.6338759660720825
+      },
+      "joint_target_status": "NON_ATTAINED",
+      "selection_population": "calibration_only",
+      "desired_fpr": 0.05,
+      "desired_recall": 0.9
+    },
+    "PhreshPhish": {
+      "thresholds": {
+        "max_f1": 0.5107577443122864,
+        "fpr05": 0.8152225017547609,
+        "recall90": 0.47530388832092285,
+        "cost_equal": 0.5107577443122864
+      },
+      "joint_target_status": "NON_ATTAINED",
+      "selection_population": "calibration_only",
+      "desired_fpr": 0.05,
+      "desired_recall": 0.9
+    },
+    "common_fpr05_points": [
+      {
+        "n": 22931,
+        "threshold": 0.8152225017547609,
+        "accuracy": 0.827482447342026,
+        "balanced_accuracy": 0.8023064440491566,
+        "precision": 0.9760345103051605,
+        "recall": 0.616137165910237,
+        "F1": 0.755409917150983,
+        "AP": 0.8961699095552859,
+        "ROC_AUC": 0.8818459091893882,
+        "Brier": 0.13610409833866743,
+        "FPR": 0.011524277811923786,
+        "FNR": 0.38386283408976296,
+        "TN": 12866,
+        "FP": 150,
+        "FN": 3806,
+        "TP": 6109
+      },
+      {
+        "n": 1358,
+        "threshold": 0.8152225017547609,
+        "accuracy": 0.8593519882179675,
+        "balanced_accuracy": 0.8505719863326637,
+        "precision": 0.9262948207171314,
+        "recall": 0.7512116316639742,
+        "F1": 0.8296164139161463,
+        "AP": 0.9409196036862962,
+        "ROC_AUC": 0.9494623350333704,
+        "Brier": 0.09073588728829803,
+        "FPR": 0.05006765899864682,
+        "FNR": 0.24878836833602586,
+        "TN": 702,
+        "FP": 37,
+        "FN": 154,
+        "TP": 465
+      }
+    ]
+  }
+}

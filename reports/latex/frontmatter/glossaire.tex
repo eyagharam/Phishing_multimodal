@@ -1,0 +1,32 @@
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\footnotesize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.350000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.650000\linewidth-2\tabcolsep\relax}}
+\caption{Sigles et conventions}\label{tab:result-1}\\
+\toprule
+\textbf{Terme} & \textbf{Définition et convention dans ce mémoire} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{Terme} & \textbf{Définition et convention dans ce mémoire} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+AP & Average precision, calculée à partir des scores, distincte d'une intégration trapézoïdale arbitraire de la courbe PR. \\
+PR /\allowbreak{} ROC & Précision–rappel /\allowbreak{} taux de vrais positifs en fonction du taux de faux positifs. \\
+FP /\allowbreak{} FN & Bénin prédit phishing /\allowbreak{} phishing prédit bénin, selon le label historique du scan. \\
+FPR /\allowbreak{} FNR & FP/\allowbreak{}(FP+\allowbreak{}TN) /\allowbreak{} FN/\allowbreak{}(FN+\allowbreak{}TP). Le dénominateur est propre à la classe concernée. \\
+CNN /\allowbreak{} MLP & Réseau convolutif /\allowbreak{} réseau dense multicouche. \\
+DOM & Arbre des éléments HTML ; il n'est pas encodé par GCN dans notre système. \\
+TLS /\allowbreak{} DNS /\allowbreak{} WHOIS & Transport sécurisé /\allowbreak{} résolution des noms /\allowbreak{} enregistrement des domaines. \\
+PSL & Public Suffix List, incluant les suffixes privés pour traiter certains locataires. \\
+Calibration & Ici, partition de sélection des seuils ; ce terme ne signifie pas calibration probabiliste des scores. \\
+Cohorte commune & Sous-ensemble test disposant des quatre modalités exploitables selon les règles du pipeline. \\
+Groupe & Composante reliée par les identités effectivement vérifiées, pas une famille sémantique parfaite de campagnes. \\
+Résultat interne & Mesure sur le test groupé courant ; aucune assimilation à une validation temporelle ou externe. \\
+\end{longtable}
+\endgroup

@@ -1,0 +1,277 @@
+{
+  "status": "PASS_PRETRAIN_COMPOSITION",
+  "model_training_performed": false,
+  "model_scores_inspected": false,
+  "protocols": [
+    {
+      "protocol": "P1_seed0",
+      "status": "PASS_TRAINING_COMPOSITION",
+      "roles": {
+        "train": {
+          "n": 38653,
+          "groups": 22925,
+          "benign": 22909,
+          "phishing": 15744
+        },
+        "val": {
+          "n": 4255,
+          "groups": 2457,
+          "benign": 2043,
+          "phishing": 2212
+        },
+        "cal": {
+          "n": 5260,
+          "groups": 2456,
+          "benign": 3191,
+          "phishing": 2069
+        },
+        "test": {
+          "n": 19333,
+          "groups": 4912,
+          "benign": 5972,
+          "phishing": 13361
+        }
+      }
+    },
+    {
+      "protocol": "P1_seed1",
+      "status": "PASS_TRAINING_COMPOSITION",
+      "roles": {
+        "train": {
+          "n": 51828,
+          "groups": 22925,
+          "benign": 25345,
+          "phishing": 26483
+        },
+        "val": {
+          "n": 3940,
+          "groups": 2457,
+          "benign": 2062,
+          "phishing": 1878
+        },
+        "cal": {
+          "n": 4163,
+          "groups": 2456,
+          "benign": 2201,
+          "phishing": 1962
+        },
+        "test": {
+          "n": 7570,
+          "groups": 4912,
+          "benign": 4507,
+          "phishing": 3063
+        }
+      }
+    },
+    {
+      "protocol": "P1_seed2",
+      "status": "PASS_TRAINING_COMPOSITION",
+      "roles": {
+        "train": {
+          "n": 48645,
+          "groups": 22925,
+          "benign": 22773,
+          "phishing": 25872
+        },
+        "val": {
+          "n": 4206,
+          "groups": 2457,
+          "benign": 2251,
+          "phishing": 1955
+        },
+        "cal": {
+          "n": 4365,
+          "groups": 2456,
+          "benign": 2369,
+          "phishing": 1996
+        },
+        "test": {
+          "n": 10285,
+          "groups": 4912,
+          "benign": 6722,
+          "phishing": 3563
+        }
+      }
+    },
+    {
+      "protocol": "P2_temporel",
+      "status": "PASS_TRAINING_COMPOSITION",
+      "roles": {
+        "train": {
+          "n": 51109,
+          "groups": 24090,
+          "benign": 24107,
+          "phishing": 27002
+        },
+        "val": {
+          "n": 3479,
+          "groups": 2126,
+          "benign": 1840,
+          "phishing": 1639
+        },
+        "cal": {
+          "n": 3301,
+          "groups": 2125,
+          "benign": 2046,
+          "phishing": 1255
+        },
+        "test": {
+          "n": 5588,
+          "groups": 4409,
+          "benign": 3950,
+          "phishing": 1638
+        }
+      }
+    },
+    {
+      "protocol": "P3_sans_benign_combined",
+      "status": "PASS_TRAINING_COMPOSITION",
+      "roles": {
+        "train": {
+          "n": 42523,
+          "groups": 14534,
+          "benign": 12267,
+          "phishing": 30256
+        },
+        "val": {
+          "n": 2782,
+          "groups": 1283,
+          "benign": 1086,
+          "phishing": 1696
+        },
+        "cal": {
+          "n": 2045,
+          "groups": 1282,
+          "benign": 611,
+          "phishing": 1434
+        },
+        "test": {
+          "n": 18752,
+          "groups": 15651,
+          "benign": 18752,
+          "phishing": 0
+        }
+      }
+    },
+    {
+      "protocol": "P3_sans_benign_domains_6616",
+      "status": "PASS_TRAINING_COMPOSITION",
+      "roles": {
+        "train": {
+          "n": 53847,
+          "groups": 24924,
+          "benign": 23871,
+          "phishing": 29976
+        },
+        "val": {
+          "n": 3810,
+          "groups": 2199,
+          "benign": 2048,
+          "phishing": 1762
+        },
+        "cal": {
+          "n": 3722,
+          "groups": 2199,
+          "benign": 2074,
+          "phishing": 1648
+        },
+        "test": {
+          "n": 3947,
+          "groups": 3428,
+          "benign": 3947,
+          "phishing": 0
+        }
+      }
+    },
+    {
+      "protocol": "P3_sans_benign_platform_strict",
+      "status": "PASS_TRAINING_COMPOSITION",
+      "roles": {
+        "train": {
+          "n": 51601,
+          "groups": 23974,
+          "benign": 22043,
+          "phishing": 29558
+        },
+        "val": {
+          "n": 5001,
+          "groups": 2116,
+          "benign": 2560,
+          "phishing": 2441
+        },
+        "cal": {
+          "n": 3057,
+          "groups": 2115,
+          "benign": 1670,
+          "phishing": 1387
+        },
+        "test": {
+          "n": 4938,
+          "groups": 4545,
+          "benign": 4938,
+          "phishing": 0
+        }
+      }
+    },
+    {
+      "protocol": "P3_sans_openphish",
+      "status": "PASS_TRAINING_COMPOSITION",
+      "roles": {
+        "train": {
+          "n": 31770,
+          "groups": 21032,
+          "benign": 29497,
+          "phishing": 2273
+        },
+        "val": {
+          "n": 2484,
+          "groups": 1856,
+          "benign": 2346,
+          "phishing": 138
+        },
+        "cal": {
+          "n": 2370,
+          "groups": 1855,
+          "benign": 2272,
+          "phishing": 98
+        },
+        "test": {
+          "n": 18713,
+          "groups": 8007,
+          "benign": 0,
+          "phishing": 18713
+        }
+      }
+    },
+    {
+      "protocol": "P3_sans_usom",
+      "status": "PASS_TRAINING_COMPOSITION",
+      "roles": {
+        "train": {
+          "n": 57740,
+          "groups": 27003,
+          "benign": 29777,
+          "phishing": 27963
+        },
+        "val": {
+          "n": 3879,
+          "groups": 2383,
+          "benign": 2244,
+          "phishing": 1635
+        },
+        "cal": {
+          "n": 3373,
+          "groups": 2382,
+          "benign": 2094,
+          "phishing": 1279
+        },
+        "test": {
+          "n": 2006,
+          "groups": 982,
+          "benign": 0,
+          "phishing": 2006
+        }
+      }
+    }
+  ]
+}

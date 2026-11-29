@@ -1,0 +1,5 @@
+url,model,score,threshold,predicted_class,scope
+https://www.facebook.com/,whole_natural,0.8601031558991106,0.6541730230718303,1,"known debugging case, not fresh test"
+https://www.google.com/,whole_natural,0.5305103608302996,0.6541730230718303,0,"known debugging case, not fresh test"
+https://www.wikipedia.org/,whole_natural,0.020556586109581308,0.6541730230718303,0,"known debugging case, not fresh test"
+https://github.com/,whole_natural,0.2529436322391999,0.6541730230718303,0,"known debugging case, not fresh test"

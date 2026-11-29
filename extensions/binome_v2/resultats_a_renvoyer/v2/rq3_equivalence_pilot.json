@@ -1,0 +1,14 @@
+{
+  "status": "PASS_PILOT_EQUIVALENCE",
+  "real_scans": 16,
+  "engines": [
+    "python_sequential",
+    "python_multiprocessing",
+    "spark_local"
+  ],
+  "all_columns_exactly_equal": true,
+  "result_sha256": "abc8d5f64c893651dc885b9ab069d92d41a91e3bb0259143e0eabd6931491d83",
+  "scope": "16 real scans only; not a checksum of every timed FULL fraction",
+  "timing_scope": "Timed pack writes pandas Parquet on driver for all engines; Spark JVM startup reported separately; local machine, not distributed cluster",
+  "experiment_signature": "e434849606e87950abc2a1755d57ae87d9086c7f4d7b8257684fe934cd254ac4"
+}

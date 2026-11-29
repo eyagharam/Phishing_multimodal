@@ -1,0 +1,26 @@
+{
+  "experiment_id": "v2_familyclosure_20261128T101910523945Z",
+  "root": "artifacts/v2/v2_familyclosure_20261128T101910523945Z",
+  "branch": "correction-v2",
+  "git_commit": "d20f61465abc14db071a0eaa8991c73ac675b4d9",
+  "v1_run": "77162f55317be0844ec3",
+  "v1_hashes": 297,
+  "v1_manifest_sha256": "10a721c2711dc5d844354cfa91ef5297d0715f5d4e835abc0c96e5e139c6da57",
+  "canonical_cache": "data/processed/aea0809c7521684e3b49/canonical.parquet",
+  "canonical_sha256": "bb5e8a7e1b42b3799f0c85efdf13459bd1650955f1a1be1cfa16edf6eed8750e",
+  "phase0_status": "PASS",
+  "started_utc": "2026-11-28T10:19:10.951765+00:00",
+  "computation_budget": {
+    "cpu_threads": 2,
+    "neural_epochs_max": 10,
+    "patience": 2,
+    "url_cnn_estimate_minutes": 5,
+    "html_cnn_estimate_minutes": 10,
+    "image_pilot_max_minutes": 3,
+    "total_initial_budget_minutes": 90,
+    "heavy_backbones": "pilot first, no full run without measured feasibility"
+  },
+  "parent_experiment": "v2_20261127T232754237782Z",
+  "original_v1_snapshot": "artifacts/v2/v2_20261127T232754237782Z",
+  "family_revision_reason": "376 archived verified near-pairs crossed preliminary roles"
+}

@@ -1,0 +1,32 @@
+{
+  "signature": "e434849606e87950abc2a1755d57ae87d9086c7f4d7b8257684fe934cd254ac4",
+  "n": 67501,
+  "commit": "6c09074f95d607ba7bc5539ab08ef99d8c1220b6",
+  "sources": {
+    "src/v2/features.py": "7f7f0141ace00b100b74600830fc199424052742f1519d27037ffc316f4f38c2",
+    "src/v2/modeling.py": "cd87b581c422d813c383278bbf94eefc611722622704f86bc7c522f41de106ef",
+    "src/v2/vision.py": "c9196d9986e04bed750497fe8cfd15c92be8bcafe5e0e88fa6faf59bcbd1523f",
+    "src/v2/integration_integrity.py": "fba534622c5377f54a68b677abde1ee720ef46df3e49bed101100a81ecd8bbb2",
+    "scripts/v2/run_pack.py": "f481011727b125e1832b16cb2a414dcb1eb97af8388e056b1bf85568a4e9ee53",
+    "src/url_guard.py": "3a5743f82d616fe97ea34f3020161aa782228c8c5a7e3ac791666506e5b67158",
+    "resources/url_guard_lists.json": "819ffc8361a6dd4a1000371a361654674379037dc53b026bea61e45d84ef47a1",
+    "resources/tranco_top10k.txt": "3a4886e440c22c92d41fb40083db0c659be8d8b0dcd79df65ee42a0ad1770bbf"
+  },
+  "configuration": {
+    "limit": null,
+    "workers": 2,
+    "batch": 4,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "bootstrap": 200,
+    "fractions": "0.05,0.1,0.25,0.5",
+    "repeats": 3,
+    "spark_memory": "1g",
+    "no_clip": false,
+    "no_spark": false
+  },
+  "admissibility_and_group_contract": true
+}

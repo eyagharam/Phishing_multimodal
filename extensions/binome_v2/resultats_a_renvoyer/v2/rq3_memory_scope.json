@@ -1,0 +1,10 @@
+{
+  "status": "PASS_SAMPLED_MEMORY",
+  "expected_measurements": 36,
+  "observed_measurements": 36,
+  "scope": "Sum of process-tree RSS sampled about once per second, aligned using CSV write time minus measured duration. Shared pages may be counted twice. Observed peaks, not exact private-memory maxima.",
+  "ambiguous_completion_intervals": false,
+  "benchmark_code_unchanged": true,
+  "sampler_sha256": "b49adfeb1eeb510f6c90c8a89d181866f9f5f830dd603a9401e5e681379a9c6a",
+  "experiment_signature": "e434849606e87950abc2a1755d57ae87d9086c7f4d7b8257684fe934cd254ac4"
+}

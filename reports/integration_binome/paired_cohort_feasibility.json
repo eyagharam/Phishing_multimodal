@@ -1,0 +1,9 @@
+{
+  "status": "PASS_COMPOSITION",
+  "local_test_role": "test_historical_diagnostic",
+  "paired_before_stronger_family_purge": 11402,
+  "strict_paired_rows_before_availability": 2015,
+  "phishing": 1107,
+  "groups": 789,
+  "no_model_scored": true
+}

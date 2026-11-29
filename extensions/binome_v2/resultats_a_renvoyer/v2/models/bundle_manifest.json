@@ -1,0 +1,27 @@
+{
+  "status": "SEALED_LOCAL_TRAINING",
+  "bundle_filename": "phishark_v2_bundle.joblib",
+  "bundle_sha256": "111d0fafb80f5b89dcfb310196d0aef2298a25628482ee575479d2237282d252",
+  "experiment_signature": "e434849606e87950abc2a1755d57ae87d9086c7f4d7b8257684fe934cd254ac4",
+  "commit": "6c09074f95d607ba7bc5539ab08ef99d8c1220b6",
+  "source_sha256": {
+    "src/v2/features.py": "7f7f0141ace00b100b74600830fc199424052742f1519d27037ffc316f4f38c2",
+    "src/v2/modeling.py": "cd87b581c422d813c383278bbf94eefc611722622704f86bc7c522f41de106ef",
+    "src/url_guard.py": "3a5743f82d616fe97ea34f3020161aa782228c8c5a7e3ac791666506e5b67158",
+    "src/v2/vision.py": "c9196d9986e04bed750497fe8cfd15c92be8bcafe5e0e88fa6faf59bcbd1523f"
+  },
+  "sklearn_version": "1.8.0",
+  "open_clip_version": "4.2.2",
+  "encoder": "ViT-B-32/laion2b_s34b_b79k",
+  "embedding_dimension": 512,
+  "cache_quantization": "float16 then float32",
+  "security_validation": false,
+  "torch_version": "2.15.0+cpu",
+  "torchvision_version": "0.29.2+cpu",
+  "inference_adapter_sha256": "3859a109238cc8aa440cb0123039e41b393472225994a5f2ff0b1cef59b06dd1",
+  "encoder_weights": {
+    "relative_cache_path": "models--laion--CLIP-ViT-B-32-laion2B-s34B-b79K/snapshots/1a25a446712ba5ee05982a381eed697ef9b435cf/open_clip_model.safetensors",
+    "snapshot": "1a25a446712ba5ee05982a381eed697ef9b435cf",
+    "sha256": "ac4f8c4b88af6d963118cbf40ad93176d092abbedfcb752601ae1866352656e6"
+  }
+}

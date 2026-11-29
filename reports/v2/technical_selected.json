@@ -1,0 +1,47 @@
+{
+  "status": "TRAINED",
+  "model": "U4_semantic_values_mlp",
+  "best_epoch": 9,
+  "validation_selection_AP": 0.9467006482895343,
+  "training_seconds": 13.059439800010296,
+  "parameters": 3073,
+  "source_sha256": "240064257aa264246fbb3714928245372228a06d85096157a1af8b31dcc91006",
+  "checkpoint_sha256": "b300a2ef0eb4186c80b1e660802bafcf32add2d9632f6bb6856b4db27fa60a2a",
+  "split_sha256": "765c9fb4d013a3c2cc606ebdeadabf4faf98c3943c0766586de7d053ced6d631",
+  "train_n": 27121,
+  "validation_n": {
+    "internal": 6023
+  },
+  "v1_weights_loaded": false,
+  "test_used": false,
+  "seed": 42,
+  "selected_features": [
+    "dns_records_count",
+    "whois_name_servers_count",
+    "ports_open_ports_count",
+    "tls_certificate_success_boolean",
+    "tls_certificate_subject_alternative_names_count",
+    "web_page_title_length",
+    "web_page_description_length",
+    "web_page_detected_technologies_count",
+    "web_page_outgoing_links_count",
+    "web_page_total_url_count_number",
+    "redirection_redirect_count_number",
+    "redirection_chain_count",
+    "compliance_files_checked_files_count",
+    "compliance_files_found_files_count"
+  ],
+  "removed_features": [
+    "whois_creation_date_present",
+    "whois_expiration_date_present",
+    "whois_registrar_present",
+    "ip_geo_ip_present",
+    "ip_geo_country_code_present",
+    "tls_certificate_issuer_present",
+    "tls_certificate_subject_present"
+  ],
+  "selection_source_sha256": "829a51f12947c2fc0dbc838ebf2bf3106ddce75c2d5b105ce9056a78c6dac416",
+  "selection_rule": "Semantic suffix _present removed; explicit missing masks omitted; no test score used",
+  "remaining_collection_proxies_possible": true,
+  "not_automatically_promoted_to_main_encoder": true
+}

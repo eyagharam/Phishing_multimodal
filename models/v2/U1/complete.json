@@ -1,0 +1,22 @@
+{
+  "status": "TRAINED",
+  "model": "U1",
+  "best_epoch": 5,
+  "validation_selection_AP": 0.9329635478119517,
+  "training_seconds": 393.05861589999404,
+  "parameters": 15113,
+  "source_sha256": "56fdb51a9099a0d372916f0c9e40bc98c579a8d64cd760281384961dfffa1206",
+  "architecture_source_sha256": "240064257aa264246fbb3714928245372228a06d85096157a1af8b31dcc91006",
+  "checkpoint_sha256": "a8e3b85f009a6188843ea6b20deb78f921518745025526f989271b2d839e4020",
+  "split_sha256": "765c9fb4d013a3c2cc606ebdeadabf4faf98c3943c0766586de7d053ced6d631",
+  "train_n": 65295,
+  "validation_n": {
+    "internal": 6023,
+    "external": 33076,
+    "phresh": 1225
+  },
+  "training_weights": "inverse frequency of label x root/deep strata, mean one, train only",
+  "v1_weights_loaded": false,
+  "test_used": false,
+  "seed": 42
+}

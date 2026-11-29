@@ -1,0 +1,26 @@
+{
+  "machine": {
+    "status": "OK",
+    "seconds": 8.5
+  },
+  "extract": {
+    "status": "OK",
+    "seconds": 814.1
+  },
+  "clip": {
+    "status": "OK",
+    "seconds": 8904.1
+  },
+  "train": {
+    "status": "OK",
+    "seconds": 2148.1
+  },
+  "spark": {
+    "status": "OK",
+    "seconds": 6925.4
+  },
+  "report": {
+    "status": "OK",
+    "seconds": 2.3
+  }
+}

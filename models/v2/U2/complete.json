@@ -1,0 +1,18 @@
+{
+  "status": "TRAINED",
+  "model": "U2",
+  "best_epoch": 8,
+  "validation_selection_AP": 0.9630718943593098,
+  "training_seconds": 653.7632947000093,
+  "parameters": 392993,
+  "source_sha256": "240064257aa264246fbb3714928245372228a06d85096157a1af8b31dcc91006",
+  "checkpoint_sha256": "2b7d71dc12c096ea8914224a406ba920d0ef149be5e609b779d8274492fed5b2",
+  "split_sha256": "765c9fb4d013a3c2cc606ebdeadabf4faf98c3943c0766586de7d053ced6d631",
+  "train_n": 26576,
+  "validation_n": {
+    "internal": 5913
+  },
+  "v1_weights_loaded": false,
+  "test_used": false,
+  "seed": 42
+}

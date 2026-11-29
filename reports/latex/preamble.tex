@@ -1,0 +1,42 @@
+% Compiler avec XeLaTeX (latexmk -xelatex) ou Tectonic.
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf]
+\setmonofont{texgyrecursor-regular.otf}[BoldFont=texgyrecursor-bold.otf,ItalicFont=texgyrecursor-italic.otf,Scale=MatchLowercase]
+\usepackage[english,french]{babel}
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}\renewcommand{\figurename}{Figure}\renewcommand{\listtablename}{Liste des tableaux}}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}\setstretch{1.12}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array,ragged2e}
+\counterwithout{table}{chapter}
+\counterwithout{figure}{chapter}
+\usepackage[table]{xcolor}
+\definecolor{DeepBlue}{HTML}{153C53}
+\definecolor{MutedTeal}{HTML}{127D79}
+\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=DeepBlue},justification=raggedright,singlelinecheck=false}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily PhiShark2026}
+\fancyhead[R]{\small\sffamily\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\usepackage{enumitem}\setlist{nosep,topsep=4pt}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=DeepBlue,citecolor=MutedTeal,urlcolor=MutedTeal,bookmarksnumbered=true,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={PhiShark2026 — Détection multimodale du phishing},pdfsubject={Méthodologie CRISP-DM et comparaison expérimentale de 28 configurations}}
+\usepackage{bookmark}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlength{\emergencystretch}{4em}
+\setlength{\LTpre}{0.7em}\setlength{\LTpost}{0.9em}
+\raggedbottom
+\widowpenalty=3000\clubpenalty=3000

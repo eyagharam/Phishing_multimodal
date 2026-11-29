@@ -1,0 +1,8 @@
+{
+  "v1_common_n": 13212,
+  "v2_common_n": 13208,
+  "removed_states": {
+    "truncated": 4
+  },
+  "source": "Actual V1 availability rule vs V2 modality masks"
+}

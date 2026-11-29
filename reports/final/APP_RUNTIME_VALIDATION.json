@@ -1,0 +1,165 @@
+{
+  "status": "PASS_OFFLINE_APP",
+  "url_comparisons": [
+    {
+      "input": "https://www.facebook.com/",
+      "model": "URL",
+      "difference": 5.551115123125783e-17,
+      "score": 0.34684207694425323,
+      "threshold": 0.4125440621303026,
+      "decision": "Bénin",
+      "bridge_wall_seconds": 2.276811900024768
+    },
+    {
+      "input": "https://www.facebook.com/",
+      "model": "URL+POP",
+      "difference": 3.469446951953614e-17,
+      "score": 0.009276187161982235,
+      "threshold": 0.45028855540823176,
+      "decision": "Bénin",
+      "bridge_wall_seconds": 2.276811900024768
+    },
+    {
+      "input": "https://www.google.com/",
+      "model": "URL",
+      "difference": 0.0,
+      "score": 0.5153616643704272,
+      "threshold": 0.4125440621303026,
+      "decision": "Phishing",
+      "bridge_wall_seconds": 2.103007700003218
+    },
+    {
+      "input": "https://www.google.com/",
+      "model": "URL+POP",
+      "difference": 0.0,
+      "score": 0.0215909259254726,
+      "threshold": 0.45028855540823176,
+      "decision": "Bénin",
+      "bridge_wall_seconds": 2.103007700003218
+    },
+    {
+      "input": "https://www.github.com/",
+      "model": "URL",
+      "difference": 0.0,
+      "score": 0.3350455109625831,
+      "threshold": 0.4125440621303026,
+      "decision": "Bénin",
+      "bridge_wall_seconds": 2.0624313000007533
+    },
+    {
+      "input": "https://www.github.com/",
+      "model": "URL+POP",
+      "difference": 9.367506770274758e-17,
+      "score": 0.0071226867136120935,
+      "threshold": 0.45028855540823176,
+      "decision": "Bénin",
+      "bridge_wall_seconds": 2.0624313000007533
+    }
+  ],
+  "captures": [
+    {
+      "annotation": "benign",
+      "models": {
+        "URL": {
+          "score": 0.003036601453603483,
+          "threshold": 0.4125440621303026,
+          "decision": "Bénin",
+          "predicted_class": 0,
+          "security_verdict_established": false,
+          "score_calibrated_as_risk": false
+        },
+        "HTML": {
+          "score": 0.23960467066333485,
+          "threshold": 0.4768473699217729,
+          "decision": "Bénin",
+          "predicted_class": 0,
+          "security_verdict_established": false,
+          "score_calibrated_as_risk": false
+        },
+        "TECH": {
+          "score": 0.03234677552071159,
+          "threshold": 0.3234142210642446,
+          "decision": "Bénin",
+          "predicted_class": 0,
+          "security_verdict_established": false,
+          "score_calibrated_as_risk": false
+        },
+        "IMAGE": {
+          "score": 0.399573786647788,
+          "threshold": 0.42924245067737554,
+          "decision": "Bénin",
+          "predicted_class": 0,
+          "security_verdict_established": false,
+          "score_calibrated_as_risk": false
+        },
+        "FUSION_STACK_NOTEXT": {
+          "score": 0.009284166357680982,
+          "threshold": 0.32667288628734176,
+          "decision": "Bénin",
+          "predicted_class": 0,
+          "security_verdict_established": false,
+          "score_calibrated_as_risk": false
+        }
+      },
+      "bridge_wall_seconds": 41.05594320001546,
+      "note": "Known local demonstration, not a new benchmark; end-to-end process startup included."
+    },
+    {
+      "annotation": "phishing",
+      "models": {
+        "URL": {
+          "score": 0.9974721646225893,
+          "threshold": 0.4125440621303026,
+          "decision": "Phishing",
+          "predicted_class": 1,
+          "security_verdict_established": false,
+          "score_calibrated_as_risk": false
+        },
+        "HTML": {
+          "score": 0.9606817221930699,
+          "threshold": 0.4768473699217729,
+          "decision": "Phishing",
+          "predicted_class": 1,
+          "security_verdict_established": false,
+          "score_calibrated_as_risk": false
+        },
+        "TECH": {
+          "score": 0.9855834729530305,
+          "threshold": 0.3234142210642446,
+          "decision": "Phishing",
+          "predicted_class": 1,
+          "security_verdict_established": false,
+          "score_calibrated_as_risk": false
+        },
+        "IMAGE": {
+          "score": 0.8594512250817485,
+          "threshold": 0.42924245067737554,
+          "decision": "Phishing",
+          "predicted_class": 1,
+          "security_verdict_established": false,
+          "score_calibrated_as_risk": false
+        },
+        "FUSION_STACK_NOTEXT": {
+          "score": 0.9996747825842871,
+          "threshold": 0.32667288628734176,
+          "decision": "Phishing",
+          "predicted_class": 1,
+          "security_verdict_established": false,
+          "score_calibrated_as_risk": false
+        }
+      },
+      "bridge_wall_seconds": 25.50305489997845,
+      "note": "Known local demonstration, not a new benchmark; end-to-end process startup included."
+    }
+  ],
+  "streamlit_companion_submission_passed": true,
+  "live_capture_enabled": false,
+  "production_security_certified": false,
+  "independent_benchmark": false,
+  "source_sha256": {
+    "app.py": "adbf76a190810934f0d8792edf13954f99bd63a3d4707be719a24ae731c205b7",
+    "src/companion_inference.py": "b507b2a8f57a1d2604d95a83fba5fcaafa68b912b058c92b2b6b13da6ebb1474",
+    "scripts/companion_worker.py": "37d92b6ed2638e8c0a1e959553dd83a32a76aa0e2a8962c7730ee4aff72c831f"
+  },
+  "bundle_sha256": "111d0fafb80f5b89dcfb310196d0aef2298a25628482ee575479d2237282d252"
+}

@@ -1,0 +1,14 @@
+{
+  "python": "3.12.11 | packaged by Anaconda, Inc. | (main, Jun  5 2025, 12:58:53) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu_logical": 8,
+  "ram_total_gb": 8.36,
+  "ram_available_gb": 1.29,
+  "disk_free_gb": 5.44,
+  "java": true,
+  "torch": "2.15.0+cpu",
+  "sklearn": "1.8.0",
+  "open_clip": "4.2.2",
+  "pyspark": "4.0.5",
+  "pyarrow": "26.0.1"
+}

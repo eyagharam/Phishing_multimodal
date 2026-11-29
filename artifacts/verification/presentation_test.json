@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "cells": 311,
+  "code_cells": 167,
+  "model_imports_prohibited": true,
+  "networks_trained": false,
+  "full_replay_executed": false,
+  "common_models": 28,
+  "common_n": 13212,
+  "notebook": "notebooks/PhiShark2026_FINAL.ipynb",
+  "notebook_sha256": "92ff96ca17ba4845c71febccc929582dde928d081e7dea70a6b42e574c8012c2",
+  "canonical_presentation_executed": true,
+  "output_redactions": {
+    "identifiers": 0,
+    "urls": 0
+  },
+  "project_code_imports_prohibited": true
+}

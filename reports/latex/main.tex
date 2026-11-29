@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\input{preamble}
+\input{metadata}
+\providecommand{\ReportDate}{} % Date facultative si elle n'est pas définie dans metadata.tex.
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+{\large Rapport final de projet académique\par}
+\vspace{1.8cm}
+{\huge\bfseries\color{DeepBlue}\ReportTitle\par}
+\vspace{0.5cm}
+{\Large\ReportSubtitle\par}
+\vspace{1.5cm}
+\begin{tabular}{rl}
+Auteur : & \ReportAuthor\\[0.3cm]
+Établissement : & \ReportInstitution\\[0.3cm]
+Encadrement : & \ReportSupervisor\\[0.3cm]
+Année universitaire : & \ReportAcademicYear
+\end{tabular}
+\vfill
+{\large\ReportDate\par}
+\vspace{0.6cm}
+\begin{minipage}{0.9\textwidth}\small
+Étude de l'existant, méthodologie, choix techniques, expérimentations, analyse des résultats, limites et perspectives. Les résultats V1 sont conservés. Les nouvelles expériences V2 sont identifiées séparément et présentées en annexe.
+\end{minipage}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\chapter*{Périmètre et intégrité scientifique}
+\addcontentsline{toc}{chapter}{Périmètre et intégrité scientifique}
+\input{frontmatter/perimetre}
+\chapter*{Résumé}\addcontentsline{toc}{chapter}{Résumé}
+\begingroup\small\input{frontmatter/resume}\endgroup
+\chapter*{Abstract}\addcontentsline{toc}{chapter}{Abstract}
+\begin{otherlanguage}{english}\input{frontmatter/abstract}\end{otherlanguage}
+\begingroup\small\setstretch{1.0}\setlength{\parskip}{0pt}
+\tableofcontents
+\listoffigures
+\listoftables
+\endgroup
+\chapter*{Sigles et conventions}\addcontentsline{toc}{chapter}{Sigles et conventions}
+\input{frontmatter/glossaire}
+\clearpage\pagenumbering{arabic}
+\input{chapters/01_chapitre.tex}
+\input{chapters/02_chapitre.tex}
+\input{chapters/03_chapitre.tex}
+\input{chapters/04_chapitre.tex}
+\input{chapters/05_chapitre.tex}
+\input{chapters/06_chapitre.tex}
+\input{chapters/07_chapitre.tex}
+\input{chapters/08_chapitre.tex}
+\clearpage
+\renewcommand{\bibsection}{\chapter*{Bibliographie}\addcontentsline{toc}{chapter}{Bibliographie}}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{4pt}
+\bibliographystyle{unsrtnat}
+\nocite{*}
+\bibliography{references}
+\clearpage\appendix
+\input{annexes}
+\input{v2_results}
+\input{v3_results}
+\input{binome_results}
+\end{document}

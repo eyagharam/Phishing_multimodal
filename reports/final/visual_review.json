@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "utc": "2026-11-29T10:12:31.004339+00:00",
+  "pdf_pages": 95,
+  "contact_sheets_inspected": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "detail_pages_inspected": [
+    3,
+    4,
+    87,
+    94,
+    95
+  ],
+  "slides": 12,
+  "unchanged_slides_from_reviewed_build": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11,
+    12
+  ],
+  "changed_slides_manually_inspected": [
+    9,
+    10
+  ],
+  "pdf_sha256": "3771eb5a981016eeba66d29bc65392d511977d78b279d1e1aab5e7ea0e2c1ee7",
+  "pptx_sha256": "43512c1cbeac1779f95199472623d5b9eca990dd849d56ba3d60fe0c5c14def8",
+  "layout_defects_observed": [],
+  "human_rehearsal_measured": false
+}

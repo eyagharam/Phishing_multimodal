@@ -1,0 +1,121 @@
+{
+  "status": "FROZEN",
+  "frozen_utc": "2026-11-28T18:40:39.676900+00:00",
+  "selected": "whole_natural",
+  "criterion": "Mean AP over four validation populations; minimum AP tie-break",
+  "candidate_scores": {
+    "whole_balanced": {
+      "mean_AP": 0.9502932648895575,
+      "min_AP": 0.9101579660823067
+    },
+    "whole_natural": {
+      "mean_AP": 0.9503404396813697,
+      "min_AP": 0.9103713253607946
+    },
+    "nowww_balanced": {
+      "mean_AP": 0.945627970664663,
+      "min_AP": 0.9006209795080518
+    },
+    "nowww_natural": {
+      "mean_AP": 0.9455646574807294,
+      "min_AP": 0.9008747717878884
+    },
+    "split_char_balanced": {
+      "mean_AP": 0.9385706727721852,
+      "min_AP": 0.9091718028742186
+    },
+    "split_word_balanced": {
+      "mean_AP": 0.932173501115748,
+      "min_AP": 0.8925708691607146
+    }
+  },
+  "policies": {
+    "whole_balanced": {
+      "thresholds": {
+        "max_f1": 0.43328296412823225,
+        "fpr05": 0.7127378365926935,
+        "recall90": 0.22968070930155438,
+        "cost_equal": 0.4622302110715938
+      },
+      "joint_target_status": "NON_ATTAINED",
+      "selection_population": "calibration_only",
+      "desired_fpr": 0.05,
+      "desired_recall": 0.9
+    },
+    "whole_natural": {
+      "thresholds": {
+        "max_f1": 0.36112565249354367,
+        "fpr05": 0.6541730230718303,
+        "recall90": 0.17956484308604728,
+        "cost_equal": 0.3957758002838607
+      },
+      "joint_target_status": "NON_ATTAINED",
+      "selection_population": "calibration_only",
+      "desired_fpr": 0.05,
+      "desired_recall": 0.9
+    },
+    "nowww_balanced": {
+      "thresholds": {
+        "max_f1": 0.46428228830762214,
+        "fpr05": 0.7094959322831094,
+        "recall90": 0.24517425895186107,
+        "cost_equal": 0.5097204219316229
+      },
+      "joint_target_status": "NON_ATTAINED",
+      "selection_population": "calibration_only",
+      "desired_fpr": 0.05,
+      "desired_recall": 0.9
+    },
+    "nowww_natural": {
+      "thresholds": {
+        "max_f1": 0.39650436107502124,
+        "fpr05": 0.6458942170313752,
+        "recall90": 0.1936807307679916,
+        "cost_equal": 0.42903909999144324
+      },
+      "joint_target_status": "NON_ATTAINED",
+      "selection_population": "calibration_only",
+      "desired_fpr": 0.05,
+      "desired_recall": 0.9
+    },
+    "split_char_balanced": {
+      "thresholds": {
+        "max_f1": 0.42168955421408155,
+        "fpr05": 0.7808018928220621,
+        "recall90": 0.23464677884727847,
+        "cost_equal": 0.4685581167670206
+      },
+      "joint_target_status": "NON_ATTAINED",
+      "selection_population": "calibration_only",
+      "desired_fpr": 0.05,
+      "desired_recall": 0.9
+    },
+    "split_word_balanced": {
+      "thresholds": {
+        "max_f1": 0.3852475072717572,
+        "fpr05": 0.7408283728835229,
+        "recall90": 0.21908798251599593,
+        "cost_equal": 0.48404533354404156
+      },
+      "joint_target_status": "NON_ATTAINED",
+      "selection_population": "calibration_only",
+      "desired_fpr": 0.05,
+      "desired_recall": 0.9
+    }
+  },
+  "default_policy": "fpr05",
+  "test_used_for_selection": false,
+  "new_manifest_sha256": "61b6ded358fe1c2f889304921e716744c978a0b2bfd4a01fdca65ecaa09cac8a",
+  "protocol_sha256": "4713108c87d3d2eab38d46b894c72ebcd909ec446c22b60d9934e875a16f413d",
+  "train_n": 73219,
+  "source_sha256": "7918ba038ff2359acad70762118e5487d7a1ba5618adb2a87b56d522c71e78d5",
+  "features_source_sha256": "1c815b067b7dd38f33ecb39f84cbd7d5bfb50cb1e76668767904528fb8e78eab",
+  "model_hashes": {
+    "whole_balanced": "dafe074765d3a162c04082988dd3baed4b2b3d764955a89d5e9b971248bc529b",
+    "whole_natural": "5710290f2e94ef0b8fa05e2abfb1a8380b666c89206e1763b4f14e436e05e9a6",
+    "nowww_balanced": "4b9513db8141b04c49eb403dbad874b5eb6edffb52fe6922757ed42568d1fdd3",
+    "nowww_natural": "3c36c254e7279a764cb7db05dcd15e20db4016ef7dad768bde1c900082434dd8",
+    "split_char_balanced": "046395eaf2ed651c6c2dec6919606086bc321d70ea59056c16db02fb485b10d8",
+    "split_word_balanced": "b239811677afb37654cc783b4c3ee036b489c34ae682f248fea6f54b35f065ae"
+  }
+}

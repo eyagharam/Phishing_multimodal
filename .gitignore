@@ -1,0 +1,81 @@
+# Local dataset archives and extracted data
+phisharkl2026dataset-v1.1/
+
+# Notebook-generated artefacts
+results/
+.ipynb_checkpoints/
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Corrected experiments and synthetic validation data (never mix with research results)
+artifacts/final/
+artifacts/validation/smoke_runs/
+artifacts/validation/synthetic_dataset/
+artifacts/validation/real_data_sample/
+artifacts/validation/smoke_execution.log
+artifacts/validation/faithful_smoke_runs/
+artifacts/validation/faithful_synthetic_dataset/
+artifacts/validation/faithful_smoke_execution.log
+artifacts/report_tools/
+artifacts/report_runtime/
+
+# Local archives, datasets, environments and generated private research files
+.local_archive/
+.maintenance/
+.runtime/
+.pytest_cache/
+.env
+.env.*
+*.egg-info/
+build/
+dist/
+node_modules/
+data/raw/
+data/processed/
+data/splits/
+artifacts/*
+!artifacts/published/
+!artifacts/provenance/
+!artifacts/interface/
+!artifacts/verification/
+artifacts/interface/*
+!artifacts/interface/inference_source_manifest.json
+artifacts/verification/*
+!artifacts/verification/presentation_test.json
+!artifacts/verification/unified_analysis_test.json
+!artifacts/verification/repository_check.json
+presentation/tmp/
+PhiShark2026-Final/
+*.log
+*.tmp
+*.zip
+
+# LaTeX build auxiliaries (editable TeX/BibTeX sources remain versioned)
+*.aux
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+reports/latex/main.pdf
+
+# Artifact Tool temporary workbook staging
+.chart-data-*/
+extensions/binome_v2/data/
+extensions/binome_v2/.venv/

@@ -1,0 +1,8 @@
+{
+  "AP_selected_minus_v2_CI95": [
+    -0.008005059449273808,
+    -0.004425855958363543
+  ],
+  "replicates": 500,
+  "conditional_on_checkpoints": true
+}

@@ -1,0 +1,13 @@
+model,category,n,correct
+URL,site_connu_accueil,50,45
+URL,site_connu_connexion,23,23
+URL,usurpation_marque,15,15
+URL,usurpation_hebergement,4,4
+URL,raccourcisseur,2,2
+URL,sans_regle,6,4
+URL+POP,site_connu_accueil,50,50
+URL+POP,site_connu_connexion,23,23
+URL+POP,usurpation_marque,15,15
+URL+POP,usurpation_hebergement,4,4
+URL+POP,raccourcisseur,2,2
+URL+POP,sans_regle,6,4

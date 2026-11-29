@@ -1,0 +1,9 @@
+This project studies phishing detection from URLs, HTML, screenshots and technical signals using CRISP-DM. PhiShark2026 contains 67,502 raw scans; an integrity quarantine leaves 67,501 admissible observations without relabelling. Historical URL reputation and captured content are treated as distinct targets.
+
+The study preserves historical networks, a corrected neural V2 and an audited companion pipeline. Four CNN/MLP encoders support score averaging, embedding fusion and 22 subset configurations. The companion adds HGB, TF-IDF, frozen 512-dimensional CLIP embeddings, out-of-fold stacking and independent conformal calibration. Verified content families remain grouped, preprocessing is fitted only on authorised training data and thresholds are fixed outside test.
+
+Neural V2 M2 reaches historical AP 0.964884 on 13,208 complete scans. Companion stacking reaches AP 0.996673 on its own 18,944-scan grouped cohort. These populations are not directly comparable; a strict paired analysis is reported separately. On 5,538 complete August observations, temporal stacking reaches AP 0.838240, recall 98.26\% and FPR 43.50\% at its frozen threshold.
+
+August changes both time and benign source, while collection source and class remain confounded. Thirty-six measurements compare sequential extraction, multiprocessing and local Spark rather than a multi-node cluster. The final offline application and executed notebook preserve provenance and negative findings. Results support a reproducible methodological study and explicit error trade-offs, not a production security claim. A balanced independent prospective collection remains necessary.
+
+A separately versioned V2 retrains the branches, strengthens independent groups and evaluates URLs on a held-out external corpus. Its results and limitations are reported in the appendix; external multimodal validation remains open.

@@ -1,0 +1,272 @@
+\chapter{Dictionnaire des 21 caractéristiques techniques}
+
+La colonne opération définit la transformation réellement effectuée. Les champs de date sont des présences, les chaînes de titre et description sont mesurées en longueur, et aucun statut HTTP n'apparaît dans l'allowlist. À ces 21 valeurs s'ajoutent les 21 masques dans U4. Les inconnus demeurent distingués de zéro avant imputation.
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\footnotesize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.250000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.187500\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.187500\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.187500\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.187500\linewidth-2\tabcolsep\relax}}
+\caption{Dictionnaire des 21 caractéristiques techniques}\label{tab:result-26}\\
+\toprule
+\textbf{feature} & \textbf{champ} & \textbf{opération} & \textbf{interprétation} & \textbf{limite} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{feature} & \textbf{champ} & \textbf{opération} & \textbf{interprétation} & \textbf{limite} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+dns\_\allowbreak{}records\_\allowbreak{}count & dns.json /\allowbreak{} records & count & Nombre de résultats DNS & Réponses observables ; dépend de disponibilité et collecte \\
+whois\_\allowbreak{}creation\_\allowbreak{}date\_\allowbreak{}present & whois.json /\allowbreak{} creation\_\allowbreak{}date & present & Présence d’une date de création & Ne mesure pas un âge de domaine \\
+whois\_\allowbreak{}expiration\_\allowbreak{}date\_\allowbreak{}present & whois.json /\allowbreak{} expiration\_\allowbreak{}date & present & Présence d’une date d’expiration & Dépend du format et des restrictions WHOIS \\
+whois\_\allowbreak{}registrar\_\allowbreak{}present & whois.json /\allowbreak{} registrar & present & Présence du registrar & N’identifie pas directement une réputation \\
+whois\_\allowbreak{}name\_\allowbreak{}servers\_\allowbreak{}count & whois.json /\allowbreak{} name\_\allowbreak{}servers & count & Nombre de serveurs de noms & Architecture DNS et représentation du JSON \\
+ip\_\allowbreak{}geo\_\allowbreak{}ip\_\allowbreak{}present & ip\_\allowbreak{}geo.json /\allowbreak{} ip & present & Présence d’une IP & Disponibilité de la résolution ou du service \\
+ip\_\allowbreak{}geo\_\allowbreak{}country\_\allowbreak{}code\_\allowbreak{}present & ip\_\allowbreak{}geo.json /\allowbreak{} country\_\allowbreak{}code & present & Présence d’un code pays & Ne code pas la valeur du pays ni une dangerosité géographique \\
+ports\_\allowbreak{}open\_\allowbreak{}ports\_\allowbreak{}count & ports.json /\allowbreak{} open\_\allowbreak{}ports & count & Nombre de ports ouverts & Périmètre et conditions du scan \\
+tls\_\allowbreak{}certificate\_\allowbreak{}success\_\allowbreak{}boolean & tls\_\allowbreak{}certificate.json /\allowbreak{} success & boolean & Succès TLS déclaré & HTTPS valide ne signifie pas bénin \\
+tls\_\allowbreak{}certificate\_\allowbreak{}issuer\_\allowbreak{}present & tls\_\allowbreak{}certificate.json /\allowbreak{} issuer & present & Présence d’un émetteur TLS & N’utilise pas son nom \\
+tls\_\allowbreak{}certificate\_\allowbreak{}subject\_\allowbreak{}present & tls\_\allowbreak{}certificate.json /\allowbreak{} subject & present & Présence d’un sujet TLS & Disponibilité du certificat \\
+tls\_\allowbreak{}certificate\_\allowbreak{}subject\_\allowbreak{}alternative\_\allowbreak{}names\_\allowbreak{}count & tls\_\allowbreak{}certificate.json /\allowbreak{} subject\_\allowbreak{}alternative\_\allowbreak{}names & count & Nombre de SAN TLS & Configuration du certificat, pas identité frauduleuse \\
+web\_\allowbreak{}page\_\allowbreak{}title\_\allowbreak{}length & web\_\allowbreak{}page.json /\allowbreak{} title & length & Longueur du titre de page & Présence ou richesse textuelle, peut refléter une page d’erreur \\
+web\_\allowbreak{}page\_\allowbreak{}description\_\allowbreak{}length & web\_\allowbreak{}page.json /\allowbreak{} description & length & Longueur de description & Métadonnées et pratiques de publication \\
+web\_\allowbreak{}page\_\allowbreak{}detected\_\allowbreak{}technologies\_\allowbreak{}count & web\_\allowbreak{}page.json /\allowbreak{} detected\_\allowbreak{}technologies & count & Nombre de technologies détectées & Dépend du détecteur et du contenu capturé \\
+web\_\allowbreak{}page\_\allowbreak{}outgoing\_\allowbreak{}links\_\allowbreak{}count & web\_\allowbreak{}page.json /\allowbreak{} outgoing\_\allowbreak{}links & count & Nombre de liens sortants & Complexité de page et extraction \\
+web\_\allowbreak{}page\_\allowbreak{}total\_\allowbreak{}url\_\allowbreak{}count\_\allowbreak{}number & web\_\allowbreak{}page.json /\allowbreak{} total\_\allowbreak{}url\_\allowbreak{}count & number & Total numérique des URL déclaré & Ne reconstitue pas le contenu des URL \\
+redirection\_\allowbreak{}redirect\_\allowbreak{}count\_\allowbreak{}number & redirection.json /\allowbreak{} redirect\_\allowbreak{}count & number & Nombre de redirections déclaré & Parcours technique, pas intention de fraude \\
+redirection\_\allowbreak{}chain\_\allowbreak{}count & redirection.json /\allowbreak{} chain & count & Taille de la chaîne de redirection & Périmètre et format de capture \\
+compliance\_\allowbreak{}files\_\allowbreak{}checked\_\allowbreak{}files\_\allowbreak{}count & compliance\_\allowbreak{}files.json /\allowbreak{} checked\_\allowbreak{}files & count & Nombre de fichiers de conformité vérifiés & Activité du collecteur et disponibilité \\
+compliance\_\allowbreak{}files\_\allowbreak{}found\_\allowbreak{}files\_\allowbreak{}count & compliance\_\allowbreak{}files.json /\allowbreak{} found\_\allowbreak{}files & count & Nombre de fichiers de conformité trouvés & Pratique de publication et conditions de collecte \\
+\end{longtable}
+\endgroup
+
+\chapter{Matrices des 28 configurations}
+
+Ces comptages concernent exclusivement les 13 212 scans communs aux seuils primary propres à chaque configuration. Ils ne doivent pas être combinés à une prévalence du test complet ou du corpus brut. Toutes les lignes ont été recalculées depuis les scores sauvegardés.
+
+Les métriques complètes ci-dessous explicitent également précision, rappel, F1, FPR et FNR pour les 28 configurations. L'annexe fournit six décimales pour la vérification ; les conclusions ne dépendent pas d'une prétendue précision scientifique à la sixième décimale.
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\scriptsize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.240000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.108571\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.108571\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.108571\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.108571\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.108571\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.108571\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.108571\linewidth-2\tabcolsep\relax}}
+\caption{Matrices des 28 configurations}\label{tab:result-27}\\
+\toprule
+\textbf{Modèle} & \textbf{AP} & \textbf{ROC-AUC} & \textbf{Précision} & \textbf{Rappel} & \textbf{F1} & \textbf{FPR} & \textbf{FNR} \\
+\midrule
+\endfirsthead
+\multicolumn{8}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{Modèle} & \textbf{AP} & \textbf{ROC-AUC} & \textbf{Précision} & \textbf{Rappel} & \textbf{F1} & \textbf{FPR} & \textbf{FNR} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+U1 & 0.904653 & 0.912008 & 0.697841 & 0.968062 & 0.811036 & 0.411368 & 0.031938 \\
+U2 & 0.933933 & 0.931594 & 0.833084 & 0.851925 & 0.842400 & 0.167516 & 0.148075 \\
+U3 & 0.592764 & 0.564554 & 0.539102 & 0.653117 & 0.590658 & 0.547990 & 0.346883 \\
+U4 & 0.905998 & 0.891613 & 0.809454 & 0.842604 & 0.825696 & 0.194661 & 0.157396 \\
+M1 & 0.972201 & 0.972027 & 0.884068 & 0.940403 & 0.911366 & 0.121026 & 0.059597 \\
+M2 & 0.978963 & 0.974059 & 0.975172 & 0.846271 & 0.906161 & 0.021146 & 0.153729 \\
+LATE\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}HTML & 0.951510 & 0.955576 & 0.930713 & 0.763600 & 0.838915 & 0.055789 & 0.236400 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}HTML & 0.970345 & 0.967509 & 0.969278 & 0.771394 & 0.859088 & 0.023995 & 0.228606 \\
+LATE\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}IMAGE & 0.876205 & 0.894213 & 0.692007 & 0.947280 & 0.799768 & 0.413767 & 0.052720 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}IMAGE & 0.894263 & 0.885354 & 0.727771 & 0.873013 & 0.793803 & 0.320486 & 0.126987 \\
+LATE\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}TECH & 0.956183 & 0.953586 & 0.892276 & 0.872097 & 0.882071 & 0.103329 & 0.127903 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}TECH & 0.944202 & 0.944950 & 0.927063 & 0.798289 & 0.857870 & 0.061638 & 0.201711 \\
+LATE\_\allowbreak{}\_\allowbreak{}HTML+\allowbreak{}IMAGE & 0.902193 & 0.900299 & 0.753467 & 0.888295 & 0.815345 & 0.285243 & 0.111705 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}HTML+\allowbreak{}IMAGE & 0.914526 & 0.902768 & 0.887283 & 0.703698 & 0.784899 & 0.087732 & 0.296302 \\
+LATE\_\allowbreak{}\_\allowbreak{}HTML+\allowbreak{}TECH & 0.956747 & 0.954498 & 0.865169 & 0.894254 & 0.879471 & 0.136773 & 0.105746 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}HTML+\allowbreak{}TECH & 0.958731 & 0.953998 & 0.941016 & 0.792329 & 0.860295 & 0.048740 & 0.207671 \\
+LATE\_\allowbreak{}\_\allowbreak{}IMAGE+\allowbreak{}TECH & 0.875439 & 0.870916 & 0.855537 & 0.697738 & 0.768622 & 0.115627 & 0.302262 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}IMAGE+\allowbreak{}TECH & 0.831059 & 0.825486 & 0.723512 & 0.804554 & 0.761884 & 0.301740 & 0.195446 \\
+LATE\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}HTML+\allowbreak{}IMAGE & 0.948621 & 0.951561 & 0.917008 & 0.820599 & 0.866129 & 0.072885 & 0.179401 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}HTML+\allowbreak{}IMAGE & 0.962650 & 0.957742 & 0.966483 & 0.749083 & 0.844008 & 0.025495 & 0.250917 \\
+LATE\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}HTML+\allowbreak{}TECH & 0.972918 & 0.973275 & 0.902926 & 0.919621 & 0.911197 & 0.097031 & 0.080379 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}HTML+\allowbreak{}TECH & 0.979434 & 0.977419 & 0.972553 & 0.823044 & 0.891574 & 0.022795 & 0.176956 \\
+LATE\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}IMAGE+\allowbreak{}TECH & 0.950776 & 0.948396 & 0.860858 & 0.895324 & 0.877753 & 0.142022 & 0.104676 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}IMAGE+\allowbreak{}TECH & 0.933924 & 0.930766 & 0.920953 & 0.744193 & 0.823191 & 0.062687 & 0.255807 \\
+LATE\_\allowbreak{}\_\allowbreak{}HTML+\allowbreak{}IMAGE+\allowbreak{}TECH & 0.951590 & 0.949396 & 0.869824 & 0.869957 & 0.869891 & 0.127774 & 0.130043 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}HTML+\allowbreak{}IMAGE+\allowbreak{}TECH & 0.951773 & 0.943826 & 0.903082 & 0.837256 & 0.868924 & 0.088182 & 0.162744 \\
+LATE\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}HTML+\allowbreak{}IMAGE+\allowbreak{}TECH & 0.972201 & 0.972027 & 0.884068 & 0.940403 & 0.911366 & 0.121026 & 0.059597 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}HTML+\allowbreak{}IMAGE+\allowbreak{}TECH & 0.975514 & 0.972762 & 0.980179 & 0.785911 & 0.872360 & 0.015597 & 0.214089 \\
+\end{longtable}
+\endgroup
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\scriptsize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.320000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.136000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.136000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.136000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.136000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.136000\linewidth-2\tabcolsep\relax}}
+\caption{Matrices des 28 configurations}\label{tab:result-28}\\
+\toprule
+\textbf{Modèle} & \textbf{TN} & \textbf{FP} & \textbf{FN} & \textbf{TP} & \textbf{Seuil} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{Modèle} & \textbf{TN} & \textbf{FP} & \textbf{FN} & \textbf{TP} & \textbf{Seuil} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+U1 & 3925 & 2743 & 209 & 6335 & 0.152665 \\
+U2 & 5551 & 1117 & 969 & 5575 & 0.421088 \\
+U3 & 3014 & 3654 & 2270 & 4274 & 0.075273 \\
+U4 & 5370 & 1298 & 1030 & 5514 & 0.368182 \\
+M1 & 5861 & 807 & 390 & 6154 & 0.380406 \\
+M2 & 6527 & 141 & 1006 & 5538 & 0.753241 \\
+LATE\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}HTML & 6296 & 372 & 1547 & 4997 & 0.672982 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}HTML & 6508 & 160 & 1496 & 5048 & 0.849318 \\
+LATE\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}IMAGE & 3909 & 2759 & 345 & 6199 & 0.182909 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}IMAGE & 4531 & 2137 & 831 & 5713 & 0.181857 \\
+LATE\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}TECH & 5979 & 689 & 837 & 5707 & 0.535879 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}TECH & 6257 & 411 & 1320 & 5224 & 0.639686 \\
+LATE\_\allowbreak{}\_\allowbreak{}HTML+\allowbreak{}IMAGE & 4766 & 1902 & 731 & 5813 & 0.224933 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}HTML+\allowbreak{}IMAGE & 6083 & 585 & 1939 & 4605 & 0.661071 \\
+LATE\_\allowbreak{}\_\allowbreak{}HTML+\allowbreak{}TECH & 5756 & 912 & 692 & 5852 & 0.479406 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}HTML+\allowbreak{}TECH & 6343 & 325 & 1359 & 5185 & 0.697451 \\
+LATE\_\allowbreak{}\_\allowbreak{}IMAGE+\allowbreak{}TECH & 5897 & 771 & 1978 & 4566 & 0.390738 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}IMAGE+\allowbreak{}TECH & 4656 & 2012 & 1279 & 5265 & 0.255207 \\
+LATE\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}HTML+\allowbreak{}IMAGE & 6182 & 486 & 1174 & 5370 & 0.472922 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}HTML+\allowbreak{}IMAGE & 6498 & 170 & 1642 & 4902 & 0.843780 \\
+LATE\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}HTML+\allowbreak{}TECH & 6021 & 647 & 526 & 6018 & 0.483863 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}HTML+\allowbreak{}TECH & 6516 & 152 & 1158 & 5386 & 0.809662 \\
+LATE\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}IMAGE+\allowbreak{}TECH & 5721 & 947 & 685 & 5859 & 0.381837 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}IMAGE+\allowbreak{}TECH & 6250 & 418 & 1674 & 4870 & 0.642113 \\
+LATE\_\allowbreak{}\_\allowbreak{}HTML+\allowbreak{}IMAGE+\allowbreak{}TECH & 5816 & 852 & 851 & 5693 & 0.362187 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}HTML+\allowbreak{}IMAGE+\allowbreak{}TECH & 6080 & 588 & 1065 & 5479 & 0.444526 \\
+LATE\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}HTML+\allowbreak{}IMAGE+\allowbreak{}TECH & 5861 & 807 & 390 & 6154 & 0.380406 \\
+LINEAR\_\allowbreak{}EMBED\_\allowbreak{}\_\allowbreak{}URL+\allowbreak{}HTML+\allowbreak{}IMAGE+\allowbreak{}TECH & 6564 & 104 & 1401 & 5143 & 0.880363 \\
+\end{longtable}
+\endgroup
+
+\chapter{Cas d'erreur réels pseudonymisés}
+
+Les vingt lignes correspondent aux cinq premiers identifiants triés pour chaque couple M1/M2 et FP/FN. Il s'agit d'un échantillon déterministe illustratif, pas d'une sélection aléatoire représentative. Deux lignes peuvent concerner la même observation sous des modèles différents. Le mapping privé ne figure pas dans les livrables publics. Aucune cause de l'erreur ni correction de label n'est déduite de ces seuls attributs.
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\scriptsize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.240000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.108571\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.108571\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.108571\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.108571\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.108571\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.108571\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.108571\linewidth-2\tabcolsep\relax}}
+\caption{Cas d'erreur réels pseudonymisés}\label{tab:result-29}\\
+\toprule
+\textbf{Cas} & \textbf{Erreur} & \textbf{Score} & \textbf{Seuil} & \textbf{HTTP} & \textbf{Uniforme} & \textbf{Champs absents} & \textbf{Longueur URL} \\
+\midrule
+\endfirsthead
+\multicolumn{8}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{Cas} & \textbf{Erreur} & \textbf{Score} & \textbf{Seuil} & \textbf{HTTP} & \textbf{Uniforme} & \textbf{Champs absents} & \textbf{Longueur URL} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+M1\_\allowbreak{}FP\_\allowbreak{}01 & FP & 0.577350 & 0.380406 & 200.000 & False & 3 & 184 \\
+M1\_\allowbreak{}FP\_\allowbreak{}02 & FP & 0.482274 & 0.380406 & 200.000 & False & 4 & 42 \\
+M1\_\allowbreak{}FP\_\allowbreak{}03 & FP & 0.400393 & 0.380406 & 200.000 & False & 0 & 46 \\
+M1\_\allowbreak{}FP\_\allowbreak{}04 & FP & 0.447461 & 0.380406 & 200.000 & False & 8 & 27 \\
+M1\_\allowbreak{}FP\_\allowbreak{}05 & FP & 0.434357 & 0.380406 & 200.000 & True & 4 & 41 \\
+M1\_\allowbreak{}FN\_\allowbreak{}06 & FN & 0.354684 & 0.380406 & 404.000 & True & 8 & 40 \\
+M1\_\allowbreak{}FN\_\allowbreak{}07 & FN & 0.355677 & 0.380406 & 200.000 & False & 8 & 33 \\
+M1\_\allowbreak{}FN\_\allowbreak{}08 & FN & 0.359534 & 0.380406 & 200.000 & False & 8 & 91 \\
+M1\_\allowbreak{}FN\_\allowbreak{}09 & FN & 0.278540 & 0.380406 & 200.000 & False & 8 & 43 \\
+M1\_\allowbreak{}FN\_\allowbreak{}10 & FN & 0.307208 & 0.380406 & 451.000 & False & 8 & 36 \\
+M2\_\allowbreak{}FP\_\allowbreak{}11 & FP & 0.909336 & 0.753241 & 200.000 & False & 4 & 42 \\
+M2\_\allowbreak{}FP\_\allowbreak{}12 & FP & 0.879927 & 0.753241 & 200.000 & False & 8 & 27 \\
+M2\_\allowbreak{}FP\_\allowbreak{}13 & FP & 0.921746 & 0.753241 & 200.000 & False & 7 & 133 \\
+M2\_\allowbreak{}FP\_\allowbreak{}14 & FP & 0.852838 & 0.753241 & 200.000 & False & 0 & 58 \\
+M2\_\allowbreak{}FP\_\allowbreak{}15 & FP & 0.978924 & 0.753241 & 200.000 & False & 0 & 226 \\
+M2\_\allowbreak{}FN\_\allowbreak{}16 & FN & 0.256577 & 0.753241 & 404.000 & True & 8 & 40 \\
+M2\_\allowbreak{}FN\_\allowbreak{}17 & FN & 0.452439 & 0.753241 & 200.000 & False & 0 & 33 \\
+M2\_\allowbreak{}FN\_\allowbreak{}18 & FN & 0.063789 & 0.753241 & 200.000 & False & 0 & 28 \\
+M2\_\allowbreak{}FN\_\allowbreak{}19 & FN & 0.542162 & 0.753241 & 200.000 & False & 0 & 27 \\
+M2\_\allowbreak{}FN\_\allowbreak{}20 & FN & 0.177541 & 0.753241 & 200.000 & False & 8 & 32 \\
+\end{longtable}
+\endgroup
+
+\chapter{Hypothèses et force des conclusions}
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\footnotesize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.250000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.187500\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.187500\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.187500\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.187500\linewidth-2\tabcolsep\relax}}
+\caption{Hypothèses et force des conclusions}\label{tab:result-30}\\
+\toprule
+\textbf{ID /\allowbreak{} RQ} & \textbf{Proposition réfutable} & \textbf{Expérience et preuve} & \textbf{Résultat vérifié} & \textbf{Statut et limites} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{ID /\allowbreak{} RQ} & \textbf{Proposition réfutable} & \textbf{Expérience et preuve} & \textbf{Résultat vérifié} & \textbf{Statut et limites} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+H1 /\allowbreak{} RQ1 & Les fusions centrales améliorent le classement et la décision face aux unimodaux. & Comparaison appariée des six centraux, même cohorte et seuils de calibration ; table\_\allowbreak{}28\_\allowbreak{}common et paired\_\allowbreak{}modality\_\allowbreak{}contributions. & AP M1=0,972201, M2=0,978963 contre 0,933933 pour le meilleur unimodal en AP, U2. F1 M1=0,911366 ; M2=0,906161. & \textbf{Partiellement soutenue} : gain interne observé ; ne pas confondre gain de classement, gain à seuil et universalité. M2 n'améliore pas le F1 de M1. \\
+H2 /\allowbreak{} RQ1 & Trois modalités égalent quatre. & URL+\allowbreak{}HTML+\allowbreak{}TECH, avec et sans IMAGE, à famille de fusion fixée. & LATE trois=0,972918 contre quatre=0,972201 ; LINEAR\_\allowbreak{}EMBED trois=0,979434 contre quatre=0,975514. & \textbf{Non confirmée comme équivalence} : proximité ou avantage ponctuel, sans marge d'équivalence préétablie. \\
+H3 /\allowbreak{} RQ1 & HTML apporte de l'information à URL. & LATE URL+\allowbreak{}HTML vs U1 ; analyse appariée et erreurs. & AP 0,951510 contre 0,904653. & \textbf{Partiellement soutenue} en AP interne ; l'explication des cas ambigus requiert une revue de contenu, pas le seul score global. \\
+H4 /\allowbreak{} auxiliaire & L'image apporte un gain systématique. & U3 et contrastes +\allowbreak{}IMAGE à ensemble de départ fixé. & U3 AP=0,592764 ; l'ajout à URL en LATE descend à environ 0,8762. & \textbf{Non confirmée dans cette architecture}. Qualité, résolution et optimisation restent des explications ouvertes, non des causes démontrées. \\
+H5 /\allowbreak{} auxiliaire & Les features techniques reflètent à la fois signal et collecte. & U4, masques, corrélations source/\allowbreak{}classe et audit des champs autorisés. & U4 AP=0,905998 ; présence explicite des 21 masques. & \textbf{Partiellement soutenue} pour l'existence de signal ; fraction causale attribuable aux artefacts \textbf{non mesurée}. \\
+H6 /\allowbreak{} RQ1 & M1 et M2 ont des compromis d'erreur différents. & Matrices communes aux seuils gelés. & M1 FP=807/\allowbreak{}FN=390 ; M2 FP=141/\allowbreak{}FN=1 006. & \textbf{Confirmée en interne} : 666 FP évités, 616 FN supplémentaires ; pas une preuve de dominance de M2. \\
+H7 /\allowbreak{} RQ1 & Changer la politique de seuil change le compromis sans changer l'AP. & primary et recall85 figés sur calibration, operating\_\allowbreak{}points\_\allowbreak{}frozen. & Mêmes scores, décisions différentes ; 56 politiques vérifiées historiquement. & \textbf{Confirmée en interne}. Le rappel cible sur calibration n'est pas garanti sur test. \\
+H8 /\allowbreak{} validité & Les groupes empêchent le recouvrement des identités contrôlées. & Manifeste et empreintes site/\allowbreak{}URL/\allowbreak{}HTML/\allowbreak{}image/\allowbreak{}entrée encodée. & Contrôles de disjonction du pipeline et du rapport d'analyse. & \textbf{Confirmée pour les clés effectivement contrôlées}, sans preuve d'absence de quasi-doublons sémantiques. \\
+H9 /\allowbreak{} validité & Source et période sont associées aux classes. & Tables source×classe, période×classe de l'EDA actuelle. & Association observée, à quantifier dans les tableaux générés. & \textbf{Confirmée descriptivement} ; causalité des raccourcis dans le modèle \textbf{ouverte}. \\
+H10 /\allowbreak{} RQ2 & Le protocole chronologique défini permet une comparaison valide. & temporal\_\allowbreak{}feasibility.json. & Après purge de 22 064 scans : calibration=1 511 phishing, 0 bénin. & \textbf{Non testable pour ce protocole} ; RQ2 non démontrée, pas un score nul. \\
+H11 /\allowbreak{} labels & Une capture 404 contredit automatiquement un label phishing. & Sémantique réputation/\allowbreak{}contenu et revue des cas HTTP. & Le label et la capture ne mesurent pas le même instant ou objet. & \textbf{Non confirmée} ; aucun relabel automatique. La correction individuelle exige des éléments indépendants. \\
+H12 /\allowbreak{} RQ3 & Spark est plus rapide que pandas sur ce périmètre. & Benchmark équivalent, statut bd3 sauvegardé. & 24 mesures pandas/\allowbreak{}PyArrow ; Spark BLOCKED\_\allowbreak{}RESOURCE. & \textbf{Non testable comparativement} dans l'exécution disponible. \\
+H13 /\allowbreak{} coût & Trois modalités réduisent le coût à performance comparable. & Architecture et AP, puis chronométrage contrôlé souhaité. & Réduction structurelle du nombre de branches ; latence comparée \textbf{NON MESURÉE}. & \textbf{Partiellement soutenue conceptuellement}, compromis empirique complet ouvert. \\
+H14 /\allowbreak{} RQ2 & Un bon test groupé garantit le transfert futur/\allowbreak{}externe. & Distinction de population et absence de nouveau test indépendant. & Aucun résultat final externe exploitable pour cette affirmation. & \textbf{Non confirmée} ; nouveau lot requis. \\
+H15 /\allowbreak{} architecture & Le CNN compact est équivalent aux encodeurs de référence. & Inspection des couches et littérature. & CNN 96×96 sans préentraînement, distinct de ResNet et de la reconnaissance de marque. & \textbf{Non confirmée}, architectures et tâches différentes. \\
+\end{longtable}
+\endgroup
+
+\chapter{Reproductibilité et sources des tableaux}
+
+Le run expérimental courant est \texttt{77162f55317be0844ec3}. Code producteur :
+
+\texttt{75d3c99c\allowbreak{}ede2b572\allowbreak{}3ea44c37\allowbreak{}10ffb991\allowbreak{}a3434d0c\allowbreak{}9f0ca684\allowbreak{}6458ad2d\allowbreak{}406633d6}
+
+Le notebook unifié courant reste distinct de cette provenance et n'est pas réattribué aux poids historiques. Les anciennes versions du rapport et des questions du jury sont conservées dans les artefacts locaux avant révision.
+
+Les 28 lignes sont recomputées dans \texttt{verification\_\allowbreak{}28.csv}. Les tables sources et figures sont réunies dans \texttt{reports/\allowbreak{}FIGURES\_\allowbreak{}ET\_\allowbreak{}RESULTATS/\allowbreak{}}. Un manifeste relie les fichiers produits à leurs empreintes. Les registres privés de prédictions, les identifiants complets de cas et les captures brutes ne sont pas copiés dans ces illustrations.
+
+Scripts : \texttt{prepare\_\allowbreak{}scientific\_\allowbreak{}evidence.py} contrôle les métriques ; \texttt{describe\_\allowbreak{}scientific\_\allowbreak{}data.py} construit l'EDA et les cas anonymisés ; \texttt{build\_\allowbreak{}scientific\_\allowbreak{}report.py} assemble ce mémoire ; \texttt{export\_\allowbreak{}scientific\_\allowbreak{}pdf.py} produit le PDF ; \texttt{validate\_\allowbreak{}scientific\_\allowbreak{}report.py} contrôle les livrables et la préservation. Aucun de ces scripts n'ajuste un modèle.
+
+\chapter{Réponse synthétique au sujet de l'enseignante}
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\footnotesize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.350000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.325000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.325000\linewidth-2\tabcolsep\relax}}
+\caption{Réponse synthétique au sujet de l'enseignante}\label{tab:result-31}\\
+\toprule
+\textbf{Question} & \textbf{Réponse fondée sur l'expérience} & \textbf{Ce qui reste nécessaire} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{Question} & \textbf{Réponse fondée sur l'expérience} & \textbf{Ce qui reste nécessaire} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+RQ1 — bénéfice multimodal & Gains internes de M1/\allowbreak{}M2 face aux unimodaux sur cohorte commune, avec compromis FP/\allowbreak{}FN et intervalles appariés ; ajout d'image non systématiquement bénéfique. & Répétitions de graines et nouveau test indépendant pour confirmer le résultat hors analyses exploratoires. \\
+RQ2 — campagnes ultérieures & Non démontrée : calibration chronologique définie sans bénins après purge. & Collecte des deux classes par période et source, protocole préenregistré, nouveau lot scellé. \\
+RQ3 — coût distribué & Coûts partiels d'extraction/\allowbreak{}entraînement et 24 mesures pandas/\allowbreak{}PyArrow documentés ; comparaison Spark initialement bloquée, puis complétée par 48 mesures locales Linux (voir le complément de vérification). & Ressources adaptées, opérations et vérifications équivalentes, répétitions JVM froide/\allowbreak{}chaude, éventuellement vrai cluster. \\
+\end{longtable}
+\endgroup
+
+Le résultat final n'est pas une garantie de protection en production. C'est une expérience reproductible dont les gains, conditions et limites sont explicités pour permettre une décision d'ingénierie informée.

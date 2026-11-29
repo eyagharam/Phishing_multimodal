@@ -1,0 +1,24 @@
+{
+  "python": "3.12.11 | packaged by Anaconda, Inc. | (main, Jun  5 2025, 12:58:53) [MSC v.1929 64 bit (AMD64)]",
+  "executable": "C:\\Users\\pc\\anaconda3\\envs\\my_env\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu_logical": 8,
+  "cpu_physical": 4,
+  "ram_total": 8358518784,
+  "ram_available": 797777920,
+  "disk_free": 2365079552,
+  "gpu": [],
+  "versions": {
+    "numpy": "2.4.2",
+    "pandas": "3.0.2",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "pyarrow": "23.0.1",
+    "torch": "2.15.0+cpu",
+    "torchvision": null,
+    "pyspark": "4.0.5",
+    "psutil": "7.0.0",
+    "tldextract": "5.4.0"
+  },
+  "java": "C:\\Program Files\\Java\\jdk-17\\bin\\java.EXE"
+}

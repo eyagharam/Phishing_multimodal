@@ -1,0 +1,54 @@
+[
+  {
+    "model": "CONTROL_V1_SPLIT",
+    "n": 27121,
+    "phishing": 13269,
+    "training_seconds": 5.141866199992364,
+    "source_sha256": "a252b3f49a6bb439b5f830c0e553c34dda981cd87f39b9eac26e3aa3fba252dc",
+    "training_ids_sha256": "c9f3e6bb20465a5d8d253eff1e5f78c421602f09a7ad591a862d97509208bbb2",
+    "test_opened": false,
+    "architecture": "identical character TF-IDF 12k + LR C0.5",
+    "external_training": false,
+    "historical_n": 27121,
+    "external_n": 0
+  },
+  {
+    "model": "CONTROL_V2_SPLIT",
+    "n": 27121,
+    "phishing": 10675,
+    "training_seconds": 5.382185800001025,
+    "source_sha256": "a252b3f49a6bb439b5f830c0e553c34dda981cd87f39b9eac26e3aa3fba252dc",
+    "training_ids_sha256": "a748e29ad1d77903c3ac8167d8d4af2cc27522bfdc8eb393899ea64fb29e8ed9",
+    "test_opened": false,
+    "architecture": "identical character TF-IDF 12k + LR C0.5",
+    "external_training": false,
+    "historical_n": 27121,
+    "external_n": 0
+  },
+  {
+    "model": "CONTROL_V2_MIXED_MATCHED_N",
+    "n": 27121,
+    "phishing": 10893,
+    "training_seconds": 5.725461299996823,
+    "source_sha256": "a252b3f49a6bb439b5f830c0e553c34dda981cd87f39b9eac26e3aa3fba252dc",
+    "training_ids_sha256": "16f53604a7c613430d80f1b7dba7a80d8728104ed3ee371b1a75455d899964b7",
+    "test_opened": false,
+    "architecture": "identical character TF-IDF 12k + LR C0.5",
+    "external_training": true,
+    "historical_n": 13560,
+    "external_n": 13561
+  },
+  {
+    "model": "CONTROL_V2_MIXED_LARGE",
+    "n": 54242,
+    "phishing": 21775,
+    "training_seconds": 11.315203199977987,
+    "source_sha256": "a252b3f49a6bb439b5f830c0e553c34dda981cd87f39b9eac26e3aa3fba252dc",
+    "training_ids_sha256": "7b02e974c53206f38c888da6280ee15eb87db7af9a3c203482a4627552115d75",
+    "test_opened": false,
+    "architecture": "identical character TF-IDF 12k + LR C0.5",
+    "external_training": true,
+    "historical_n": 27121,
+    "external_n": 27121
+  }
+]

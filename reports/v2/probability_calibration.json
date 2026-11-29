@@ -1,0 +1,9 @@
+{
+  "candidate": "U1_char_tfidf_C2p0",
+  "fit_n": 12203,
+  "assessment_n": 12086,
+  "Brier_raw": 0.11584208188808566,
+  "Brier_platt": 0.1148060564149224,
+  "deployed": false,
+  "scope": "Group-separated split of external calibration; diagnostic only"
+}

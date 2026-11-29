@@ -1,0 +1,10 @@
+{
+  "status": "MEASURED",
+  "models": 28,
+  "warm_repetitions": 5,
+  "data": "64 real complete original-test captures",
+  "neural_model_time": "Forward math only, excludes archive reading and service overhead",
+  "fusion_total_latency": "Sum of measured prerequisite encoder times and measured head time; not end-to-end API latency",
+  "training_time": "Includes validation/checkpoint costs; light tasks may overlap during the campaign",
+  "shared_encoders": "Counted once per required model dependency, not retrained for each ablation"
+}

@@ -1,0 +1,8 @@
+url,score,scope
+https://www.facebook.com/,0.8992175545082004,"representation diagnostic, not labelled evaluation"
+https://facebook.com/,0.9568316641702951,"representation diagnostic, not labelled evaluation"
+https://www.facebook.com/login,0.6115660114197489,"representation diagnostic, not labelled evaluation"
+https://www.google.com/,0.712751490480322,"representation diagnostic, not labelled evaluation"
+https://google.com/,0.8394939254567297,"representation diagnostic, not labelled evaluation"
+https://www.wikipedia.org/,0.013250797222782273,"representation diagnostic, not labelled evaluation"
+https://wikipedia.org/,0.015687652852124433,"representation diagnostic, not labelled evaluation"

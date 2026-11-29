@@ -1,0 +1,542 @@
+[
+  {
+    "example": "benign",
+    "label_id": 0,
+    "models": {
+      "U1": {
+        "score": 0.18352478742599487,
+        "threshold": 0.5244690179824829,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "U2": {
+        "score": 0.0013957953779026866,
+        "threshold": 0.2682358920574188,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "U3": {
+        "score": 0.4348589777946472,
+        "threshold": 0.25881388783454895,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "U4": {
+        "score": 0.18815504014492035,
+        "threshold": 0.18412218987941742,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "M1": {
+        "score": 0.20198366045951843,
+        "threshold": 0.4290897250175476,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "M2": {
+        "score": 0.006059529259800911,
+        "threshold": 0.6722952723503113,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      }
+    },
+    "combinations": {
+      "LATE_1_2": {
+        "score": 0.09246028959751129,
+        "threshold": 0.5881321430206299,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_1_2": {
+        "score": 0.0022298934743356274,
+        "threshold": 0.7226565712168034,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_1_3": {
+        "score": 0.30919188261032104,
+        "threshold": 0.4315997362136841,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_1_3": {
+        "score": 0.0239709234690576,
+        "threshold": 0.3657792436451941,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_1_4": {
+        "score": 0.1858399212360382,
+        "threshold": 0.5657544136047363,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_1_4": {
+        "score": 0.010509239495724654,
+        "threshold": 0.5799884227802401,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_2_3": {
+        "score": 0.21812738478183746,
+        "threshold": 0.30299949645996094,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_2_3": {
+        "score": 0.02389139485632143,
+        "threshold": 0.401234060333096,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_2_4": {
+        "score": 0.09477541595697403,
+        "threshold": 0.18230590224266052,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_2_4": {
+        "score": 0.013783004320981255,
+        "threshold": 0.28440783375887946,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_3_4": {
+        "score": 0.3115070164203644,
+        "threshold": 0.31361716985702515,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_3_4": {
+        "score": 0.10818153945991353,
+        "threshold": 0.20301149938914415,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_1_2_3": {
+        "score": 0.20659320056438446,
+        "threshold": 0.5369918346405029,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_1_2_3": {
+        "score": 0.0011629584901640417,
+        "threshold": 0.7186622165721488,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_1_2_4": {
+        "score": 0.12435853481292725,
+        "threshold": 0.4427731931209564,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_1_2_4": {
+        "score": 0.0005359046888190547,
+        "threshold": 0.6817110546968277,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_1_3_4": {
+        "score": 0.2688462734222412,
+        "threshold": 0.3939816951751709,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_1_3_4": {
+        "score": 0.006529421368490123,
+        "threshold": 0.5359881787252432,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_2_3_4": {
+        "score": 0.20813660323619843,
+        "threshold": 0.288617342710495,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_2_3_4": {
+        "score": 0.0049838786889168435,
+        "threshold": 0.16848504806882425,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_1_2_3_4": {
+        "score": 0.20198366045951843,
+        "threshold": 0.4290897250175476,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_1_2_3_4": {
+        "score": 0.00021877709165634917,
+        "threshold": 0.6127312188995113,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      }
+    },
+    "inference_seconds": 0.22289000000455417,
+    "max_parity_error": 3.9716472687023607e-07,
+    "archive_sha256": "949da2f9bb083a2f01ef890634a1b0529f81b4b3c4760b95570b601dc5f80f18",
+    "modalities_present": [
+      "URL",
+      "HTML",
+      "IMAGE",
+      "TECH"
+    ],
+    "scope": "Historical illustration chosen after evaluation; not independent validation"
+  },
+  {
+    "example": "phishing",
+    "label_id": 1,
+    "models": {
+      "U1": {
+        "score": 0.9986925721168518,
+        "threshold": 0.5244690179824829,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "U2": {
+        "score": 0.995866060256958,
+        "threshold": 0.2682358920574188,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "U3": {
+        "score": 0.3209882378578186,
+        "threshold": 0.25881388783454895,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "U4": {
+        "score": 0.20705071091651917,
+        "threshold": 0.18412218987941742,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "M1": {
+        "score": 0.6306493878364563,
+        "threshold": 0.4290897250175476,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "M2": {
+        "score": 0.9919822812080383,
+        "threshold": 0.6722952723503113,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      }
+    },
+    "combinations": {
+      "LATE_1_2": {
+        "score": 0.9972792863845825,
+        "threshold": 0.5881321430206299,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_1_2": {
+        "score": 0.9957331953244578,
+        "threshold": 0.7226565712168034,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_1_3": {
+        "score": 0.6598404049873352,
+        "threshold": 0.4315997362136841,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_1_3": {
+        "score": 0.9911235045052811,
+        "threshold": 0.3657792436451941,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_1_4": {
+        "score": 0.6028716564178467,
+        "threshold": 0.5657544136047363,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_1_4": {
+        "score": 0.9862482005372657,
+        "threshold": 0.5799884227802401,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_2_3": {
+        "score": 0.6584271192550659,
+        "threshold": 0.30299949645996094,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_2_3": {
+        "score": 0.9354838677137378,
+        "threshold": 0.401234060333096,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_2_4": {
+        "score": 0.6014583706855774,
+        "threshold": 0.18230590224266052,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_2_4": {
+        "score": 0.8761648703570198,
+        "threshold": 0.28440783375887946,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_3_4": {
+        "score": 0.2640194892883301,
+        "threshold": 0.31361716985702515,
+        "predicted_class": 0,
+        "decision": "Bénin",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_3_4": {
+        "score": 0.5039824552622566,
+        "threshold": 0.20301149938914415,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_1_2_3": {
+        "score": 0.7718489170074463,
+        "threshold": 0.5369918346405029,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_1_2_3": {
+        "score": 0.9959666465685921,
+        "threshold": 0.7186622165721488,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_1_2_4": {
+        "score": 0.7338697910308838,
+        "threshold": 0.4427731931209564,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_1_2_4": {
+        "score": 0.9974043862996246,
+        "threshold": 0.6817110546968277,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_1_3_4": {
+        "score": 0.5089104771614075,
+        "threshold": 0.3939816951751709,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_1_3_4": {
+        "score": 0.9785023228965524,
+        "threshold": 0.5359881787252432,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_2_3_4": {
+        "score": 0.5079683065414429,
+        "threshold": 0.288617342710495,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_2_3_4": {
+        "score": 0.8252912148887698,
+        "threshold": 0.16848504806882425,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LATE_1_2_3_4": {
+        "score": 0.6306493878364563,
+        "threshold": 0.4290897250175476,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      },
+      "LINEAR_1_2_3_4": {
+        "score": 0.9950172386058885,
+        "threshold": 0.6127312188995113,
+        "predicted_class": 1,
+        "decision": "Phishing",
+        "interpretation": "experimental_model_prediction",
+        "security_verdict_established": false,
+        "score_calibrated_as_risk": false
+      }
+    },
+    "inference_seconds": 0.050558999995701015,
+    "max_parity_error": 7.187643631390017e-07,
+    "archive_sha256": "8008b59704f278c3d2801bcd657382fca256a841d760907db8beb7c2b91bd324",
+    "modalities_present": [
+      "URL",
+      "HTML",
+      "IMAGE",
+      "TECH"
+    ],
+    "scope": "Historical illustration chosen after evaluation; not independent validation"
+  }
+]

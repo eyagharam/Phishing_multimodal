@@ -1,0 +1,9 @@
+{
+  "status": "READY_WITH_LIMITATIONS",
+  "utc": "2026-11-29T10:13:54.343550+00:00",
+  "technical_full_verified": true,
+  "scientific_status": "PARTIAL",
+  "human_rehearsal_measured": false,
+  "final_visual_review": "PASS",
+  "app_runtime_status": "PASS"
+}

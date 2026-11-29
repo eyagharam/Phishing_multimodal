@@ -1,0 +1,13 @@
+Ce projet étudie la détection du phishing par URL, HTML, screenshot et mesures techniques, selon CRISP-DM. Le corpus PhiShark2026 contient 67 502 scans bruts ; 67 501 sont admissibles après une quarantaine d’intégrité, sans modification des labels. La réputation historique d’une URL est distinguée du contenu capturé.
+
+Trois générations sont documentées : réseaux historiques, correction neuronale V2 et pack complémentaire du binôme. Les quatre encodeurs CNN/MLP corrigés alimentent une moyenne, une fusion d’embeddings et 22 combinaisons. Le pack ajoute HGB, TF-IDF, CLIP gelé à 512 dimensions, stacking sur scores hors pli et calibration conforme indépendante. Les familles vérifiées sont regroupées ; les transformations sont apprises dans les trains autorisés et les seuils figés hors test.
+
+La fusion M2 neuronale V2 atteint une AP historique de 0,964884 sur 13 208 scans complets. Sur son propre test groupé de 18,944 scans communs, le stacking du pack atteint 0.996673. Ces populations différentes interdisent un classement direct ; une comparaison appariée stricte est présentée séparément. Sur 5,538 nouveaux scans complets d’août, le même protocole de stacking temporel obtient AP 0.838240, rappel 98.26 \% et FPR 43.50 \% au seuil historique.
+
+Le changement d’août combine période et source bénigne nouvelle ; la confusion source/classe et les faux positifs connus limitent la généralisation. Trente-six mesures comparent extraction séquentielle, multiprocessing et Spark local, sans prétention de cluster. Le livrable réunit interface hors ligne, notebook exécuté et preuves versionnées. La contribution est une étude multimodale traçable et une analyse des compromis, non une certification opérationnelle. Une nouvelle collecte équilibrée et indépendante reste nécessaire.
+
+Mots-clés : phishing ; multimodalité ; CNN ; CLIP ; stacking ; CRISP-DM ; biais ; généralisation ; Spark local.
+
+Une correction V2 réentraîne les branches, renforce les familles indépendantes et évalue les URL sur un corpus externe tenu à l’écart. Ses résultats et limites sont présentés en annexe ; la validation multimodale externe reste ouverte.
+
+Six variantes URL supplémentaires sont comparées dans une étude V3. Le nouveau test réservé montre un compromis défavorable au rappel et ne résout pas le faux positif Facebook. Ces limites sont conservées dans la restitution finale.

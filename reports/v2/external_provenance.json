@@ -1,0 +1,19 @@
+{
+  "status": "AVAILABLE_URL_ONLY",
+  "source": "UCI PhiUSIIL 967",
+  "license": "CC BY 4.0",
+  "attribution": "Prasad & Chandra (2024)",
+  "source_url": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+  "archive_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+  "rows": 235795,
+  "label_mapping": "label_id = 1 - UCI label (UCI 1=legitimate)",
+  "final_status": "SEALED_NO_PREDICTIONS",
+  "capture_dates_available": false,
+  "raw_multimodal_captures_available": false,
+  "test_is_prospective": false,
+  "exclusions": {
+    "": 220786,
+    "historical_site_overlap": 15009
+  },
+  "manifest_sha256": "d20e4c59e6f50b4f2e54b6a4e17d52862a96a4f51601ab4b478c1db9614b13a8"
+}

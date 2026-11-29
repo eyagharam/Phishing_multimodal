@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "planned": {
+    "master": "local[1]",
+    "driver_memory": "512m",
+    "executor_memory": "512m",
+    "shuffle_partitions": 2,
+    "spark_ui": false,
+    "minimum_available_ram_gb": 1.2,
+    "compression": "snappy",
+    "repetitions": 3,
+    "fractions": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "scenarios": [
+      "A_unpartitioned",
+      "B_partitioned"
+    ],
+    "torch_imported": false
+  },
+  "environment": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.10.12",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "pyarrow": "22.0.0",
+    "pyspark": "4.0.1",
+    "container_image": "apache/spark:4.0.1-scala2.13-java17-python3-ubuntu@sha256:acfe7e06e95dd13aa32ee03c464766900d52fba15f58e421f8e1213ec041bb94",
+    "execution_scope": "Local single-worker tabular benchmark; not training or capture"
+  },
+  "spark_startup_seconds": 16.696678134999956,
+  "startup_included_in_measurements": false,
+  "measured_spark_times": true,
+  "multinode": false,
+  "logical_equivalence": "Same canonical schema, rows, casts, validation, Snappy and exact readback in both engines",
+  "resources": {
+    "total_ram_gb": 3.990519808,
+    "available_ram_gb": 3.157983232,
+    "free_disk_gb": 2.095112192,
+    "java": "/opt/java/openjdk/bin/java",
+    "cpu_count": 8
+  }
+}

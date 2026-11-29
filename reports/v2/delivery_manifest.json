@@ -1,0 +1,13 @@
+{
+  "experiment": "v2_familyclosure_20261128T101910523945Z",
+  "scientific_status": "PARTIAL",
+  "files": {
+    "notebooks/PhiShark2026_FINAL.ipynb": "9eac233cf2b90b8f2138a64828ab518d7ca25dbee3f79100832e3e680e873a1f",
+    "reports/v2/PHISHARK2026_V2_JURY.html": "91cd395a7813b4e30118cd0cf635f50464a84a4d0a101b2b04e0307e48754f05",
+    "reports/PHISHARK2026_RAPPORT_FINAL.pdf": "c68db5c0e0cc24f75e9f22c8b0f78e41d4164031fbdaaa13297065982b31f4ce",
+    "reports/PHISHARK2026_LATEX_SOURCE.zip": "d344db8037d12c2a50d61e7b15c44267fb5e31a457983ade04b781ddbe58a729",
+    "presentation/PHISHARK2026_SOUTENANCE.pptx": "e56ba6a76513aa3bfba538ca655aa6bc88ca7330b427c1a77e5d42cf161aaec1",
+    "models/manifest.json": "6321d0175300a5016a219261746e55b9784d650889119ce2081f9322c67a3b68",
+    "models/v2/manifest.json": "247f4401c8eaae21b1078d83180a8591e4a10fc68e775cba4fc4c0144c3f4e8a"
+  }
+}

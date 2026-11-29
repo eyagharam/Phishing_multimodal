@@ -1,0 +1,7 @@
+{
+  "status": "PASS_RENDERED_PDF",
+  "pages": 12,
+  "pptx_sha256": "43512c1cbeac1779f95199472623d5b9eca990dd849d56ba3d60fe0c5c14def8",
+  "pdf_sha256": "d66c303ff7f8edfdef5212351d788166f0d8425a2d38412990ad36cd1bc8c856",
+  "render_kind": "Raster PDF of the exact validated PNG slide previews"
+}

@@ -1,0 +1,5 @@
+# Pack d'expériences v2 (en plus de requirements.txt)
+-r requirements.txt
+open_clip_torch>=2.24
+torchvision>=0.17
+pyspark>=3.5,<4.1

@@ -1,0 +1,5 @@
+url,model,score,threshold,predicted_class,scope
+https://www.facebook.com/,U1_char_tfidf_C2p0,0.8992175545082004,0.6612699810607043,1,known debugging case; not final benchmark
+https://www.google.com/,U1_char_tfidf_C2p0,0.712751490480322,0.6612699810607043,1,known debugging case; not final benchmark
+https://www.wikipedia.org/,U1_char_tfidf_C2p0,0.013250797222782273,0.6612699810607043,0,known debugging case; not final benchmark
+https://github.com/,U1_char_tfidf_C2p0,0.4769446626119832,0.6612699810607043,0,known debugging case; not final benchmark

@@ -1,0 +1,27 @@
+{
+  "status": "PASS_EXECUTION_PARTIAL_RQ2",
+  "calendars": [
+    2,
+    5
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "modalities": [
+    "URL",
+    "HTML",
+    "TECH"
+  ],
+  "screenshots": false,
+  "deep_fusion": false,
+  "test_chosen_by_scores": false,
+  "source_sha256": "71586494a38360a3100df35dfb91d32e79381503366c917cd225ddd1737c83f5",
+  "weights_and_vocabularies_fit_on_historical_train_only": true,
+  "limitations": [
+    "Two overlapping short historical windows, not independent replications",
+    "Native created timestamps need producer clarification",
+    "No four-encoder neural temporal evaluation",
+    "Quasi-duplicate families not exhaustively audited"
+  ]
+}

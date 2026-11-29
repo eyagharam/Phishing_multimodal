@@ -1,0 +1,8 @@
+{
+  "status": "PARTIAL",
+  "local_http_health": "PASS",
+  "address": "http://127.0.0.1:8504",
+  "streamlit_AppTest": "PASS",
+  "browser_visual_inspection": "BLOCKED_TOOL",
+  "reason": "Both CUA and Windows Node REPL failed to write kernel assets: path not found (os error 3). No fallback browser screenshot claimed."
+}

@@ -1,0 +1,18 @@
+{
+  "status": "TRAINED",
+  "model": "U4",
+  "best_epoch": 3,
+  "validation_selection_AP": 0.9595846141859917,
+  "training_seconds": 12.997817499999655,
+  "parameters": 4865,
+  "source_sha256": "240064257aa264246fbb3714928245372228a06d85096157a1af8b31dcc91006",
+  "checkpoint_sha256": "532e0a2393e8ecd7e75664055cf21e830441030b75ecf1c0aa06dce34471da16",
+  "split_sha256": "765c9fb4d013a3c2cc606ebdeadabf4faf98c3943c0766586de7d053ced6d631",
+  "train_n": 27121,
+  "validation_n": {
+    "internal": 6023
+  },
+  "v1_weights_loaded": false,
+  "test_used": false,
+  "seed": 42
+}

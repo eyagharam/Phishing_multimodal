@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "revisions": [
+    {
+      "iteration": 0,
+      "groups_before": 34025,
+      "groups_after": 34024,
+      "vocabulary": 16000
+    },
+    {
+      "iteration": 1,
+      "groups_before": 34024,
+      "groups_after": 34024,
+      "vocabulary": 16000
+    }
+  ],
+  "group_overlaps": 0,
+  "encoded_html_overlaps": 0,
+  "vocab_train_only": true,
+  "html_length": 512,
+  "url_byte_length": 256,
+  "manifest_sha256": "765c9fb4d013a3c2cc606ebdeadabf4faf98c3943c0766586de7d053ced6d631",
+  "html_vocabulary_sha256": "a04abbc96b16e04e9ad13c9120b79c9e65d52546666865dec9571094b3919402",
+  "row_order_sha256": "c52f585a88b77a97ee902ac81d6aa4b9787ccb0b8456e9764135d4a454d3a643",
+  "labels_changed": false,
+  "models_fitted": false
+}

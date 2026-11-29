@@ -1,0 +1,33 @@
+{
+  "version": "V3",
+  "selected": "whole_natural",
+  "threshold": 0.6541730230718303,
+  "joint_target_status": "NON_ATTAINED",
+  "new_test": {
+    "model": "whole_natural",
+    "policy": "fpr05",
+    "selected_on_validation": true,
+    "inference_seconds": 1.1981361999933142,
+    "n": 10533,
+    "threshold": 0.6541730230718303,
+    "accuracy": 0.7971138327162252,
+    "balanced_accuracy": 0.8039892652834104,
+    "precision": 0.9477611940298508,
+    "recall": 0.6468983081680917,
+    "F1": 0.7689479943777706,
+    "AP": 0.9371685843177944,
+    "ROC_AUC": 0.9280140962150918,
+    "Brier": 0.1137743189376589,
+    "FPR": 0.0389197776012708,
+    "FNR": 0.3531016918319083,
+    "TN": 4840,
+    "FP": 196,
+    "FN": 1941,
+    "TP": 3556
+  },
+  "multimodal_encoder_version": "V2 unchanged",
+  "security_validation": false,
+  "features_source_sha256": "1c815b067b7dd38f33ecb39f84cbd7d5bfb50cb1e76668767904528fb8e78eab",
+  "selection": "Four validation AP means, frozen before independent test; no test-based reselection",
+  "interpretation": "Experimental standalone URL branch; not evidence of an improvement in multimodal fusion"
+}

@@ -1,0 +1,8 @@
+{
+  "status": "PASS_REVIEWED_ARCHIVE_COPY",
+  "files": 41,
+  "sha256": "60ab1c4babe9e19dd8c632f6e2c9470da2557540eab8eb05252fb7ff3a5b37ea",
+  "bytes": 2214111,
+  "raw_corpus_included": false,
+  "push_performed": false
+}

@@ -1,0 +1,18 @@
+{
+  "status": "TRAINED",
+  "model": "M2",
+  "best_epoch": 2,
+  "validation_selection_AP": 0.9959767612148791,
+  "training_seconds": 2.6554261000128463,
+  "parameters": 10625,
+  "source_sha256": "240064257aa264246fbb3714928245372228a06d85096157a1af8b31dcc91006",
+  "checkpoint_sha256": "4282bef2c62779b6d3123164216bb3ba825162c31a982cea023ebf8eec37ecf6",
+  "split_sha256": "765c9fb4d013a3c2cc606ebdeadabf4faf98c3943c0766586de7d053ced6d631",
+  "train_n": 8792,
+  "validation_n": {
+    "internal": 6023
+  },
+  "v1_weights_loaded": false,
+  "test_used": false,
+  "seed": 42
+}

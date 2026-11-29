@@ -1,0 +1,14 @@
+{
+  "status": "PASS_EXECUTION",
+  "notebook_cells": 282,
+  "models_trained_by_export": false,
+  "html_sha256": "91cd395a7813b4e30118cd0cf635f50464a84a4d0a101b2b04e0307e48754f05",
+  "inline_pngs": 13,
+  "external_script_dependencies": 0,
+  "stage_evidence_copied_without_changes": {
+    "controlled_url_design.json": "95c6949e3aebcd6f1ced4adecb7c95e0e65fbcbcc6bbd6a3cc6a535643be087e",
+    "temporal_v2_status.json": "154352f19cf8ed2f627968abef1682780f6ef221ddfff71d1aedc9edeea1adff",
+    "temporal_light_execution.json": "7ccbe4b9a37cbc8339bd726938e0d85446ddda5c7aa18985c2865f8e56ce18fa",
+    "external_identity_checks.json": "89b04e1c577f3bc24d234ce471bc28150eb3726230495e7e663e0825bd6c8f56"
+  }
+}

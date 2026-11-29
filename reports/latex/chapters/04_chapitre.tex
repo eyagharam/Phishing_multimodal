@@ -1,0 +1,108 @@
+\chapter{Préparation des données et pipeline Big Data}\label{ch:4}
+\chaptermark{Préparation}
+
+\section{Formalisation et conventions de calcul}
+\begin{equation}
+\widetilde{x}_j=\frac{\operatorname{impute}(x_j;\operatorname{mediane}_{\mathrm{train}})-\mu_{j,\mathrm{train}}}{\sigma_{j,\mathrm{train}}},\qquad
+m_j=\mathbb{1}[x_j\text{ inconnu}].
+\end{equation}
+Le vecteur technique concatène les 21 valeurs transformées et les 21 indicateurs. Les statistiques sont ajustées sur \texttt{train\_encoder} uniquement.
+
+\section{De l'index CSV aux preuves brutes}
+
+Le CSV sert à associer identité, label et fichier d'archive ; il n'est pas un ensemble de features librement utilisables. Les ZIP contiennent des JSON, du HTML et des screenshots. Le pipeline contrôle les membres, tailles et empreintes avant extraction. La lecture n'exécute ni HTML ni JavaScript et ne visite pas de site. Cette séparation évite de mêler les variations du Web actuel à une expérience sur captures figées.
+
+Les erreurs de lecture, indisponibilités et désaccords d'intégrité deviennent des états explicites. L'observation incohérente est mise en quarantaine logique, tandis que les captures incomplètes peuvent rester utilisables par certaines branches. Cette distinction évite d'assimiler une modalité absente à une corruption globale de tous les indices. Les règles d'admissibilité et de disponibilité sont donc des objets différents.
+
+\section{URL et texte HTML : transformations cohérentes}
+
+L'URL est convertie en hôte, chemin et query, en minuscules, sans schéma ni fragment. Cette transformation est identique pour vocabulaire, audit d'entrée, entraînement et inférence. U1 observe au plus 256 caractères. Par exemple, une URL de 184 caractères dans le cas réel M1\_\allowbreak{}FP\_\allowbreak{}01 entre dans une séquence de longueur fixe, complétée par PAD si nécessaire. Le rapport ne publie pas l'adresse d'origine.
+
+Le HTML est décodé en tolérant les caractères invalides ; HTMLParser accumule les données textuelles hors script, style et noscript. Les espaces et la casse sont normalisés avant tokenisation. U2 observe au plus 1 024 tokens et utilise un vocabulaire ajusté sur train\_\allowbreak{}encoder. Il s'agit d'un texte extrait sans calcul de visibilité CSS : ce n'est ni un DOM conservé ni un rendu de navigateur. Une page dynamique dont le texte n'existe qu'après JavaScript reste une limite du procédé.
+
+La cohérence des transformations protège contre une divergence entraînement–inférence, mais elle crée aussi des collisions : des observations différentes peuvent devenir la même séquence après normalisation ou encodage UNK. Le partitionnement vérifie donc les entrées réellement encodées, au-delà des seules URL brutes.
+
+\section{Image et mesures techniques}
+
+Les captures sont converties en RGB et redimensionnées en 96×96. Les valeurs utilisées par U3 sont ramenées dans l'intervalle 0–1 par division par 255. Il n'y a ni normalisation ImageNet déclarée ni poids visuels préentraînés. Cette transformation rend le calcul peu coûteux, tout en perdant potentiellement du texte fin et des petits logos. Cette perte est une propriété du système, pas une explication causale déjà isolée de son AP.
+
+Les JSON sont lus suivant une allowlist de 21 mesures. Les opérations sont des comptes, présences, longueurs, booléens ou nombres non négatifs. Une date WHOIS présente n'est pas un âge de domaine : aucune soustraction d'années n'est inventée. La présence d'une chaîne et son absence ne sont pas nécessairement synonymes de succès et d'échec d'un protocole. Le dictionnaire exhaustif des champs est donné en annexe.
+
+Les inconnus numériques restent des NaN. Pour U4, la médiane d'entraînement remplace les absences, puis les valeurs sont centrées et réduites avec les statistiques d'entraînement. Vingt et un indicateurs manquants sont concaténés aux 21 valeurs, soit 42 entrées. L'exemple d'une mesure absente illustre l'intérêt : une valeur imputée peut être identique à une mesure réelle médiane, mais le masque permet de les distinguer. Cette information peut être utile ou refléter la collecte ; son rôle doit être analysé avec prudence.
+
+\section{Stockage, provenance et reproductibilité}
+
+Le stockage Parquet/PyArrow conserve un schéma et permet de relire un sous-ensemble de colonnes. Les images transformées sont mises en cache séparément. Le calcul est versionné à partir du code, de la configuration et des empreintes d'entrée. Une modification du notebook ne réattribue pas les anciens poids à une nouvelle signature ; elle constitue une nouvelle expérience possible.
+
+Le notebook actif contient tout le code scientifique et distingue PRESENTATION et FULL\_\allowbreak{}EXPERIMENT. Le premier lit les résultats publiés sans charger les réseaux. Le second pourrait reconstruire la chaîne et produire de nouveaux artefacts ; il n'a pas été lancé pour ce mémoire. La provenance des poids existants est conservée comme source immuable séparée, sans second notebook actif. Les manifestes lient les fichiers aux résultats, mais n'affirment pas l'absence de biais scientifiques.
+
+\section{Identités, contenus et construction des groupes}
+
+Une séparation aléatoire de scans peut placer le même site, une URL normalisée ou un contenu identique de part et d'autre. Le pipeline relie les identités de site ou de locataire et les empreintes contrôlées en composantes. Les suffixes privés de la PSL contribuent à distinguer certains locataires de plateformes partagées. Une plateforme entière ne doit pas être confondue automatiquement avec une seule entité autonome.
+
+Le contrôle des entrées encodées fusionne également des groupes lorsque l'encodage courant crée des collisions. La stabilisation est monotone : les composantes ne se divisent pas arbitrairement d'une itération à l'autre. Cette précaution évite qu'un même tenseur connu soit vu comme une entrée indépendante de test. Elle ne démontre pas l'absence de templates proches mais non identiques ou de campagnes partageant une marque.
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\footnotesize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.350000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.325000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.325000\linewidth-2\tabcolsep\relax}}
+\caption{Identités, contenus et construction des groupes}\label{tab:result-8}\\
+\toprule
+\textbf{Clé} & \textbf{Identités} & \textbf{Recouvrements} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{Clé} & \textbf{Identités} & \textbf{Recouvrements} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+group\_\allowbreak{}id & 35038 & 0 \\
+site\_\allowbreak{}id & 49339 & 0 \\
+normalized\_\allowbreak{}url & 63555 & 0 \\
+raw\_\allowbreak{}html\_\allowbreak{}hash & 56124 & 0 \\
+url\_\allowbreak{}input\_\allowbreak{}hash & 62931 & 0 \\
+html\_\allowbreak{}input\_\allowbreak{}hash & 46644 & 0 \\
+image\_\allowbreak{}input\_\allowbreak{}hash & 48767 & 0 \\
+encoding\_\allowbreak{}component & 35038 & 0 \\
+\end{longtable}
+\endgroup
+
+Les contrôles recalculés portent sur huit clés présentes et ne détectent aucun recouvrement entre rôles pour ces clés. La formulation est volontairement limitée aux identités observables. Nous ne transformons pas cette absence de recouvrement exact en certification d'indépendance sémantique.
+
+\section{Cinq rôles et ajustements train-only}
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\footnotesize
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.250000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.250000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.250000\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.250000\linewidth-2\tabcolsep\relax}}
+\caption{Cinq rôles et ajustements train-only}\label{tab:result-9}\\
+\toprule
+\textbf{split} & \textbf{Bénins} & \textbf{Phishing} & \textbf{Effectif} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\footnotesize\itshape Suite du tableau \thetable}\\
+\toprule
+\textbf{split} & \textbf{Bénins} & \textbf{Phishing} & \textbf{Effectif} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+calibration & 1706 & 1665 & 3371 \\
+test & 6823 & 6616 & 13439 \\
+train\_\allowbreak{}encoder & 17058 & 16309 & 33367 \\
+train\_\allowbreak{}fusion & 5117 & 5473 & 10590 \\
+validation & 3411 & 3323 & 6734 \\
+\end{longtable}
+\endgroup
+
+train\_\allowbreak{}encoder ajuste vocabulaires, imputation, normalisation et poids des branches. train\_\allowbreak{}fusion apprend la combinaison de représentations sur d'autres observations. validation choisit le meilleur checkpoint par AP. calibration fixe les seuils. test mesure les performances sans ajuster les poids ni les décisions. Les fractions cibles peuvent différer des effectifs exacts parce que les groupes sont indivisibles.
+
+Cette séparation évite d'entraîner le méta-modèle sur des représentations de scans que les encodeurs viennent d'apprendre par cœur. Elle coûte une partie du volume disponible à chaque étape, mais clarifie les rôles. La normalisation des embeddings est ajustée sur train\_\allowbreak{}fusion, pas sur la cohorte de test. Les encodeurs restent gelés pendant l'apprentissage des têtes supplémentaires.
+
+La distinction validation/calibration est méthodologique : choisir un checkpoint et choisir une règle de décision ne sont pas la même opération. Elle ne supprime pas les dépendances induites par plusieurs modèles utilisant le même jeu de validation. La répétition des analyses du test rend ensuite les comparaisons exploratoires, même lorsque chaque étape informatique respecte son rôle initial.

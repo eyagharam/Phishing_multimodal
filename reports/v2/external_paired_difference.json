@@ -1,0 +1,18 @@
+[
+  {
+    "dataset": "PhreshPhish",
+    "AP_selected_v2_minus_v1_CI95": [
+      0.21731646086251408,
+      0.24790648337445742
+    ],
+    "replicates": 500
+  },
+  {
+    "dataset": "UCI967",
+    "AP_selected_v2_minus_v1_CI95": [
+      0.16910280117211854,
+      0.1939588689951834
+    ],
+    "replicates": 500
+  }
+]

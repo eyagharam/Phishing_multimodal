@@ -1,0 +1,409 @@
+{
+  "status": "PASS_SHARE_REVIEW",
+  "files": [
+    {
+      "file": "audited_gate.json",
+      "bytes": 313,
+      "sha256": "3b25f1b5fdfadb875ed4e7136efc8c563d5e00049e0132f55f7dc8711cbf8921"
+    },
+    {
+      "file": "audited_group_size_profile.json",
+      "bytes": 199,
+      "sha256": "9ffe3ab9661b2dbf7b06282458472c5401c949d2879685ae4f00e12372028c4a"
+    },
+    {
+      "file": "audited_partition_sources.csv",
+      "bytes": 3136,
+      "sha256": "09e2cc29894703eb9bc84fb6fd5224a84736fee447d32e84904980782e3be1eb"
+    },
+    {
+      "file": "audited_partition_summary.csv",
+      "bytes": 1940,
+      "sha256": "8151abb795103f939854f88c20d5bb97762937d1270f956f32a7b5af0e221959"
+    },
+    {
+      "file": "audited_sources.json",
+      "bytes": 328625,
+      "sha256": "a9f29445de0bae44c2c4618e3f4ae751aef17f3cd47d70cdff389ce1a3ab231a"
+    },
+    {
+      "file": "audited_source_class_counts.csv",
+      "bytes": 133,
+      "sha256": "3642f9a7584f794e5777b52e100b7bfb44150a70f83f6218ae5ff8b92958be40"
+    },
+    {
+      "file": "bootstrap_ap_differences.csv",
+      "bytes": 1864,
+      "sha256": "0d0b65867fbb09b12cac82326e617e8a1a0db13317bdefb8c7af782b6ca70b0a"
+    },
+    {
+      "file": "completed_validation.json",
+      "bytes": 2832,
+      "sha256": "16f339b6e5534fd3d211419b875b858204be60be6a77c45a19937f78b0164721"
+    },
+    {
+      "file": "conformal_abstention.csv",
+      "bytes": 684,
+      "sha256": "de79fd7b2df77f5ed53fd0f1ebe744e5e106ccf0e6da6f5f6008361dadf58050"
+    },
+    {
+      "file": "experiment_identity.json",
+      "bytes": 1310,
+      "sha256": "bca86f10dd6298c7d5ce4567200d026f5e63dd2ea47e20f9ecbc36d0062077bd"
+    },
+    {
+      "file": "extract_summary.json",
+      "bytes": 194,
+      "sha256": "9c85f812b671a93011a906173e9b7e128df5d8c7bdc0df73b7c276cd1b2d296b"
+    },
+    {
+      "file": "extract_timing.csv",
+      "bytes": 1123,
+      "sha256": "b2865f15f3039e79a3377817ea7dddc05cba4259ef41b5080822a90eeea10854"
+    },
+    {
+      "file": "feature_columns.json",
+      "bytes": 14784,
+      "sha256": "cf585c4a66372b5e830ad7e25c6a8543dfd2136ba80371ce308e37bf8843c233"
+    },
+    {
+      "file": "feature_importance.csv",
+      "bytes": 6628,
+      "sha256": "86a53bf0c25110f542c356fadd3c7f186308ba4c50dd5a778850e5abd73a9445"
+    },
+    {
+      "file": "fig_precision_recall_P1.png",
+      "bytes": 89869,
+      "sha256": "3ecaa231647a2e247cf342de5e0fe5228e605f3a8b9deda2e7e2f6498822f816"
+    },
+    {
+      "file": "fig_served_bundle_common.png",
+      "bytes": 99660,
+      "sha256": "9d8521a25dd902e3081446d39618bdbb58122ecf108fd46787c9579db20b172b"
+    },
+    {
+      "file": "fusion_stack_weights.csv",
+      "bytes": 846,
+      "sha256": "b99f7d5f7cc73a3aa2412c9691d201057b220b0b02851ffa6ddbb84ebfc3e58a"
+    },
+    {
+      "file": "inference_parity.json",
+      "bytes": 483,
+      "sha256": "c0664e704d02bc7d5391db0a23de5004b86f7098203492f5fd8942ea61a943d5"
+    },
+    {
+      "file": "machine.json",
+      "bytes": 398,
+      "sha256": "62912b27cccb02027fc972a51f776ec3603d20f560ca12d3e4dfa434e0db9a27"
+    },
+    {
+      "file": "metrics_all.csv",
+      "bytes": 30837,
+      "sha256": "360cb8ada8d5e1036d8c125b20ef9a999d89471d9d35c32fbf6c680ee072b509"
+    },
+    {
+      "file": "metrics_by_month.csv",
+      "bytes": 6455,
+      "sha256": "1cd149acd10e62e401c832b324625872d4e68849f45b997e8dbc6b931dfe40e2"
+    },
+    {
+      "file": "paired_versions_bootstrap.csv",
+      "bytes": 284,
+      "sha256": "47bb47baf3aa0372d3a1cb49f6cd9f045bebdffd347aa2c7bfd0415805487c2d"
+    },
+    {
+      "file": "paired_versions_metrics.csv",
+      "bytes": 2693,
+      "sha256": "2c8bebb1a1aee0ca23bbc60bf8361574926c1f3ef86584a81abef8176744bdaf"
+    },
+    {
+      "file": "paired_versions_provenance.json",
+      "bytes": 820,
+      "sha256": "c68af6ee1633d8fa65db66c504ebe0b752714a698903feea2f455da76385395d"
+    },
+    {
+      "file": "REPRODUCIBILITY.md",
+      "bytes": 3450,
+      "sha256": "5af7d1ece03f70f9f1a72f8d20dea9a8d90a2f109162ad0b0c080b8e51f7c924"
+    },
+    {
+      "file": "RESUME.md",
+      "bytes": 17417,
+      "sha256": "b347254fa12fee7249b3162a5b6f2729bff4ae717582fd563fd23fd60ddf36fb"
+    },
+    {
+      "file": "rq3_benchmark.csv",
+      "bytes": 2549,
+      "sha256": "1580049dcb170df7fa2060104da0ad23834a7ca83b2cf4b09ab4bc8eafd39d50"
+    },
+    {
+      "file": "rq3_equivalence_pilot.json",
+      "bytes": 621,
+      "sha256": "277bf4fe79f6ba9178eff0169516a0e51541a168b114abef95e80b745800b911"
+    },
+    {
+      "file": "rq3_memory.csv",
+      "bytes": 2395,
+      "sha256": "60c0354da324de7d950ff9ade3613ddf7db902a433e39ef3e1dd92980c45b9fe"
+    },
+    {
+      "file": "rq3_memory_scope.json",
+      "bytes": 576,
+      "sha256": "263ff7917c4b8da00d7bbf64ac2d4ae1271666ee27e30630e408157514ab3b64"
+    },
+    {
+      "file": "rq3_spark_status.json",
+      "bytes": 134,
+      "sha256": "1583bc87dfd791412c78ad378b820adb17d960e0ba651aa5778e075d8a276ee5"
+    },
+    {
+      "file": "sanity_urls_v2.csv",
+      "bytes": 21858,
+      "sha256": "9b853322cca506225a632b32592d2287505ffc8398103bedf33d9ee01124128d"
+    },
+    {
+      "file": "sanity_urls_v2_summary.csv",
+      "bytes": 384,
+      "sha256": "95f164cbd8617113eeef9b9f1b37eb1ff574fe5d3e536cc30dc9f188a78dadf2"
+    },
+    {
+      "file": "served_bundle_metrics.csv",
+      "bytes": 3057,
+      "sha256": "e6bf694fca5611f0125840a3161e3f7190249adfc40a31ae6e89db96b8b25c23"
+    },
+    {
+      "file": "served_bundle_verification.json",
+      "bytes": 592,
+      "sha256": "67a6b45e44aaab0a146c8bb3363f47161d41f1a281543e981034fb4f09ec6869"
+    },
+    {
+      "file": "splits.csv",
+      "bytes": 3119,
+      "sha256": "ac442081aa4a2bd555870b62a20478ccb7b8da966d725bee355c1a1fa54caedd"
+    },
+    {
+      "file": "status.json",
+      "bytes": 384,
+      "sha256": "7245e04b87b85687340bb18f5a9a841f052be4211574d84b512c799866462dc4"
+    },
+    {
+      "file": "models/bundle_manifest.json",
+      "bytes": 1459,
+      "sha256": "b36738f0ed575c03dde790270bb78b45148bd55f95aab604a1f8f6ecb37d2d8e"
+    },
+    {
+      "file": "models/phishark_v2_bundle.joblib",
+      "bytes": 1854810,
+      "sha256": "111d0fafb80f5b89dcfb310196d0aef2298a25628482ee575479d2237282d252"
+    },
+    {
+      "file": "models/thresholds.json",
+      "bytes": 393,
+      "sha256": "e6bd7a8258cf014d781a70750b23d2d33f256f664ba527303cf0e4522e55cec4"
+    }
+  ],
+  "failures": [],
+  "serialized_model_strings_inspected": true,
+  "raw_logs_excluded": true,
+  "raw_logs_inspected": [
+    {
+      "file": "full_clip.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "full_extract.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "full_machine.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "full_report.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "full_spark.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "full_supervisor_stderr.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "full_supervisor_stdout.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "full_train.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "monitor_stderr.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "monitor_stdout.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "rq3_observer_stderr.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "rq3_observer_stdout.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "smoke_clip.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "smoke_extract.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "smoke_machine.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "smoke_pinned_parity.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "smoke_report.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "smoke_resume_dates_stderr.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "smoke_resume_dates_stdout.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "smoke_seal_pinned.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "smoke_served_verification.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "smoke_share_current.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "smoke_share_final.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "smoke_spark.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "smoke_supervisor_stderr.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "smoke_supervisor_stdout.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "smoke_train.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    },
+    {
+      "file": "run.log",
+      "private_url_count": 0,
+      "private_id_count": 0,
+      "private_ip_count": 0,
+      "secret_pattern_count": 0
+    }
+  ],
+  "raw_dataset_excluded": true,
+  "public_control_urls_explicitly_allowed": true,
+  "known_package_version_tokens_not_misclassified_as_IPs": 1
+}

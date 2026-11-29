@@ -1,0 +1,180 @@
+[
+  {
+    "number": 1,
+    "title": "PhiShark2026 · correction V2",
+    "subtitle": "Détection multimodale et validation de la généralisation",
+    "kind": "cover",
+    "points": [],
+    "notes": "Le projet combine quatre modalités. Je distingue la V1 historique conservée et la V2 réellement réentraînée. Un faux positif a déclenché une investigation ; la correction méthodologique ne garantit pas que tous les exemples connus deviennent corrects. Les résultats défavorables sont publiés."
+  },
+  {
+    "number": 2,
+    "title": "Facebook a révélé une limite réelle",
+    "subtitle": "Une inférence techniquement correcte peut généraliser mal.",
+    "kind": "cards",
+    "points": [
+      "V1 : score 0,9388 sur Facebook",
+      "41,14 % de faux positifs URL historiques",
+      "Objectif V2 : protocole et compromis vérifiables"
+    ],
+    "notes": "La parité des poids et de 24 prédictions a été vérifiée. Le seuil seul ne résout pas ce cas : le score dépasse aussi 0,5. L’écart d’AP validation/calibration et les biais du corpus motivent une correction scientifique. AP ne représente ni une garantie de sécurité ni le FPR au seuil choisi."
+  },
+  {
+    "number": 3,
+    "title": "Trois questions, des preuves distinctes",
+    "subtitle": "Le périmètre de chaque réponse est explicite.",
+    "kind": "cards",
+    "points": [
+      "RQ1 · Apport de la fusion interne",
+      "RQ2 · Généralisation temporelle",
+      "RQ3 · Coût pandas / Spark"
+    ],
+    "notes": "La validation URL externe ne valide pas M2. Une expérience temporelle à trois modalités classiques ne valide pas les quatre réseaux temporels. Spark local ne prouve pas une capacité de cluster."
+  },
+  {
+    "number": 4,
+    "title": "Un corpus riche, mais biaisé",
+    "subtitle": "67 502 scans bruts · 67 501 admissibles · quatre modalités",
+    "kind": "dataset",
+    "points": [],
+    "notes": "Le mapping et la quarantaine restent inchangés. La source et la classe sont parfaitement associées. Des pages d’erreur et captures uniformes peuvent refléter la collecte ; leur label de réputation n’est pas changé automatiquement. Le test historique déjà vu reste diagnostique."
+  },
+  {
+    "number": 5,
+    "title": "CRISP-DM structure les corrections",
+    "subtitle": "Les erreurs observées ramènent à la compréhension des données.",
+    "kind": "crisp",
+    "points": [
+      "Cible et erreurs",
+      "Audit des sources",
+      "Identités et partitions",
+      "Modèles neufs",
+      "Évaluation gelée",
+      "Restitution honnête"
+    ],
+    "notes": "La démarche reste itérative. La nouvelle collecte est motivée par la composition train : les bénins UCI sont tous des racines HTTPS. Les chemins réels de Phresh enrichissent le développement avant ouverture des tests, sans whitelist ni capture fictive."
+  },
+  {
+    "number": 6,
+    "title": "Cinq rôles, des familles indépendantes",
+    "subtitle": "1 653 paires proches vérifiées réunies ; zéro traversée contrôlée",
+    "kind": "pipeline",
+    "points": [
+      "Données réelles préservées",
+      "Sites / locataires / contenus",
+      "Encodeurs puis fusion indépendants",
+      "Validation puis calibration puis test"
+    ],
+    "notes": "Une première V2 a été disqualifiée : 376 paires proches traversaient ses rôles. Les anciennes partitions V1 avaient aussi 280 traversées vérifiées. La fermeture monotone inclut les collisions après encodage ; les candidats HTML non vérifiés restent en revue. L’indépendance contrôlée ne garantit pas l’absence exhaustive de quasi-doublons."
+  },
+  {
+    "number": 7,
+    "title": "Quatre encodeurs réentraînés depuis zéro",
+    "subtitle": "Embeddings de 32 valeurs · graine 42 · sélection sur validation",
+    "kind": "models",
+    "points": [
+      "U1 · CNN caractères, pooling masqué",
+      "U2 · CNN texte HTML, vocabulaire train seul",
+      "U3 · CNN RGB 96×96, résultat faible conservé",
+      "U4 · MLP mesures et masques ; ablations séparées"
+    ],
+    "notes": "Les quatre branches V2 sont neuves. U1 est enrichi de données URL externes ; les autres utilisent leurs seules entrées PhiShark autorisées. La baseline TF-IDF peut être meilleure comme modèle URL autonome, tout en conservant le CNN URL comme encodeur de fusion. Le transfert image n’a pas été exécuté au budget disponible."
+  },
+  {
+    "number": 8,
+    "title": "28 configurations principales recalculées",
+    "subtitle": "Une moyenne pondérée apprise hors test est supplémentaire.",
+    "kind": "fusion",
+    "points": [],
+    "notes": "M1 moyenne les scores présents. M2 apprend sur 128 embeddings et quatre masques. Les six paires, quatre triplets et le quadruplet sont chacun évalués avec moyenne et tête logistique. Les encodeurs restent gelés ; train_fusion entraîne les têtes. Des masques explicitent les absences, sans inventer de capture."
+  },
+  {
+    "number": 9,
+    "title": "RQ1 · Complémentarité interne V2",
+    "subtitle": "Mêmes 13 208 scans complets · ancien test diagnostique",
+    "kind": "central_chart",
+    "points": [],
+    "notes": "Les courbes comparent les modèles sur exactement les mêmes scans. Les 13208 scans V2 excluent quatre HTML tronqués qui étaient éligibles en V1 ; les comparaisons V1/V2 sont appariées sur cette cohorte. Les AP V2 sont inférieures aux historiques dans plusieurs branches : ce résultat est conservé. Les changements de protocole et de données empêchent une attribution à l’architecture seule."
+  },
+  {
+    "number": 10,
+    "title": "Quelles modalités contribuent à la fusion ?",
+    "subtitle": "Comparaison fixée des paires, triplets et quatre modalités",
+    "kind": "combo_chart",
+    "points": [],
+    "notes": "L’image reste un signal faible. Son ajout peut améliorer ou dégrader une fusion selon la tête. Les combinaisons sont toutes publiées ; le test n’est pas utilisé pour choisir rétroactivement un gagnant. Les intervalles groupés portent sur des checkpoints fixés, pas sur plusieurs entraînements profonds."
+  },
+  {
+    "number": 11,
+    "title": "Le seuil définit le compromis opérationnel",
+    "subtitle": "Max-F1 choisi sur calibration · mêmes scans test",
+    "kind": "tradeoff",
+    "points": [],
+    "notes": "Les barres montrent les rappels et taux de faux positifs réels. Réduire le FPR peut augmenter les faux négatifs. Les politiques FPR05, rappel90 et coût égal sont aussi publiées. Leur niveau atteint en calibration n’est pas une garantie sur le test."
+  },
+  {
+    "number": 12,
+    "title": "URL externe · progrès mesuré, rappel limité",
+    "subtitle": "UCI 32 652 URL · PhreshPhish 7 407 URL · domaines exclus",
+    "kind": "external_chart",
+    "points": [],
+    "notes": "La sélection retient U1_char_tfidf_C2p0 sur la moyenne des trois validations. Le CNN n’est pas choisi par préférence architecturale. Les deux tests sont ouverts après gel ; le seuil commun 0,661270 vise FPR au plus 5 % sur chacune des calibrations. Les FPR test sont 3,15 % et 5,33 %, pour des rappels de 66,16 % et 73,57 %. Les objectifs conjoints sont NON_ATTAINED. Ce sont des corpus historiques et un échantillon Phresh de convenance, pas une collecte prospective ni une validation multimodale externe."
+  },
+  {
+    "number": 13,
+    "title": "RQ3 · pandas et Spark local mesurés",
+    "subtitle": "48 mesures Linux · mêmes opérations et relecture exacte",
+    "kind": "bigdata",
+    "points": [],
+    "notes": "Quatre fractions, deux scénarios, trois répétitions, 24 mesures par moteur. Le démarrage JVM est séparé. À 67501 lignes, pandas est plus rapide que Spark local dans ce périmètre tabulaire. Aucun test multi-nœuds n’est revendiqué ; les caches système et l’ordre des moteurs limitent la comparaison."
+  },
+  {
+    "number": 14,
+    "title": "RQ2 · Deux fenêtres historiques exécutées",
+    "subtitle": "URL + HTML + TECH classiques · deux graines · groupes purgés",
+    "kind": "limits",
+    "points": [
+      "Protocole initial : calibration sans bénins",
+      "Deux calendriers fixés avant leurs scores",
+      "Fusions à trois modalités ; quatre réseaux futurs non validés"
+    ],
+    "notes": "Les résultats temporels varient et peuvent être mauvais. Ils sont publiés sans retenir la meilleure fenêtre après coup. Les fenêtres se chevauchent et les horodatages natifs demandent clarification. Cette expérience légère ne démontre pas une robustesse temporelle générale de M2."
+  },
+  {
+    "number": 15,
+    "title": "La non-régression connue reste incomplète",
+    "subtitle": "Facebook et Google restent des faux positifs V2.",
+    "kind": "cards",
+    "points": [
+      "Aucune whitelist ajoutée",
+      "Aucun ajustement après le test",
+      "Nouveau lot requis pour une autre correction"
+    ],
+    "notes": "Facebook reste à score 0,8992 contre seuil 0,6613. Wikipedia et GitHub sont prédits bénins, mais ces sondes connues ne sont pas un benchmark final. Il faut mieux représenter les sites bénins usuels et leurs chemins dans un développement indépendant, puis confirmer sur un nouveau lot scellé. Changer le seuil pour Facebook consommerait le test et ne constituerait pas une preuve."
+  },
+  {
+    "number": 16,
+    "title": "Démonstration locale V1 / V2",
+    "subtitle": "URL seule ou vraie capture ZIP ; aucune visite du site",
+    "kind": "demo",
+    "points": [
+      "URL V2 : candidat TF-IDF choisi sur validation",
+      "ZIP : quatre encodeurs, M1/M2, 22 variantes",
+      "Scores bruts et seuils propres à chaque version"
+    ],
+    "notes": "L’interface vérifie les manifestes et utilise les mêmes prétraitements que les expériences. Une vraie capture et une URL externe servent à vérifier la parité. Une décision reste expérimentale et son score n’est pas un risque certifié. Une absence de preuve doit conduire à l’abstention, pas à du contenu inventé."
+  },
+  {
+    "number": 17,
+    "title": "Un projet défendable, une validation encore partielle",
+    "subtitle": "Résultats réels, erreurs conservées, prochaine collecte définie",
+    "kind": "closing",
+    "points": [
+      "RQ1 · 28 configurations internes exécutées",
+      "URL externe · moins de FP, rappel limité",
+      "RQ2 partielle · RQ3 local mesuré",
+      "Suite · captures externes, labels revus, lot neuf"
+    ],
+    "notes": "La contribution est un pipeline traçable et une étude multimodale qui expose ses limites. La V2 n’est pas une certification de détecteur de sécurité. La suite prioritaire est une collecte croisant classes, dates, sources, plateformes et conditions de capture, une revue humaine des ambiguïtés et une évaluation confirmatoire indépendante. Les limites ne sont pas supprimées par une interface plus convaincante."
+  }
+]

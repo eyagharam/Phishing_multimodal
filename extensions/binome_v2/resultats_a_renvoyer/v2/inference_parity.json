@@ -1,0 +1,12 @@
+{
+  "status": "PASS_TECHNICAL_PARITY",
+  "real_captures": 2,
+  "max_probability_difference": 1.5361046698417029e-09,
+  "tolerance": 0.0001,
+  "capture_timestamp_used": true,
+  "clip_quantization_matched": true,
+  "security_validation": false,
+  "individual_identifiers_exported": false,
+  "bundle_sha256": "111d0fafb80f5b89dcfb310196d0aef2298a25628482ee575479d2237282d252",
+  "inference_adapter_sha256": "3859a109238cc8aa440cb0123039e41b393472225994a5f2ff0b1cef59b06dd1"
+}

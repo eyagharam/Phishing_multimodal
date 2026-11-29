@@ -1,0 +1,19 @@
+{
+  "notebook": "notebooks/PhiShark2026_FINAL.ipynb",
+  "cells": 305,
+  "code_cells": 163,
+  "embedded_sources": {
+    "scripts/v3_url_diagnosis.py": "48e598c2cbb9b922bc86ca91ed1e3686c3512df1351eb716aef47d3f1820ea1d",
+    "scripts/v3_prepare_data.py": "499acecbf64f14663f85e476db6f7304864f4e653377aff7f16332f02834673d",
+    "scripts/v3_train_url.py": "7918ba038ff2359acad70762118e5487d7a1ba5618adb2a87b56d522c71e78d5",
+    "scripts/v3_evaluate.py": "b3103ba658f2b61026b7dbbaf2bcf4d9bf6c7f4466d98dd0edaa0ea0d8168d05",
+    "scripts/v3_publish.py": "11b8bb9101c71d883d256aa44475eb482864efcf893f52faa9851ec09b62832c",
+    "scripts/v3_write_report.py": "228a5c2ffb89d88ae6b8dfc2f129b92e29f23544ee4df31257f02541e6c6aa3f",
+    "scripts/v3_prepare_demo.py": "395880054cf9a4d7385b212723ac9ce65135a4f866ea08df34b7a7e2decb1929",
+    "src/url_features.py": "1c815b067b7dd38f33ecb39f84cbd7d5bfb50cb1e76668767904528fb8e78eab",
+    "src/final_inference.py": "24ec93a814c728a07834404ea83661a671049273ba65a85d333f3be615f4be92"
+  },
+  "default_mode": "PRESENTATION",
+  "replay_default": false,
+  "v2_code_bodies_changed": false
+}

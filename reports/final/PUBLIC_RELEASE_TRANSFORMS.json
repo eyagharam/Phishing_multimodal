@@ -1,0 +1,24 @@
+{
+  "status": "PRIVATE_MEMBERSHIP_REMOVED",
+  "files": [
+    {
+      "file": "models/fusion_scaling.json",
+      "original_sha256": "ab8aa4cddbf17adb8252dc51bc5e9bee79e811a3908f3c5b027146c8108b3f17",
+      "public_sha256": "d9730e9a6e6b784bf5d5a70fe81080f40ce0ed1c8ba2ebf56e26d20773d82b88",
+      "omitted_field": "fitted_ids",
+      "count": 10590,
+      "numerical_inference_parameters_unchanged": true
+    },
+    {
+      "file": "models/preprocess.json",
+      "original_sha256": "39562530001330c1fe57484185b54319e2553a1871a342d505dea8ea8f747e05",
+      "public_sha256": "bf11ff8cc3343f6083e8304ecadb3f55b63d235164a7b9e3693b6228edf8a86e",
+      "omitted_field": "fitted_ids",
+      "count": 33367,
+      "numerical_inference_parameters_unchanged": true
+    }
+  ],
+  "originals_preserved": true,
+  "source_commit": "d20f61465abc14db071a0eaa8991c73ac675b4d9",
+  "note": "Independent public snapshot, with no parent commit containing the old private membership lists. Original branches and their histories remain untouched locally. No force push or history rewrite performed."
+}

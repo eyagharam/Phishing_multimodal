@@ -1,0 +1,30 @@
+\section{Vérifications complémentaires pour la soutenance}
+\label{sec:verification-complementaire}
+
+Cette mise à jour du 27 novembre 2026 conserve les résultats du FULL et distingue les tentatives historiques des contrôles complémentaires. Le notebook actif est \path{PhiShark2026_FINAL.ipynb}. Les 21 tests passent, y compris l'inférence sur capture réelle et les 22 combinaisons. Le mode PRESENTATION a été exécuté en noyau neuf sans import des réseaux. L'interface locale répond et les poids, labels et seuils sont inchangés.
+
+\subsection{Faisabilité de nouvelles fenêtres historiques}
+Le protocole initial est reproduit : 22\,064 scans purgés et calibration à zéro bénin pour 1\,511 phishing. Cinq calendriers historiques fixes de juin ont ensuite été examinés, sans score de modèle. Deux conservent au moins 50 observations de chaque classe dans chacun des cinq rôles après purge des composantes d'identités brutes.
+
+Le premier utilise les frontières du 2, 5, 8 et 11 juin UTC avec une fin exclusive le 14 juin et conserve 27\,725 scans. Le second utilise les 5, 8, 11 et 14 juin avec une fin exclusive le 17 juin et conserve 33\,362 scans. Ces fenêtres se chevauchent : elles ne constituent pas deux réplications indépendantes. Leurs prévalences changent fortement. Elles sont des candidats à un nouveau protocole et ne fournissent aucun score temporel validé.
+
+Avant tout apprentissage, il faut clarifier la sémantique des timestamps, vérifier les familles quasi identiques et les collisions après encodage, puis figer les calendriers. Les vocabulaires, prétraitements et poids doivent être appris uniquement sur l'historique autorisé. Réutiliser les embeddings groupés actuels ne fournirait pas une preuve temporelle. La confusion source/classe et les durées négatives demeurent.
+
+\subsection{Diagnostic Spark et comparaison complémentaire}
+L'ancien statut BLOCKED\_RESOURCE reste une trace historique valide. Un nouveau processus Windows a réussi à démarrer la JVM et un microtest synthétique. Le benchmark sur le vrai dataset a ensuite échoué à l'écriture Parquet faute de \texttt{HADOOP\_HOME}/\texttt{winutils.exe}. Le microtest ne constitue pas un résultat du benchmark.
+
+Une alternative Linux Docker a effectivement exécuté les 48 mesures : quatre fractions, deux scénarios et trois répétitions pour chaque moteur. Les deux moteurs utilisent les mêmes données, types, opérations, compression Snappy et contrôle exact après relecture. À 67\,501 lignes, les médianes sont les suivantes : A non partitionné : pandas 0.5236 s et Spark 2.2456 s ; B partitionné : pandas 0.9439 s et Spark 8.5762 s. Le démarrage JVM est enregistré séparément (16.697 s).
+
+L'environnement complémentaire utilise Spark 4.0.1, Java 17, Python 3.10, pandas 2.3.3 et PyArrow 22.0.0, avec un CPU et 2 Gio de RAM alloués au conteneur. Les anciens temps Windows et les nouveaux temps Linux ne sont pas appariés. Les caches OS ne sont pas contrôlés et l'ordre des moteurs est fixe. Trois répétitions et ce faible volume tabulaire ne permettent pas d'extrapoler à un cluster ou aux archives multimodales complètes.
+
+\subsection{Faux positif sur une adresse officielle et diagnostic de U1}
+Le test utilisateur de \path{https://www.facebook.com/} reproduit un score brut de 0,938818, supérieur au seuil historique 0,152665. Ce cas est un faux positif pour cette adresse officielle, pas une preuve que le site est phishing. U1 présentait déjà 2\,743 faux positifs sur 6\,668 URLs annotées bénignes du test commun, soit 41,14\,\%. Ce taux doit accompagner toute démonstration de l'URL seule.
+
+Les poids et prétraitements sont inchangés. Vingt-quatre prédictions réparties entre les partitions enregistrées sont recalculées avec un écart maximal de 7,45 fois $10^{-9}$. Le maximum de F1 sur calibration reproduit le critère du seuil historique. L'AP de validation de U1 vaut 0,993029, contre 0,744442 sur calibration et 0,904335 sur son test complet : cette instabilité entre groupes interdit de déduire une robustesse externe de la seule validation.
+
+Une étude exploratoire fixe les seuils uniquement sur calibration selon des budgets de FPR. Avec un budget de 5\,\%, le rappel observé sur le test historique complet tombe à 34,64\,\% pour un FPR de 1,60\,\%. Changer le seuil ne garantit donc pas un compromis acceptable. Aucun nouveau seuil n'est déployé et aucune exception par marque n'est ajoutée.
+
+L'interface présente désormais la classe comme une prédiction expérimentale, affiche le FPR historique et retire la barre pouvant évoquer une probabilité de danger. Cette correction de restitution ne corrige pas les poids du réseau. L'amélioration de U1 demande des données de développement représentatives, des contrôles de biais, un nouvel apprentissage et un lot final indépendant. Le diagnostic détaillé est conservé dans \path{reports/URL_FALSE_POSITIVE_DIAGNOSIS.md}.
+
+\subsection{Portée pour la soutenance}
+La contribution multimodale interne reste documentée sur les mêmes 13\,212 scans. La validation temporelle des réseaux et la généralisation à une collecte nouvelle restent ouvertes. Les détails reproductibles et les tableaux agrégés complémentaires figurent dans \path{reports/SOUTENANCE_READINESS.md} et \path{reports/validation_soutenance/}. Le choix final du modèle et du seuil doit être figé sur historique, puis confirmé sur un lot indépendant jamais utilisé pour ces choix.

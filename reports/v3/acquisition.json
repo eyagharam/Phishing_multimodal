@@ -1,0 +1,59 @@
+{
+  "status": "PASS_URL_METADATA",
+  "files": [
+    {
+      "split": "train",
+      "filename": "0003.parquet",
+      "rows": 7127,
+      "sha256": "e1b3ac6cea5f2647b5ef69ecd590ceb7db1a75fd5eabdf591a32d52d7e6189f0",
+      "source": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/refs%2Fconvert%2Fparquet/default/train/0003.parquet"
+    },
+    {
+      "split": "train",
+      "filename": "0004.parquet",
+      "rows": 7425,
+      "sha256": "d961039cd56d06f1fc80860598779f740507cf81083fd86bc23a19d19792d7bf",
+      "source": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/refs%2Fconvert%2Fparquet/default/train/0004.parquet"
+    },
+    {
+      "split": "train",
+      "filename": "0005.parquet",
+      "rows": 7870,
+      "sha256": "1239d715308f4c11947a526e8d38947cace477f3d0c7565c1437a12b41ba7a27",
+      "source": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/refs%2Fconvert%2Fparquet/default/train/0005.parquet"
+    },
+    {
+      "split": "test",
+      "filename": "0003.parquet",
+      "rows": 6558,
+      "sha256": "e52a1e93f1c11791d2a04343be5dd8dfc0f6ad258f9eb4d749c62785a0132fa5",
+      "source": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/refs%2Fconvert%2Fparquet/default/test/0003.parquet"
+    },
+    {
+      "split": "test",
+      "filename": "0004.parquet",
+      "rows": 7098,
+      "sha256": "c4d202df0fce21c5f3b3f057564dd5dd7ca22a6467d6e3ae61b499d73c71cae7",
+      "source": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/refs%2Fconvert%2Fparquet/default/test/0004.parquet"
+    },
+    {
+      "split": "test",
+      "filename": "0005.parquet",
+      "rows": 7645,
+      "sha256": "ef51bd8255093f7e4a6efa425cf923b3e39825725480dbd28cef9b487adc4ed0",
+      "source": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/refs%2Fconvert%2Fparquet/default/test/0005.parquet"
+    }
+  ],
+  "raw_rows": 43723,
+  "retained": 21726,
+  "prior_identity_exclusions": 21614,
+  "native_overlap_purged": 383,
+  "manifest_sha256": "61b6ded358fe1c2f889304921e716744c978a0b2bfd4a01fdca65ecaa09cac8a",
+  "label_mapping": "benign=0, phish=1",
+  "prior_domain_overlaps": 0,
+  "cross_role_identity_overlaps": 0,
+  "source": "https://huggingface.co/datasets/phreshphish/phreshphish",
+  "license": "CC BY 4.0 anti-phishing research",
+  "test_predictions_opened": false,
+  "limitations": "Fixed convenience sample of same corpus, no new collection source, no multimodal external validation"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "encoded_prefix_cross_role_groups": 0,
+  "historical_encoded_prefix_overlap_rows": 0,
+  "idna_host_cross_role_groups": 0,
+  "contradictory_normalized_url_groups": 41,
+  "contradictory_exact_raw_url_groups": 0,
+  "label_quality_status": "PARTIAL",
+  "external_manifest_sha256": "d20e4c59e6f50b4f2e54b6a4e17d52862a96a4f51601ab4b478c1db9614b13a8",
+  "source_sha256": "4503717ad7c615bf186506f5cebff5a2ed5438e9ad20323a73614b368cbc7335",
+  "labels_changed": false,
+  "conflicting_rows_removed": false,
+  "test_predictions_opened": false
+}

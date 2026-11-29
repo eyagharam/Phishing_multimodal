@@ -1,0 +1,12 @@
+{
+  "main_slides": 12,
+  "speaking_budget_seconds": 720,
+  "demo_seconds": 120,
+  "margin_seconds": 60,
+  "total_limit_seconds": 900,
+  "planned_seconds": 840,
+  "script_words_excluding_demo": 1010,
+  "estimated_at_110_words_per_minute_seconds": 670.9090909090909,
+  "human_rehearsal_measured": false,
+  "source_report": "reports/PHISHARK2026_RAPPORT_FINAL.pdf"
+}

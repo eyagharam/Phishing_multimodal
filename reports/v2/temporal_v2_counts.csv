@@ -1,0 +1,11 @@
+calendar,split,benign,phishing,n
+2,train_encoder,1531,6578,8109
+2,train_fusion,11862,306,12168
+2,validation,2251,285,2536
+2,calibration,357,252,609
+2,future_test,2265,448,2713
+5,train_encoder,16017,7119,23136
+5,train_fusion,2250,281,2531
+5,validation,357,248,605
+5,calibration,1873,395,2268
+5,future_test,2713,410,3123

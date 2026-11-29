@@ -1,0 +1,7 @@
+model,n_iter,max_iter,iteration_limit_reached
+whole_balanced,7,300,False
+whole_natural,6,300,False
+nowww_balanced,6,300,False
+nowww_natural,6,300,False
+split_char_balanced,300,300,True
+split_word_balanced,300,300,True

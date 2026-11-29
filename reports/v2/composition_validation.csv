@@ -1,0 +1,13 @@
+label_id,source_name,period,n
+0,benign_combined,2026-05,31
+0,benign_combined,2026-06,537
+0,benign_domains_6616,2026-08,133
+0,benign_platform_strict,2026-06,2710
+1,openphish,2026-04,198
+1,openphish,2026-05,1185
+1,openphish,2026-06,1061
+1,openphish,2026-07,305
+1,openphish,2026-08,391
+1,usom,2026-06,15
+1,usom,2026-07,126
+1,usom,2026-08,42
