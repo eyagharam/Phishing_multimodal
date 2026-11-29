@@ -1,0 +1,22 @@
+{
+ "status": "SEALED_LOCAL_TRAINING",
+ "bundle_filename": "phishark_v21_bundle.joblib",
+ "bundle_sha256": "e6a4e015885a695718917926a7ec5aaabdf2d28e89551f66e7fe5b7be5ad9391",
+ "variant": "DEBIAS_REWEIGHT",
+ "created_utc": "2026-11-29T15:42:49.475552+00:00",
+ "source_sha256": {
+  "src/v2/features.py": "7f7f0141ace00b100b74600830fc199424052742f1519d27037ffc316f4f38c2",
+  "src/v2/modeling.py": "cd87b581c422d813c383278bbf94eefc611722622704f86bc7c522f41de106ef",
+  "src/v2/vision.py": "c9196d9986e04bed750497fe8cfd15c92be8bcafe5e0e88fa6faf59bcbd1523f",
+  "src/url_guard.py": "3a5743f82d616fe97ea34f3020161aa782228c8c5a7e3ac791666506e5b67158",
+  "src/v2/debias.py": "abb5761124d9de6023bc9bb4ef16a0afb412af5a6efa270194a79b7ed816e4bc",
+  "scripts/v2/run_v21.py": "b2c3cbd0558b284b7b0c785daf8701569700462e12d076d59ff7d9536611420a",
+  "scripts/v2/run_v21_resume.py": "1c53367ef489c6d51de21d9a49ec17bc9c59445efc49deaed1696dd3bb0aef16"
+ },
+ "sklearn_version": "1.8.0",
+ "open_clip_version": "4.2.2",
+ "torch_version": "2.15.0+cpu",
+ "text_vocabulary_terms": 15498,
+ "min_text_groups": 50,
+ "tau": 0.1
+}

@@ -1,0 +1,41 @@
+{
+  "missing_dropped_feature_lists_for_reused_runs": [
+    [
+      "P3_sans_benign_combined",
+      "DEBIAS_REWEIGHT"
+    ],
+    [
+      "P3_sans_benign_combined",
+      "REWEIGHT"
+    ],
+    [
+      "P3_sans_benign_domains_6616",
+      "DEBIAS_REWEIGHT"
+    ],
+    [
+      "P3_sans_benign_domains_6616",
+      "REWEIGHT"
+    ],
+    [
+      "P3_sans_benign_platform_strict",
+      "DEBIAS_REWEIGHT"
+    ],
+    [
+      "P3_sans_benign_platform_strict",
+      "REWEIGHT"
+    ],
+    [
+      "P3_sans_openphish",
+      "DEBIAS_REWEIGHT"
+    ],
+    [
+      "P3_sans_openphish",
+      "REWEIGHT"
+    ],
+    [
+      "P3_sans_usom",
+      "REWEIGHT"
+    ]
+  ],
+  "reason": "original run did not persist these lists"
+}

@@ -1,0 +1,20 @@
+{
+ "P3_sans_benign_combined:DEBIAS_REWEIGHT": "OK 173s (reused aggregate)",
+ "P3_sans_benign_combined:REWEIGHT": "OK 201s (reused aggregate)",
+ "P3_sans_benign_domains_6616:DEBIAS_REWEIGHT": "OK 218s (reused aggregate)",
+ "P3_sans_benign_domains_6616:REWEIGHT": "OK 225s (reused aggregate)",
+ "P3_sans_benign_platform_strict:DEBIAS_REWEIGHT": "OK 317s (reused aggregate)",
+ "P3_sans_benign_platform_strict:REWEIGHT": "OK 230s (reused aggregate)",
+ "P3_sans_openphish:DEBIAS_REWEIGHT": "OK 429s (reused aggregate)",
+ "P3_sans_openphish:REWEIGHT": "OK 322s (reused aggregate)",
+ "P3_sans_usom:REWEIGHT": "OK 415s (reused aggregate)",
+ "P1_groupe:BASE": "OK 254s",
+ "P1_groupe:REWEIGHT": "OK 303s",
+ "P1_groupe:DEBIAS_REWEIGHT": "OK 353s",
+ "P2_temporel:BASE": "OK 421s",
+ "P2_temporel:REWEIGHT": "OK 434s",
+ "P2_temporel:DEBIAS_REWEIGHT": "OK 426s",
+ "P3_sans_usom:DEBIAS_REWEIGHT": "OK 326s",
+ "global": "OK",
+ "seconds": 2553.8
+}

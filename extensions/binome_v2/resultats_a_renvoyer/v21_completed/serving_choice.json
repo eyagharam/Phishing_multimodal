@@ -1,0 +1,9 @@
+{
+ "rule": "DEBIAS_REWEIGHT si AP validation P1 >= BASE - 0.01, sinon BASE",
+ "validation_ap": {
+  "BASE": 0.9987202302520394,
+  "REWEIGHT": 0.9986075416433398,
+  "DEBIAS_REWEIGHT": 0.993659081703328
+ },
+ "served": "DEBIAS_REWEIGHT"
+}

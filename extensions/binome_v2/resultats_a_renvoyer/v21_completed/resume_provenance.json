@@ -1,0 +1,43 @@
+{
+  "partial_status_sha256": "f02c7022b5e89d933b8086fa6a79e6f71cba6677b304461550f2d04b43c0b9ef",
+  "partial_metrics_sha256": "ce89a69f2fb68ff7343429881a656ec49b73ed8e1284829eadab7203a1a84176",
+  "reused": [
+    [
+      "P3_sans_benign_combined",
+      "DEBIAS_REWEIGHT"
+    ],
+    [
+      "P3_sans_benign_combined",
+      "REWEIGHT"
+    ],
+    [
+      "P3_sans_benign_domains_6616",
+      "DEBIAS_REWEIGHT"
+    ],
+    [
+      "P3_sans_benign_domains_6616",
+      "REWEIGHT"
+    ],
+    [
+      "P3_sans_benign_platform_strict",
+      "DEBIAS_REWEIGHT"
+    ],
+    [
+      "P3_sans_benign_platform_strict",
+      "REWEIGHT"
+    ],
+    [
+      "P3_sans_openphish",
+      "DEBIAS_REWEIGHT"
+    ],
+    [
+      "P3_sans_openphish",
+      "REWEIGHT"
+    ],
+    [
+      "P3_sans_usom",
+      "REWEIGHT"
+    ]
+  ],
+  "method": "P1/P2 retrained, P3 nine aggregate results reused; original default seed and hyperparameters"
+}
