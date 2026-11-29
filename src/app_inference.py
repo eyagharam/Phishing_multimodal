@@ -65,9 +65,16 @@ def definition_nodes(path):
     return definitions,constants
 
 
+def ast_text(node):
+    """Version-stable AST dump: Python 3.13+ omits empty fields unless show_empty=True,
+    which would change the fingerprints recorded under Python 3.12."""
+    if sys.version_info>=(3,13):return ast.dump(node,include_attributes=False,show_empty=True)
+    return ast.dump(node,include_attributes=False)
+
+
 def fingerprints(definitions,constants):
-    result={name:hashlib.sha256(ast.dump(node,include_attributes=False).encode()).hexdigest() for name,node in definitions.items()}
-    result['constants']=hashlib.sha256('\n'.join(ast.dump(n,include_attributes=False) for n in constants).encode()).hexdigest()
+    result={name:hashlib.sha256(ast_text(node).encode()).hexdigest() for name,node in definitions.items()}
+    result['constants']=hashlib.sha256('\n'.join(ast_text(n) for n in constants).encode()).hexdigest()
     return result
 
 
