@@ -23,8 +23,8 @@ V3_AVAILABLE=(ROOT/'models/v3/manifest.json').is_file()
 from src.companion_inference import available as companion_available
 BINOME_AVAILABLE=companion_available()
 st.markdown(ui_theme.topbar(BINOME_AVAILABLE),unsafe_allow_html=True)
-version_label=st.sidebar.selectbox('Version des modèles',['V1 · historique']+(['V2 · comparaison expérimentale'] if V2_AVAILABLE else [])+(['V3 · étude URL complémentaire'] if V3_AVAILABLE else [])+(['Binôme · FULL CLIP et stacking'] if BINOME_AVAILABLE else []),index=1 if V2_AVAILABLE else 0,key='model_version')
-MODEL_VERSION='BINOME' if version_label.startswith('Binôme') else ('V3' if version_label.startswith('V3') else ('V2' if version_label.startswith('V2') else 'V1'))
+version_label=st.sidebar.selectbox('Version des modèles',['V1 · historique']+(['V2 · comparaison expérimentale'] if V2_AVAILABLE else [])+(['V3 · étude URL complémentaire'] if V3_AVAILABLE else [])+(['FULL · CLIP et stacking'] if BINOME_AVAILABLE else []),index=1 if V2_AVAILABLE else 0,key='model_version')
+MODEL_VERSION='BINOME' if version_label.startswith('FULL') else ('V3' if version_label.startswith('V3') else ('V2' if version_label.startswith('V2') else 'V1'))
 if st.session_state.get('_active_model_version')!=MODEL_VERSION:
     for result_key in ['url_result','capture_result','example_result']:st.session_state.pop(result_key,None)
     st.session_state['_active_model_version']=MODEL_VERSION
